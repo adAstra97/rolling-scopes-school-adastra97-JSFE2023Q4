@@ -1,17 +1,17 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { HeaderLogoComponent } from './header-logo.component';
+import { SearchFormComponent } from './search-form.component';
 
-describe('HeaderLogoComponent', () => {
-  let component: HeaderLogoComponent;
-  let fixture: ComponentFixture<HeaderLogoComponent>;
+describe('SearchFormComponent', () => {
+  let component: SearchFormComponent;
+  let fixture: ComponentFixture<SearchFormComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [HeaderLogoComponent],
+      imports: [SearchFormComponent],
     }).compileComponents();
 
-    fixture = TestBed.createComponent(HeaderLogoComponent);
+    fixture = TestBed.createComponent(SearchFormComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });

@@ -1,17 +1,17 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { SortingComponent } from './sorting.component';
+import { FilteringComponent } from './filtering.component';
 
-describe('SortingComponent', () => {
-  let component: SortingComponent;
-  let fixture: ComponentFixture<SortingComponent>;
+describe('FilteringComponent', () => {
+  let component: FilteringComponent;
+  let fixture: ComponentFixture<FilteringComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [SortingComponent],
+      imports: [FilteringComponent],
     }).compileComponents();
 
-    fixture = TestBed.createComponent(SortingComponent);
+    fixture = TestBed.createComponent(FilteringComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });

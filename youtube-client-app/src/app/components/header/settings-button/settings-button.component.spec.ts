@@ -1,17 +1,17 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { HeaderUserComponent } from './header-user.component';
+import { SettingsButtonComponent } from './settings-button.component';
 
-describe('HeaderUserComponent', () => {
-  let component: HeaderUserComponent;
-  let fixture: ComponentFixture<HeaderUserComponent>;
+describe('SettingsButtonComponent', () => {
+  let component: SettingsButtonComponent;
+  let fixture: ComponentFixture<SettingsButtonComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [HeaderUserComponent],
+      imports: [SettingsButtonComponent],
     }).compileComponents();
 
-    fixture = TestBed.createComponent(HeaderUserComponent);
+    fixture = TestBed.createComponent(SettingsButtonComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });
