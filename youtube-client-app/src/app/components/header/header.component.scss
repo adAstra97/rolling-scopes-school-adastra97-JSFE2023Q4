@@ -9,24 +9,12 @@
 .header {
   max-width: 1000px;
   margin: 0 auto;
-}
+  display: grid;
+  grid-template-areas: 'logo form login';
 
-.button {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 42px;
-  height: 40px;
-  color: $grey;
-  border: 1px solid $grey;
-  background-color: transparent;
-  cursor: pointer;
-  border-radius: 4px;
-  transition: all 0.2s;
-
-  &:hover {
-    color: $light-pink;
-    border-color: $light-pink;
-    box-shadow: 0 0 0 1px $light-pink;
+  &-center {
+    display: flex;
+    place-items: center;
+    gap: 5px;
   }
 }

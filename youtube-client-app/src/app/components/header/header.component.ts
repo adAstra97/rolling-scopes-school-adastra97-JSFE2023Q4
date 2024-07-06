@@ -1,6 +1,7 @@
 import { Component } from '@angular/core';
 import { MatToolbarModule } from '@angular/material/toolbar';
 
+import { LoginComponent } from './login/login.component';
 import { LogoComponent } from './logo/logo.component';
 import { SearchFormComponent } from './search-form/search-form.component';
 import { SettingsButtonComponent } from './settings-button/settings-button.component';
@@ -15,6 +16,7 @@ import { SettingsButtonComponent } from './settings-button/settings-button.compo
     LogoComponent,
     SearchFormComponent,
     SettingsButtonComponent,
+    LoginComponent,
   ],
 })
 export class HeaderComponent {}
