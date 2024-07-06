@@ -4,6 +4,7 @@
   background-color: $dark;
   display: inline-block;
   width: 100%;
+  padding: 10px 0;
 }
 
 .header {
@@ -14,7 +15,8 @@
 
   &-center {
     display: flex;
-    place-items: center;
+    align-items: center;
+    justify-content: center;
     gap: 5px;
   }
 }

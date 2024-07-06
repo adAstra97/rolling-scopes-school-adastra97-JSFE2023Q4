@@ -13,7 +13,7 @@
 }
 
 :host {
-  width: 45vw;
+  width: 40vw;
   min-width: 300px;
   display: flex;
 }
@@ -25,7 +25,8 @@
 
 .search-button {
   display: flex;
-  place-items: center;
+  justify-content: center;
+  align-items: center;
   width: 42px;
   color: $grey;
   border: 1px solid $grey;

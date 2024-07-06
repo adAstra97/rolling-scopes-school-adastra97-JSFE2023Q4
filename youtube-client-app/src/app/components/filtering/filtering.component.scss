@@ -1,0 +1,29 @@
+@import "../../styles/variables.scss";
+
+:host {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: $dark;
+  padding: 10px 0;
+}
+
+.sort-buttons {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+
+  & span {
+    color: $grey;
+  }
+}
+
+.sort-field {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  & button {
+    pointer-events: none;
+  }
+}
