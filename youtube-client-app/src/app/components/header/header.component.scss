@@ -1,2 +1,12 @@
+@import "../../styles/variables.scss";
+
+:host {
+  background-color: $dark;
+  display: inline-block;
+  width: 100%;
+}
+
 .header {
+  max-width: 1000px;
+  margin: 0 auto;
 }

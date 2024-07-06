@@ -1,12 +1,14 @@
+@import '../../../styles/variables';
+
 .logo {
-  background-color: #CB57D3;
+  background-color: $pink;
   display: flex;
   align-items: center;
   justify-content: center;
   width: 45px;
   height: 30px;
   border-radius: 10px;
-  box-shadow: 0 0 15px 0px rgba(255, 81, 212, 0.814);
+  box-shadow: 0 0 15px 0px $pink-shadow;
   transition: box-shadow 0.2s;
 
   &:hover {
@@ -15,5 +17,5 @@
 }
 
 .mat-icon {
-  color: #FFFFFF;
+  color: $white;
 }
