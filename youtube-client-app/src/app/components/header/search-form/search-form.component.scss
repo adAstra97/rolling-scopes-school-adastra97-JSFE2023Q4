@@ -25,8 +25,7 @@
 
 .search-button {
   display: flex;
-  align-items: center;
-  justify-content: center;
+  place-items: center;
   width: 42px;
   color: $grey;
   border: 1px solid $grey;
