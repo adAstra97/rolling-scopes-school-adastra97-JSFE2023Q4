@@ -1,12 +1,16 @@
-import { Component } from '@angular/core';
+import { NgFor } from '@angular/common';
+import { Component, Input } from '@angular/core';
 
+import { ISearchItem } from '../search-item.model';
 import { SearchItemComponent } from '../search-item/search-item.component';
 
 @Component({
   selector: 'app-search-results',
   standalone: true,
-  imports: [SearchItemComponent],
+  imports: [NgFor, SearchItemComponent],
   templateUrl: './search-results.component.html',
   styleUrl: './search-results.component.scss',
 })
-export class SearchResultsComponent {}
+export class SearchResultsComponent {
+  @Input() searchItems: ISearchItem[] = [];
+}

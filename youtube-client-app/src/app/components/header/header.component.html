@@ -5,9 +5,12 @@
   <div class="header-center">
     <div class="header-form">
       <mat-form-field appearance="outline" style="height: 40px">
-        <input matInput class="search-input" placeholder="Enter your request" />
+        <input
+          matInput
+          placeholder="Enter your request"
+          [(ngModel)]="searchValue" />
       </mat-form-field>
-      <app-custom-button [buttonClass]="'search-button'">
+      <app-custom-button [buttonClass]="'search-button'" (click)="onSearch()">
         <mat-icon>search</mat-icon>
       </app-custom-button>
     </div>
@@ -20,7 +23,7 @@
   <mat-card>
     <mat-card-title-group>
       <mat-card-subtitle>Veronika</mat-card-subtitle>
-      <mat-icon class="person">person</mat-icon>
+      <mat-icon class="header-person">person</mat-icon>
     </mat-card-title-group>
   </mat-card>
 </mat-toolbar>

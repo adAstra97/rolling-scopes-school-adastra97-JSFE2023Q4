@@ -1,3 +1,5 @@
-<app-header (toggleFilterEvent)="toggleFiltering()" />
-<app-filtering [isFilteringVisible]="isFilteringVisible" />
-<app-search-results />
+<app-header
+  (toggleFilterEvent)="toggleFiltering()"
+  (searchEvent)="onSearchResults($event)"></app-header>
+<app-filtering [isFilteringVisible]="isFilteringVisible"></app-filtering>
+<app-search-results [searchItems]="searchItems"></app-search-results>

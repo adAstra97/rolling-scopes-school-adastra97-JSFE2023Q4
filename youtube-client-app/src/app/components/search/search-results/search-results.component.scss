@@ -1,0 +1,10 @@
+.search-results {
+  display: grid;
+  justify-items: center;
+  max-width: 1200px;
+  margin: 0 auto;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fill, minmax(263px, 1fr));
+  margin-top: 20px;
+  padding: 0 16px;
+}

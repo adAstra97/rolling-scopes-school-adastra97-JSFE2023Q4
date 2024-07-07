@@ -1,4 +1,4 @@
-import { ISearchResponse } from '../models/search-response.model';
+import { ISearchResponse } from '../components/search/search-response.model';
 
 export const youTubeResponse: ISearchResponse = {
   kind: 'youtube#videoListResponse',

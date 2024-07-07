@@ -12,12 +12,12 @@ mat-card-actions {
 }
 
 .card {
-  max-width: 263px;
-  height: 327px;
+  width: 263px;
+  height: 340px;
   padding: 20px 10px 20px;
   background-color: $card;
   border-bottom: 5px solid $blue;
-  box-shadow: inset -6px 0 14px -6px rgba(0, 0, 0, 0.5), inset 6px 0 14px -6px rgba(0, 0, 0, 0.5);
+  box-shadow: inset -6px 0 14px -6px rgba(50, 50, 50, 0.5), inset 6px 0 14px -6px rgba(50, 50, 50, 0.5);
 
   img {
     max-width: 223px;
@@ -49,6 +49,7 @@ mat-card-actions {
 
   h3 {
     font-size: 20px;
+    line-height: 1.2;
     font-weight: 700;
     padding-right: 10px;
     text-align: end;

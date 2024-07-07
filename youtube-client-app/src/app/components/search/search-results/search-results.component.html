@@ -1,1 +1,5 @@
-<app-search-item> </app-search-item>
+<div class="search-results">
+  <app-search-item
+    *ngFor="let searchItem of searchItems"
+    [searchItem]="searchItem"></app-search-item>
+</div>

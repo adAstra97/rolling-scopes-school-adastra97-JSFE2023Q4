@@ -1,4 +1,5 @@
 import { Component, EventEmitter, Output } from '@angular/core';
+import { FormsModule } from '@angular/forms';
 import { MatCardModule } from '@angular/material/card';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatIconModule } from '@angular/material/icon';
@@ -18,13 +19,21 @@ import { CustomButtonComponent } from '../custom-button/custom-button.component'
     MatCardModule,
     MatFormFieldModule,
     MatInputModule,
+    FormsModule,
     CustomButtonComponent,
   ],
 })
 export class HeaderComponent {
+  public searchValue: string = '';
+
   @Output() toggleFilterEvent = new EventEmitter<void>();
+  @Output() searchEvent = new EventEmitter<string>();
 
   onToggleFiltering() {
     this.toggleFilterEvent.emit();
+  }
+
+  onSearch() {
+    this.searchEvent.emit(this.searchValue);
   }
 }

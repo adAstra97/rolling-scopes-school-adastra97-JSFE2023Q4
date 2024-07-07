@@ -5,9 +5,15 @@ html,
 body {
   height: 100%;
 }
+
 body {
   user-select: none;
   margin: 0;
   font-family: Roboto, "Helvetica Neue", sans-serif;
   background-color: $dark;
+  padding: 0 calc(20px - (100vw - 100%)) 0 0;
+
+  @media screen and (max-width: 768px) {
+    padding: 0;
+  }
 }

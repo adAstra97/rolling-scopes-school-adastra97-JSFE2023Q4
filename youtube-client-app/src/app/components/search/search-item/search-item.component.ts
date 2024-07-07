@@ -1,8 +1,9 @@
-import { Component } from '@angular/core';
+import { Component, Input } from '@angular/core';
 import { MatCardModule } from '@angular/material/card';
 import { MatIconModule } from '@angular/material/icon';
 
 import { CustomButtonComponent } from '../../custom-button/custom-button.component';
+import { ISearchItem } from '../search-item.model';
 
 @Component({
   selector: 'app-search-item',
@@ -11,4 +12,6 @@ import { CustomButtonComponent } from '../../custom-button/custom-button.compone
   templateUrl: './search-item.component.html',
   styleUrl: './search-item.component.scss',
 })
-export class SearchItemComponent {}
+export class SearchItemComponent {
+  @Input() searchItem!: ISearchItem;
+}
