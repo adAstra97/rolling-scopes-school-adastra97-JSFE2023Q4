@@ -1,10 +1,9 @@
 import { Component } from '@angular/core';
+import { MatCardModule } from '@angular/material/card';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatIconModule } from '@angular/material/icon';
+import { MatInputModule } from '@angular/material/input';
 import { MatToolbarModule } from '@angular/material/toolbar';
-
-import { LoginComponent } from './login/login.component';
-import { LogoComponent } from './logo/logo.component';
-import { SearchFormComponent } from './search-form/search-form.component';
-import { SettingsButtonComponent } from './settings-button/settings-button.component';
 
 @Component({
   selector: 'app-header',
@@ -13,10 +12,10 @@ import { SettingsButtonComponent } from './settings-button/settings-button.compo
   styleUrl: './header.component.scss',
   imports: [
     MatToolbarModule,
-    LogoComponent,
-    SearchFormComponent,
-    SettingsButtonComponent,
-    LoginComponent,
+    MatIconModule,
+    MatCardModule,
+    MatFormFieldModule,
+    MatInputModule,
   ],
 })
 export class HeaderComponent {}

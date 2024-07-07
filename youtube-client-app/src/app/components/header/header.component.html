@@ -1,8 +1,24 @@
 <mat-toolbar class="header">
-  <app-logo />
+  <a href="/" class="logo" aria-label="YouTube" title="Main page">
+    <mat-icon>play_arrow</mat-icon>
+  </a>
   <div class="header-center">
-    <app-search-form />
-    <app-settings-button />
+    <div class="header-form">
+      <mat-form-field appearance="outline" style="height: 40px">
+        <input matInput class="search-input" placeholder="Enter your request" />
+      </mat-form-field>
+      <button mat-button matSuffix class="search-button" title="Search">
+        <mat-icon>search</mat-icon>
+      </button>
+    </div>
+    <button mat-icon-button class="settings-button" title="Settings">
+      <mat-icon>settings</mat-icon>
+    </button>
   </div>
-  <app-login />
+  <mat-card>
+    <mat-card-title-group>
+      <mat-card-subtitle>Veronika</mat-card-subtitle>
+      <mat-icon class="person">person</mat-icon>
+    </mat-card-title-group>
+  </mat-card>
 </mat-toolbar>
