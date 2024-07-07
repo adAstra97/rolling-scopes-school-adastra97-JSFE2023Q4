@@ -1,4 +1,7 @@
-<mat-card class="card">
+<mat-card
+  class="card"
+  appColoredBorderDirective
+  [publishedDateString]="searchItem.snippet.publishedAt">
   <img [src]="searchItem.snippet.thumbnails.medium.url" alt="Video Thumbnail" />
   <mat-card-content>
     <div class="card-info">

@@ -235,7 +235,7 @@ export const youTubeResponse: ISearchResponse = {
       etag: '"Fznwjl6JEQdo1MGvHOGaz_YanRU/cDwx4Ds5-J9CmiqmazUetzrLZKY"',
       id: 'Rf54BH35yrY',
       snippet: {
-        publishedAt: '2024-04-04T15:00:12.000Z',
+        publishedAt: '2024-07-04T15:00:12.000Z',
         channelId: 'UCg8ss4xW9jASrqWGP30jXiw',
         title: 'Angular 8 Основы. Полный Курс для начинающих',
         description:

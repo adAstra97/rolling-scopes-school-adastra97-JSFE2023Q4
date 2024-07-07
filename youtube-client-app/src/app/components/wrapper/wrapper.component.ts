@@ -30,7 +30,5 @@ export class WrapperComponent {
     this.searchItems = this.searchResponseList.filter(item =>
       item.snippet.title.toLowerCase().includes(value.toLowerCase())
     );
-
-    console.log(value);
   }
 }
