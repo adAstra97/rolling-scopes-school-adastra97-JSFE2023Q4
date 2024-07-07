@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, EventEmitter, Output } from '@angular/core';
 import { MatCardModule } from '@angular/material/card';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatIconModule } from '@angular/material/icon';
@@ -21,4 +21,10 @@ import { CustomButtonComponent } from '../custom-button/custom-button.component'
     CustomButtonComponent,
   ],
 })
-export class HeaderComponent {}
+export class HeaderComponent {
+  @Output() toggleFilterEvent = new EventEmitter<void>();
+
+  onToggleFiltering() {
+    this.toggleFilterEvent.emit();
+  }
+}

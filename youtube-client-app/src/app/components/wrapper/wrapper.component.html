@@ -1,2 +1,2 @@
-<app-header />
-<app-filtering />
+<app-header (toggleFilterEvent)="toggleFiltering()" />
+<app-filtering [isFilteringVisible]="isFilteringVisible" />

@@ -1,11 +1,15 @@
 @import "../../styles/variables.scss";
 
-:host {
-  display: flex;
+.filtering {
   align-items: center;
   justify-content: center;
   background-color: $dark;
   padding: 10px 0;
+  display: none;
+
+  &.visible {
+    display: flex;
+  }
 }
 
 .sort-buttons {

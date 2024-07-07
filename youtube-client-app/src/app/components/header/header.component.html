@@ -11,7 +11,9 @@
         <mat-icon>search</mat-icon>
       </app-custom-button>
     </div>
-    <app-custom-button [buttonClass]="'settings-button'">
+    <app-custom-button
+      [buttonClass]="'settings-button'"
+      (click)="onToggleFiltering()">
       <mat-icon>settings</mat-icon>
     </app-custom-button>
   </div>

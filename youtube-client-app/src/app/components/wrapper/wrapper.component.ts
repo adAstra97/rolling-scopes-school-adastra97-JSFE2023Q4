@@ -10,4 +10,10 @@ import { HeaderComponent } from '../header/header.component';
   templateUrl: './wrapper.component.html',
   styleUrl: './wrapper.component.scss',
 })
-export class WrapperComponent {}
+export class WrapperComponent {
+  public isFilteringVisible: boolean = false;
+
+  public toggleFiltering() {
+    this.isFilteringVisible = !this.isFilteringVisible;
+  }
+}
