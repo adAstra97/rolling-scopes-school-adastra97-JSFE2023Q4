@@ -1,5 +1,5 @@
 <mat-toolbar class="header">
-  <a href="/" class="logo" aria-label="YouTube" title="Main page">
+  <a href="/" class="logo" aria-label="YouTube">
     <mat-icon>play_arrow</mat-icon>
   </a>
   <div class="header-center">
@@ -7,13 +7,13 @@
       <mat-form-field appearance="outline" style="height: 40px">
         <input matInput class="search-input" placeholder="Enter your request" />
       </mat-form-field>
-      <button mat-button matSuffix class="search-button" title="Search">
+      <app-custom-button [buttonClass]="'search-button'">
         <mat-icon>search</mat-icon>
-      </button>
+      </app-custom-button>
     </div>
-    <button mat-icon-button class="settings-button" title="Settings">
+    <app-custom-button [buttonClass]="'settings-button'">
       <mat-icon>settings</mat-icon>
-    </button>
+    </app-custom-button>
   </div>
   <mat-card>
     <mat-card-title-group>

@@ -5,6 +5,8 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
 import { MatToolbarModule } from '@angular/material/toolbar';
 
+import { CustomButtonComponent } from '../custom-button/custom-button.component';
+
 @Component({
   selector: 'app-header',
   standalone: true,
@@ -16,6 +18,7 @@ import { MatToolbarModule } from '@angular/material/toolbar';
     MatCardModule,
     MatFormFieldModule,
     MatInputModule,
+    CustomButtonComponent,
   ],
 })
 export class HeaderComponent {}
