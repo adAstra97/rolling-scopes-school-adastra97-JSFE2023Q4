@@ -3,7 +3,6 @@
 .filtering {
   align-items: center;
   justify-content: center;
-  background-color: $dark;
   padding: 10px 0;
   display: none;
 
@@ -27,7 +26,10 @@
   align-items: center;
   gap: 10px;
 
-  & button {
-    pointer-events: none;
+  & label {
+    color: $light-pink;
+    font-weight: 500;
+    font-size: 14px;
+    margin: 0 5px;
   }
 }

@@ -32,3 +32,22 @@
     border-color: $white;
   }
 }
+
+.more-button {
+  font-size: 12px;
+  width: 120px;
+  height: 32px;
+  background-color: transparent;
+  border: none;
+  cursor: pointer;
+  border: 1px solid $grey;
+  color: $grey;
+  border-radius: 4px;
+  transition: all 0.2s;
+
+  &:hover {
+    color: $light-pink;
+    border-color: $light-pink;
+    box-shadow: 0 0 0 1px $light-pink;
+  }
+}

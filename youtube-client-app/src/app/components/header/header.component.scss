@@ -1,7 +1,6 @@
 @import "../../styles/variables.scss";
 
 :host {
-  background-color: $dark;
   display: inline-block;
   width: 100%;
   padding: 10px 0;
@@ -67,14 +66,14 @@
 }
 
 // login
-.mat-mdc-card-title-group {
+mat-card-title-group {
   display: flex;
   align-items: center;
   justify-content: flex-end;
   gap: 7px;
 }
 
-.mat-mdc-card-subtitle {
+mat-card-subtitle {
   width: 100px;
   text-align: end;
   overflow: hidden;
