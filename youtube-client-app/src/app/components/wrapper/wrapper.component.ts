@@ -17,6 +17,8 @@ export class WrapperComponent {
   public isFilteringVisible: boolean = false;
   public searchResponseList = youTubeResponse.items;
   public searchItems: ISearchItem[] = [];
+  public sortField: string = '';
+  public sortOrder: 'asc' | 'desc' = 'asc';
 
   public toggleFiltering() {
     this.isFilteringVisible = !this.isFilteringVisible;
@@ -30,5 +32,18 @@ export class WrapperComponent {
     this.searchItems = this.searchResponseList.filter(item =>
       item.snippet.title.toLowerCase().includes(value.toLowerCase())
     );
+
+    this.sortField = '';
+  }
+
+  public onSort(field: string) {
+    if (!this.searchItems.length) return;
+
+    if (this.sortField === field) {
+      this.sortOrder = this.sortOrder === 'asc' ? 'desc' : 'asc';
+    } else {
+      this.sortField = field;
+      this.sortOrder = 'asc';
+    }
   }
 }

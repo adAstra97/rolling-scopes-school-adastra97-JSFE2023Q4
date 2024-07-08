@@ -1,5 +1,5 @@
 import { NgClass } from '@angular/common';
-import { Component, Input } from '@angular/core';
+import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
@@ -13,4 +13,14 @@ import { MatInputModule } from '@angular/material/input';
 })
 export class FilteringComponent {
   @Input() isFilteringVisible: boolean = false;
+  @Output() sortByDate = new EventEmitter<void>();
+  @Output() sortByViews = new EventEmitter<void>();
+
+  onSortByDate() {
+    this.sortByDate.emit();
+  }
+
+  onSortByViews() {
+    this.sortByViews.emit();
+  }
 }

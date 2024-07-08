@@ -1,8 +1,8 @@
 <div class="filtering" [ngClass]="{ visible: isFilteringVisible }">
   <div class="sort-buttons">
     <span>Sorting by:</span>
-    <button mat-button>date</button>
-    <button mat-button>count of views</button>
+    <button mat-button (click)="onSortByDate()">date</button>
+    <button mat-button (click)="onSortByViews()">count of views</button>
   </div>
   <div class="sort-field">
     <label for="filter-input">by word or sentence</label>

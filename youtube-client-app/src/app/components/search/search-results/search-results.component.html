@@ -1,5 +1,5 @@
 <div class="search-results">
   <app-search-item
-    *ngFor="let searchItem of searchItems"
+    *ngFor="let searchItem of searchItems | sortBy: sortField : sortOrder"
     [searchItem]="searchItem"></app-search-item>
 </div>
