@@ -13,9 +13,7 @@ export class SortByPipe implements PipeTransform {
     field: string,
     order: 'asc' | 'desc'
   ): ISearchItem[] {
-    if (!searchResults.length || !field) {
-      return searchResults;
-    }
+    if (!searchResults.length || !field) return searchResults;
 
     const sortOrder = order === 'asc' ? 1 : -1;
     return searchResults.sort((a, b) => {

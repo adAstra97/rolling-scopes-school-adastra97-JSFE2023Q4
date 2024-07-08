@@ -19,15 +19,14 @@ export class WrapperComponent {
   public searchItems: ISearchItem[] = [];
   public sortField: string = '';
   public sortOrder: 'asc' | 'desc' = 'asc';
+  public filterValue: string = '';
 
   public toggleFiltering() {
     this.isFilteringVisible = !this.isFilteringVisible;
   }
 
   public onSearchResults(value: string) {
-    if (!value.trim()) {
-      return;
-    }
+    if (!value.trim()) return;
 
     this.searchItems = this.searchResponseList.filter(item =>
       item.snippet.title.toLowerCase().includes(value.toLowerCase())
@@ -45,5 +44,11 @@ export class WrapperComponent {
       this.sortField = field;
       this.sortOrder = 'asc';
     }
+  }
+
+  public onFilterByValue(value: string) {
+    if (!this.searchItems.length) return;
+
+    this.filterValue = value;
   }
 }
