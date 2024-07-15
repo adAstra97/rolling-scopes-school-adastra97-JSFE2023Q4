@@ -1,0 +1,53 @@
+@import "../../../../styles/variables.scss";
+
+.search-button,
+.settings-button {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 40px;
+  border: 1px solid $grey;
+  cursor: pointer;
+  border-radius: 4px;
+  transition: all 0.2s;
+  color: $grey;
+  background-color: transparent;
+}
+
+.search-button {
+  width: 42px;
+
+  &:hover {
+    color: $light-pink;
+    border-color: $light-pink;
+    box-shadow: 0 0 0 1px $light-pink;
+  }
+}
+
+.settings-button {
+  width: 40px;
+
+  &:hover {
+    color: $white;
+    border-color: $white;
+  }
+}
+
+.more-button {
+  font-size: 12px;
+  width: 120px;
+  height: 32px;
+  background-color: transparent;
+  border: none;
+  cursor: pointer;
+  border: 1px solid $grey;
+  color: $grey;
+  border-radius: 4px;
+  transition: all 0.2s;
+
+  &:hover {
+    color: $light-pink;
+    border-color: $light-pink;
+    box-shadow: 0 0 0 1px $light-pink;
+  }
+}

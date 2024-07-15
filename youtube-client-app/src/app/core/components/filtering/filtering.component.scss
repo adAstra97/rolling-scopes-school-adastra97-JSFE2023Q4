@@ -1,0 +1,35 @@
+@import "../../../../styles/variables.scss";
+
+.filtering {
+  align-items: center;
+  justify-content: center;
+  padding: 10px 0;
+  display: none;
+
+  &.visible {
+    display: flex;
+  }
+}
+
+.sort-buttons {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+
+  & span {
+    color: $grey;
+  }
+}
+
+.sort-field {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  & label {
+    color: $light-pink;
+    font-weight: 500;
+    font-size: 14px;
+    margin: 0 10px;
+  }
+}
