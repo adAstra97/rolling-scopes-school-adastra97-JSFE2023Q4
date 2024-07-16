@@ -1,4 +1,7 @@
 import { Component, EventEmitter, Output } from '@angular/core';
+import { Observable } from 'rxjs';
+
+import { DataService } from '../../services/data.service';
 
 @Component({
   selector: 'app-header',
@@ -10,13 +13,21 @@ export class HeaderComponent {
   public searchValue: string = '';
 
   @Output() toggleFilterEvent = new EventEmitter<void>();
-  @Output() searchEvent = new EventEmitter<string>();
+
+  constructor(private dataService: DataService) {}
 
   onToggleFiltering() {
     this.toggleFilterEvent.emit();
   }
 
   onSearch() {
-    this.searchEvent.emit(this.searchValue);
+    const searchItems = this.dataService.getSearchItems(this.searchValue);
+    if (searchItems instanceof Observable) {
+      searchItems.subscribe(items => {
+        this.dataService.setSearchItems(items);
+      });
+    } else {
+      this.dataService.setSearchItems(searchItems);
+    }
   }
 }

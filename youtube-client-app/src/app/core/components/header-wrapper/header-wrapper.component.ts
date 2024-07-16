@@ -1,15 +1,15 @@
 import { Component } from '@angular/core';
 
 import { youTubeResponse } from '../../../shared/mocks/mock-response';
-import { ISearchItem } from '../../../youtube/models/search-item.model';
+import { ISearchItem } from '../../../shared/models/search-item.model';
 
 @Component({
-  selector: 'app-wrapper',
+  selector: 'app-header-wrapper',
   standalone: false,
-  templateUrl: './wrapper.component.html',
-  styleUrl: './wrapper.component.scss',
+  templateUrl: './header-wrapper.component.html',
+  styleUrl: './header-wrapper.component.scss',
 })
-export class WrapperComponent {
+export class HeaderWrapperComponent {
   public isFilteringVisible: boolean = false;
   public searchResponseList = youTubeResponse.items;
   public searchItems: ISearchItem[] = [];
@@ -19,16 +19,6 @@ export class WrapperComponent {
 
   public toggleFiltering() {
     this.isFilteringVisible = !this.isFilteringVisible;
-  }
-
-  public onSearchResults(value: string) {
-    if (!value.trim()) return;
-
-    this.searchItems = this.searchResponseList.filter((item: ISearchItem) =>
-      item.snippet.title.toLowerCase().includes(value.toLowerCase())
-    );
-
-    this.sortField = '';
   }
 
   public onSort(field: string) {

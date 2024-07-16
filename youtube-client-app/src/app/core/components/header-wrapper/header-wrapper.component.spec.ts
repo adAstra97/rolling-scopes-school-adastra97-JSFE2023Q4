@@ -1,17 +1,17 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { WrapperComponent } from './wrapper.component';
+import { HeaderWrapperComponent } from './header-wrapper.component';
 
-describe('WrapperComponent', () => {
-  let component: WrapperComponent;
-  let fixture: ComponentFixture<WrapperComponent>;
+describe('HeaderWrapperComponent', () => {
+  let component: HeaderWrapperComponent;
+  let fixture: ComponentFixture<HeaderWrapperComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [WrapperComponent],
+      imports: [HeaderWrapperComponent],
     }).compileComponents();
 
-    fixture = TestBed.createComponent(WrapperComponent);
+    fixture = TestBed.createComponent(HeaderWrapperComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });

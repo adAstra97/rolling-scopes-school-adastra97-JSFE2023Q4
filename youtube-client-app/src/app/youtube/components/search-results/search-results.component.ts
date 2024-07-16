@@ -1,6 +1,8 @@
-import { Component, Input } from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Subscription } from 'rxjs';
 
-import { ISearchItem } from '../../models/search-item.model';
+import { DataService } from '../../../core/services/data.service';
+import { ISearchItem } from '../../../shared/models/search-item.model';
 
 @Component({
   selector: 'app-search-results',
@@ -8,9 +10,23 @@ import { ISearchItem } from '../../models/search-item.model';
   templateUrl: './search-results.component.html',
   styleUrl: './search-results.component.scss',
 })
-export class SearchResultsComponent {
-  @Input() searchItems: ISearchItem[] = [];
-  @Input() sortField: string = '';
-  @Input() sortOrder: 'asc' | 'desc' = 'asc';
-  @Input() filterValue: string = '';
+export class SearchResultsComponent implements OnInit, OnDestroy {
+  searchItems: ISearchItem[] = [];
+  private subscription!: Subscription;
+
+  constructor(private dataService: DataService) {}
+
+  ngOnInit() {
+    this.subscription = this.dataService
+      .getResultSearchItems()
+      .subscribe(items => {
+        this.searchItems = items;
+
+        console.log(items);
+      });
+  }
+
+  ngOnDestroy() {
+    this.subscription.unsubscribe();
+  }
 }

@@ -1,13 +1,11 @@
-<app-header
-  (toggleFilterEvent)="toggleFiltering()"
-  (searchEvent)="onSearchResults($event)"></app-header>
+<app-header (toggleFilterEvent)="toggleFiltering()"></app-header>
 <app-filtering
   [isFilteringVisible]="isFilteringVisible"
   (sortByDate)="onSort('date')"
   (sortByViews)="onSort('views')"
   (filterByValue)="onFilterByValue($event)"></app-filtering>
-<app-search-results
+<!-- <app-search-results
   [searchItems]="searchItems"
   [sortField]="sortField"
   [sortOrder]="sortOrder"
-  [filterValue]="filterValue"></app-search-results>
+  [filterValue]="filterValue"></app-search-results> -->

@@ -1,6 +1,6 @@
 import { Pipe, PipeTransform } from '@angular/core';
 
-import { ISearchItem } from '../../../youtube/models/search-item.model';
+import { ISearchItem } from '../../../shared/models/search-item.model';
 
 @Pipe({
   name: 'sortBy',

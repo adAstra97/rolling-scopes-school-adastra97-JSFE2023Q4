@@ -10,8 +10,6 @@ import { MatToolbarModule } from '@angular/material/toolbar';
 
 import { CustomButtonComponent } from './components/custom-button/custom-button.component';
 import { ColoredBorderDirective } from './directives/colored-border/colored-border.directive';
-import { FilterByValuePipe } from './pipes/filterByValue/filter-by-value.pipe';
-import { SortByPipe } from './pipes/sortBy/sort-by.pipe';
 
 const materialModules = [
   MatFormFieldModule,
@@ -23,16 +21,9 @@ const materialModules = [
 ];
 
 @NgModule({
-  declarations: [
-    CustomButtonComponent,
-    ColoredBorderDirective,
-    SortByPipe,
-    FilterByValuePipe,
-  ],
+  declarations: [CustomButtonComponent, ColoredBorderDirective],
   imports: [CommonModule, ...materialModules],
   exports: [
-    SortByPipe,
-    FilterByValuePipe,
     CustomButtonComponent,
     ColoredBorderDirective,
     FormsModule,
