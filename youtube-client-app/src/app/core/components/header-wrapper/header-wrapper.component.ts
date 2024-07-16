@@ -1,7 +1,6 @@
 import { Component } from '@angular/core';
 
-import { youTubeResponse } from '../../../shared/mocks/mock-response';
-import { ISearchItem } from '../../../shared/models/search-item.model';
+import { FilterService } from '../../services/filter/filter.service';
 
 @Component({
   selector: 'app-header-wrapper',
@@ -11,30 +10,18 @@ import { ISearchItem } from '../../../shared/models/search-item.model';
 })
 export class HeaderWrapperComponent {
   public isFilteringVisible: boolean = false;
-  public searchResponseList = youTubeResponse.items;
-  public searchItems: ISearchItem[] = [];
-  public sortField: string = '';
-  public sortOrder: 'asc' | 'desc' = 'asc';
-  public filterValue: string = '';
+
+  constructor(private filterService: FilterService) {}
 
   public toggleFiltering() {
     this.isFilteringVisible = !this.isFilteringVisible;
   }
 
-  public onSort(field: string) {
-    if (!this.searchItems.length) return;
-
-    if (this.sortField === field) {
-      this.sortOrder = this.sortOrder === 'asc' ? 'desc' : 'asc';
-    } else {
-      this.sortField = field;
-      this.sortOrder = 'asc';
-    }
+  onFilterValueChange(value: string) {
+    this.filterService.setFilterValue(value);
   }
 
-  public onFilterByValue(value: string) {
-    if (!this.searchItems.length) return;
-
-    this.filterValue = value;
+  onSortFieldChange(field: string) {
+    this.filterService.setSortField(field);
   }
 }

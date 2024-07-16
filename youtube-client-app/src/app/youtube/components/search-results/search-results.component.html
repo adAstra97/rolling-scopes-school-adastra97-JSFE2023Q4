@@ -1,13 +1,6 @@
+<!-- <ng-container *ngIf="filteredItems.length > 0"> -->
 <app-search-item
-  *ngFor="let searchItem of searchItems"
-  [searchItem]="searchItem"></app-search-item>
-
-<!-- <div class="search-results">
-  <app-search-item
-    *ngFor="
-      let searchItem of searchItems
-        | filterByValue: filterValue
-        | sortBy: sortField : sortOrder
-    "
-    [searchItem]="searchItem"></app-search-item>
-</div> -->
+  *ngFor="let searchItem of filteredItems"
+  [searchItem]="searchItem">
+</app-search-item>
+<!-- </ng-container> -->

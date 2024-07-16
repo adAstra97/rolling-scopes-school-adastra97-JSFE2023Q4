@@ -1,9 +1,9 @@
 import { Injectable } from '@angular/core';
 import { BehaviorSubject, delay, of } from 'rxjs';
 
-import { youTubeResponse } from '../../shared/mocks/mock-response';
-import { ISearchItem } from '../../shared/models/search-item.model';
-import { ISearchResponse } from '../../shared/models/search-response.model';
+import { youTubeResponse } from '../../../shared/mocks/mock-response';
+import { ISearchItem } from '../../../shared/models/search-item.model';
+import { ISearchResponse } from '../../../shared/models/search-response.model';
 
 @Injectable({
   providedIn: 'root',

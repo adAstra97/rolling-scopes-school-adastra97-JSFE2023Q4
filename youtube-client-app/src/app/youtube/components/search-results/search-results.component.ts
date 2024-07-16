@@ -1,7 +1,8 @@
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import { Subscription } from 'rxjs';
 
-import { DataService } from '../../../core/services/data.service';
+import { DataService } from '../../../core/services/data/data.service';
+import { FilterService } from '../../../core/services/filter/filter.service';
 import { ISearchItem } from '../../../shared/models/search-item.model';
 
 @Component({
@@ -12,21 +13,36 @@ import { ISearchItem } from '../../../shared/models/search-item.model';
 })
 export class SearchResultsComponent implements OnInit, OnDestroy {
   searchItems: ISearchItem[] = [];
+  filteredItems!: ISearchItem[];
   private subscription!: Subscription;
 
-  constructor(private dataService: DataService) {}
+  constructor(
+    private dataService: DataService,
+    private filterService: FilterService
+  ) {}
 
   ngOnInit() {
     this.subscription = this.dataService
       .getResultSearchItems()
       .subscribe(items => {
         this.searchItems = items;
-
-        console.log(items);
+        this.filterItems();
       });
+
+    this.subscription.add(
+      this.filterService.getSortField().subscribe(() => this.filterItems())
+    );
+
+    this.subscription.add(
+      this.filterService.getFilterValue().subscribe(() => this.filterItems())
+    );
   }
 
   ngOnDestroy() {
     this.subscription.unsubscribe();
+  }
+
+  filterItems() {
+    this.filteredItems = this.filterService.filterItems(this.searchItems);
   }
 }

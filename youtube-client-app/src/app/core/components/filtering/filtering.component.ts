@@ -8,21 +8,25 @@ import { Component, EventEmitter, Input, Output } from '@angular/core';
 })
 export class FilteringComponent {
   @Input() isFilteringVisible: boolean = false;
-  @Output() sortByDate = new EventEmitter<void>();
-  @Output() sortByViews = new EventEmitter<void>();
-  @Output() filterByValue = new EventEmitter<string>();
+
+  @Output() filterValueChange = new EventEmitter<string>();
+  @Output() sortFieldChange = new EventEmitter<string>();
+
+  filterValue: string = '';
+  sortField: string = 'date';
+  sortOrder: 'asc' | 'desc' = 'asc';
+
+  onFilterValueChange(event: Event) {
+    if (event.target instanceof HTMLInputElement) {
+      this.filterValueChange.emit(event.target.value);
+    }
+  }
 
   onSortByDate() {
-    this.sortByDate.emit();
+    this.sortFieldChange.emit('date');
   }
 
   onSortByViews() {
-    this.sortByViews.emit();
-  }
-
-  onFilterByValue(event: Event) {
-    if (event.target instanceof HTMLInputElement) {
-      this.filterByValue.emit(event.target.value);
-    }
+    this.sortFieldChange.emit('views');
   }
 }

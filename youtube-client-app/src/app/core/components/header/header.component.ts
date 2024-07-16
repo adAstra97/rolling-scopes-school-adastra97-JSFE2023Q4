@@ -1,7 +1,7 @@
 import { Component, EventEmitter, Output } from '@angular/core';
 import { Observable } from 'rxjs';
 
-import { DataService } from '../../services/data.service';
+import { DataService } from '../../services/data/data.service';
 
 @Component({
   selector: 'app-header',
@@ -21,6 +21,8 @@ export class HeaderComponent {
   }
 
   onSearch() {
+    if (this.searchValue === '') return;
+
     const searchItems = this.dataService.getSearchItems(this.searchValue);
     if (searchItems instanceof Observable) {
       searchItems.subscribe(items => {
