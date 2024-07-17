@@ -20,10 +20,14 @@
       <mat-icon>settings</mat-icon>
     </app-custom-button>
   </div>
-  <mat-card>
-    <mat-card-title-group>
-      <mat-card-subtitle>Veronika</mat-card-subtitle>
+  <button *ngIf="!isLoggedIn(); else logoutCard" class="auth-button">
+    <span>Login</span>
+    <mat-icon class="header-person">person</mat-icon>
+  </button>
+  <ng-template #logoutCard>
+    <button (click)="logout()" class="auth-button">
+      <span>Logout</span>
       <mat-icon class="header-person">person</mat-icon>
-    </mat-card-title-group>
-  </mat-card>
+    </button>
+  </ng-template>
 </mat-toolbar>

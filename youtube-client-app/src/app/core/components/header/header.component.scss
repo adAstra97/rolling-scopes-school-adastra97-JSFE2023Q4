@@ -11,6 +11,8 @@
   margin: 0 auto;
   display: grid;
   grid-template-areas: "logo form login";
+  grid-template-columns: 1fr 6fr 1fr;
+
 
   &-center {
     display: flex;
@@ -25,12 +27,6 @@
     display: flex;
     max-width: 670px;
     gap: 5px;
-  }
-
-  &-person {
-    background-color: $pink;
-    border-radius: 50%;
-    padding: 4px;
   }
 }
 
@@ -74,17 +70,26 @@
 }
 
 // login
-mat-card-title-group {
+.auth-button {
   display: flex;
   align-items: center;
-  justify-content: flex-end;
-  gap: 7px;
-}
-
-mat-card-subtitle {
   width: 100px;
-  text-align: end;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  background-color: transparent;
+  border: 0;
+  gap: 5px;
+  color: $white;
+  cursor: pointer;
+
+  span {
+    width: 50px;
+    color: $white;
+    font-size: 16px;
+    font-family: Roboto, sans-serif;
+  }
+
+  mat-icon {
+    background-color: $pink;
+    border-radius: 50%;
+    padding: 4px;
+  }
 }
