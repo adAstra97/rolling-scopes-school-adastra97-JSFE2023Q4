@@ -15,6 +15,6 @@ import { NotFoundPageComponent } from './pages/not-found-page/not-found-page.com
     NotFoundPageComponent,
   ],
   imports: [CommonModule, SharedModule],
-  exports: [HeaderWrapperComponent, NotFoundPageComponent],
+  exports: [HeaderWrapperComponent],
 })
 export class CoreModule {}

@@ -1,0 +1,26 @@
+@import "../../../../styles/variables.scss";
+
+.not-found {
+  height: calc(100vh - 150px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: $light-pink;
+
+  &__title {
+    font-size: 200px;
+    font-weight: 300;
+    line-height: 1.03;
+    margin: 0;
+  }
+
+  &__message {
+    font-size: 20px;
+    margin: 0 0 20px;
+  }
+
+  a {
+    font-size: 18px;
+  }
+}
