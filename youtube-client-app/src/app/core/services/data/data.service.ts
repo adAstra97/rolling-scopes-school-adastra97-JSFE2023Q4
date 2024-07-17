@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { BehaviorSubject, delay, of } from 'rxjs';
+import { BehaviorSubject, delay, Observable, of } from 'rxjs';
 
 import { youTubeResponse } from '../../../shared/mocks/mock-response';
 import { ISearchItem } from '../../../shared/models/search-item.model';
@@ -9,20 +9,16 @@ import { ISearchResponse } from '../../../shared/models/search-response.model';
   providedIn: 'root',
 })
 export class DataService {
-  private readonly youtubeResponse: ISearchResponse;
+  private readonly youtubeResponse: ISearchResponse = youTubeResponse;
   private searchItems: BehaviorSubject<ISearchItem[]> = new BehaviorSubject<
     ISearchItem[]
   >([]);
 
-  constructor() {
-    this.youtubeResponse = youTubeResponse;
-  }
-
-  getAllItems() {
+  public getAllItems(): ISearchItem[] {
     return this.youtubeResponse.items;
   }
 
-  getSearchItems(value: string) {
+  public getSearchItems(value: string): Observable<ISearchItem[]> | never[] {
     if (!value.trim()) return [];
 
     const items = this.youtubeResponse.items.filter((item: ISearchItem) =>
@@ -32,15 +28,15 @@ export class DataService {
     return of(items).pipe(delay(200));
   }
 
-  setSearchItems(items: ISearchItem[]) {
+  public setSearchItems(items: ISearchItem[]): void {
     this.searchItems.next(items);
   }
 
-  getResultSearchItems() {
+  public getResultSearchItems(): Observable<ISearchItem[]> {
     return this.searchItems.asObservable();
   }
 
-  getItem(id: string) {
+  public getItem(id: string): ISearchItem | undefined {
     return this.youtubeResponse.items.find(
       (item: ISearchItem) => item.id === id
     );

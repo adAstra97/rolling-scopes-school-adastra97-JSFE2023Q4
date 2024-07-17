@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { BehaviorSubject } from 'rxjs';
+import { BehaviorSubject, Observable } from 'rxjs';
 
 import { ISearchItem } from '../../../shared/models/search-item.model';
 
@@ -15,30 +15,30 @@ export class FilterService {
     views: 'desc',
   };
 
-  filterItems(items: ISearchItem[]): ISearchItem[] {
+  public filterItems(items: ISearchItem[]): ISearchItem[] {
     if (items.length === 0) return [];
 
     return this.filterByValue(items).sort((a, b) => this.sortBy(a, b));
   }
 
-  getFilterValue() {
+  public getFilterValue(): Observable<string> {
     return this.filterValue.asObservable();
   }
 
-  getSortField() {
+  public getSortField(): Observable<string> {
     return this.sortField.asObservable();
   }
 
-  setFilterValue(value: string) {
+  public setFilterValue(value: string): void {
     this.filterValue.next(value);
   }
 
-  setSortField(field: string) {
+  public setSortField(field: string): void {
     this.toggleSortOrder(field);
     this.sortField.next(field);
   }
 
-  private toggleSortOrder(field: string) {
+  private toggleSortOrder(field: string): void {
     this.sortOrders[field] = this.sortOrders[field] === 'asc' ? 'desc' : 'asc';
     this.sortOrder.next(this.sortOrders[field]);
   }

@@ -12,8 +12,8 @@ import { ISearchItem } from '../../../shared/models/search-item.model';
   styleUrl: './search-results.component.scss',
 })
 export class SearchResultsComponent implements OnInit, OnDestroy {
-  searchItems: ISearchItem[] = [];
-  filteredItems!: ISearchItem[];
+  private searchItems: ISearchItem[] = [];
+  public filteredItems: ISearchItem[] = [];
   private subscription!: Subscription;
 
   constructor(
@@ -21,7 +21,7 @@ export class SearchResultsComponent implements OnInit, OnDestroy {
     private filterService: FilterService
   ) {}
 
-  ngOnInit() {
+  public ngOnInit(): void {
     this.subscription = this.dataService
       .getResultSearchItems()
       .subscribe(items => {
@@ -38,11 +38,11 @@ export class SearchResultsComponent implements OnInit, OnDestroy {
     );
   }
 
-  ngOnDestroy() {
+  public ngOnDestroy(): void {
     this.subscription.unsubscribe();
   }
 
-  filterItems() {
+  public filterItems(): void {
     this.filteredItems = this.filterService.filterItems(this.searchItems);
   }
 }

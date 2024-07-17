@@ -5,18 +5,24 @@ import { Directive, ElementRef, Input, OnInit, Renderer2 } from '@angular/core';
   standalone: false,
 })
 export class ColoredBorderDirective implements OnInit {
-  @Input() publishedDateString!: string;
+  @Input() public publishedDateString!: string;
 
   constructor(
     private el: ElementRef,
     private renderer: Renderer2
   ) {}
 
-  ngOnInit(): void {
+  public ngOnInit(): void {
     const currentDate = new Date();
     const publishedDate = new Date(this.publishedDateString);
+    const MILLISECONDS_PER_SECOND = 1000;
+    const SECONDS_PER_HOUR = 3600;
+    const HOURS_PER_DAY = 24;
     const timeDifference = currentDate.getTime() - publishedDate.getTime();
-    const daysDifference = Math.ceil(timeDifference / (1000 * 3600 * 24));
+    const daysDifference = Math.ceil(
+      timeDifference /
+        (MILLISECONDS_PER_SECOND * SECONDS_PER_HOUR * HOURS_PER_DAY)
+    );
 
     const HALF_YEAR = 180;
     const MONTH = 30;

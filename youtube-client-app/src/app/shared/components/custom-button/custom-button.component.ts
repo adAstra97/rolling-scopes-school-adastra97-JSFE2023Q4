@@ -7,9 +7,5 @@ import { Component, Input } from '@angular/core';
   styleUrl: './custom-button.component.scss',
 })
 export class CustomButtonComponent {
-  @Input() buttonClass: string;
-
-  constructor() {
-    this.buttonClass = '';
-  }
+  @Input() public buttonClass = '';
 }

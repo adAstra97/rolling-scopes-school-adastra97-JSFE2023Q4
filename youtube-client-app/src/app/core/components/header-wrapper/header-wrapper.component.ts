@@ -13,15 +13,15 @@ export class HeaderWrapperComponent {
 
   constructor(private filterService: FilterService) {}
 
-  public toggleFiltering() {
+  public toggleFiltering(): void {
     this.isFilteringVisible = !this.isFilteringVisible;
   }
 
-  onFilterValueChange(value: string) {
+  public onFilterValueChange(value: string): void {
     this.filterService.setFilterValue(value);
   }
 
-  onSortFieldChange(field: string) {
+  public onSortFieldChange(field: string): void {
     this.filterService.setSortField(field);
   }
 }

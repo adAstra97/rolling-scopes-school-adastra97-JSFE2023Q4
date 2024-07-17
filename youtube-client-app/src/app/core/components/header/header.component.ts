@@ -12,15 +12,15 @@ import { DataService } from '../../services/data/data.service';
 export class HeaderComponent {
   public searchValue: string = '';
 
-  @Output() toggleFilterEvent = new EventEmitter<void>();
+  @Output() private toggleFilterEvent = new EventEmitter<void>();
 
   constructor(private dataService: DataService) {}
 
-  onToggleFiltering() {
+  public onToggleFiltering(): void {
     this.toggleFilterEvent.emit();
   }
 
-  onSearch() {
+  public onSearch(): void {
     if (this.searchValue === '') return;
 
     const searchItems = this.dataService.getSearchItems(this.searchValue);
