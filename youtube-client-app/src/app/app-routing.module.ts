@@ -14,6 +14,12 @@ const routes: Routes = [
       import('./youtube/youtube.module').then(m => m.YoutubeModule),
     // canActive: [];
   },
+  {
+    path: 'login',
+    title: 'Login page',
+    loadChildren: () => import('./auth/auth.module').then(m => m.AuthModule),
+    // canActive: [];
+  },
 ];
 
 @NgModule({
