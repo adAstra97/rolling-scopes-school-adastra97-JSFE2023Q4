@@ -10,7 +10,7 @@ import { Router } from '@angular/router';
 export class NotFoundPageComponent {
   constructor(private router: Router) {}
 
-  public goToHomePage() {
+  public goToHomePage(): void {
     this.router.navigateByUrl('/');
   }
 }

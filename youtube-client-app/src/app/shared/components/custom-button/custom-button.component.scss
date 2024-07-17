@@ -33,7 +33,9 @@
   }
 }
 
-.more-button {
+.more-button,
+.login-button,
+.back-button {
   font-size: 12px;
   width: 120px;
   height: 32px;
@@ -50,4 +52,14 @@
     border-color: $light-pink;
     box-shadow: 0 0 0 1px $light-pink;
   }
+}
+
+.login-button,
+.back-button {
+  font-size: 18px;
+  height: 40px;
+  margin: 0 auto;
+  display: block;
+  border: 1px solid $white;
+  color: $white;
 }

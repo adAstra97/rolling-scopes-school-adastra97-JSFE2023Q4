@@ -14,6 +14,5 @@ import { YoutubeRoutingModule } from './youtube-routing.module';
     MainPageComponent,
   ],
   imports: [CommonModule, SharedModule, YoutubeRoutingModule],
-  exports: [],
 })
 export class YoutubeModule {}

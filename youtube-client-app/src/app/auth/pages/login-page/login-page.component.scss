@@ -1,0 +1,26 @@
+@import "../../../../styles/variables.scss";
+
+:host {
+  height: calc(100vh - 30%);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.login {
+  width: 340px;
+  margin: 0 auto;
+  padding: 30px 20px;
+  background-color: $card;
+  border-radius: 8px;
+  box-shadow: inset -6px 0 14px -6px rgba(50, 50, 50, 0.5), inset 6px 0 14px -6px rgba(50, 50, 50, 0.5);
+
+
+  &__title {
+    font-size: 22px;
+    font-weight: 500;
+    line-height: 1.03;
+    color: $light-pink;
+    margin-bottom: 20px;
+  }
+}
