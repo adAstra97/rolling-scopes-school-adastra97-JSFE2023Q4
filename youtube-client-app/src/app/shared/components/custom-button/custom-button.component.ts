@@ -8,4 +8,5 @@ import { Component, Input } from '@angular/core';
 })
 export class CustomButtonComponent {
   @Input() public buttonClass = '';
+  public buttonType: 'button' | 'submit' = 'button';
 }

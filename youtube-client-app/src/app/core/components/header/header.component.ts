@@ -1,4 +1,5 @@
 import { Component, EventEmitter, Output } from '@angular/core';
+import { Router } from '@angular/router';
 import { Observable } from 'rxjs';
 
 import { DataService } from '../../services/data/data.service';
@@ -14,7 +15,10 @@ export class HeaderComponent {
 
   @Output() private toggleFilterEvent = new EventEmitter<void>();
 
-  constructor(private dataService: DataService) {}
+  constructor(
+    private dataService: DataService,
+    private router: Router
+  ) {}
 
   public onToggleFiltering(): void {
     this.toggleFilterEvent.emit();
@@ -31,5 +35,9 @@ export class HeaderComponent {
     } else {
       this.dataService.setSearchItems(searchItems);
     }
+  }
+
+  public goToHomePage(): void {
+    this.router.navigateByUrl('/');
   }
 }

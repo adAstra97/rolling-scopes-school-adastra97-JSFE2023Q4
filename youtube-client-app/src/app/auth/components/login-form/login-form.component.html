@@ -1,11 +1,15 @@
-<form class="form">
+<form class="form" [formGroup]="loginForm" (ngSubmit)="onLoginSubmit()">
   <mat-form-field>
     <mat-label>Username</mat-label>
-    <input matInput placeholder="Enter your username" />
+    <input matInput placeholder="Enter your username" formControlName="login" />
   </mat-form-field>
   <mat-form-field>
     <mat-label>Password</mat-label>
-    <input matInput type="password" placeholder="Enter your password" />
+    <input
+      matInput
+      type="password"
+      placeholder="Enter your password"
+      formControlName="password" />
   </mat-form-field>
   <app-custom-button [buttonClass]="'login-button'">Login</app-custom-button>
 </form>

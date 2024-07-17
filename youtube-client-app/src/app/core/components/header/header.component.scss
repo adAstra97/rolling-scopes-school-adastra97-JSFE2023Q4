@@ -45,6 +45,7 @@
   border-radius: 10px;
   box-shadow: 0 0 15px 0px $pink-shadow;
   transition: box-shadow 0.2s;
+  cursor: pointer;
 
   &:hover {
     box-shadow: none;
