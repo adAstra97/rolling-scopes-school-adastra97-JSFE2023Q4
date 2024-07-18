@@ -9,5 +9,5 @@ import { ISearchItem } from '../../../../shared/models/search-item.model';
   styleUrl: './statistics.component.scss',
 })
 export class StatisticsComponent {
-  @Input() item!: ISearchItem;
+  @Input() public item!: ISearchItem;
 }

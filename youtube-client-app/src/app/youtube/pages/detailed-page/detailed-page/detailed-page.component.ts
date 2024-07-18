@@ -21,6 +21,10 @@ export class DetailedPageComponent implements OnInit {
     private dataService: DataService
   ) {}
 
+  private navigateTo404(): void {
+    this.router.navigateByUrl('/404');
+  }
+
   public ngOnInit(): void {
     this.subscription = this.route.params.subscribe(params => {
       const chosenItemId = params['id'];
@@ -33,10 +37,6 @@ export class DetailedPageComponent implements OnInit {
         this.navigateTo404();
       }
     });
-  }
-
-  private navigateTo404(): void {
-    this.router.navigateByUrl('/404');
   }
 
   public goBack(): void {
@@ -53,10 +53,4 @@ export class DetailedPageComponent implements OnInit {
     });
     return formatter.format(dateObject);
   }
-
-  // public ngOnInit(): void {
-  //   const chosenItemId = this.route.snapshot.params['id'];
-  //   this.chosenItem = this.dataService.getItem(chosenItemId);
-  //   console.log(chosenItemId);
-  // }
 }
