@@ -10,13 +10,17 @@
           placeholder="Enter your request"
           [(ngModel)]="searchValue" />
       </mat-form-field>
-      <app-custom-button [buttonClass]="'search-button'" (click)="onSearch()">
+      <app-custom-button
+        [buttonClass]="'search-button'"
+        (click)="onSearch()"
+        [ngClass]="{ disabled: !isLoggedIn() }">
         <mat-icon>search</mat-icon>
       </app-custom-button>
     </div>
     <app-custom-button
       [buttonClass]="'settings-button'"
-      (click)="onToggleFiltering()">
+      (click)="onToggleFiltering()"
+      [ngClass]="{ disabled: !isLoggedIn() }">
       <mat-icon>settings</mat-icon>
     </app-custom-button>
   </div>

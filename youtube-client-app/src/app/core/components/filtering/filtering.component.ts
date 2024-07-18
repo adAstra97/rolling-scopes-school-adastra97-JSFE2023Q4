@@ -25,4 +25,8 @@ export class FilteringComponent {
   public onSortByViews(): void {
     this.sortFieldChange.emit('views');
   }
+
+  public isLoggedIn(): boolean {
+    return !!localStorage.getItem('loginToken');
+  }
 }

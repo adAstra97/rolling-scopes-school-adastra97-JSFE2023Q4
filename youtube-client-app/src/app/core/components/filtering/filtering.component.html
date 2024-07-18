@@ -1,4 +1,6 @@
-<div class="filtering" [ngClass]="{ visible: isFilteringVisible }">
+<div
+  class="filtering"
+  [ngClass]="{ visible: isFilteringVisible && isLoggedIn() }">
   <div class="sort-buttons">
     <span>Sorting by:</span>
     <button mat-button (click)="onSortByDate()">date</button>

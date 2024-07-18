@@ -29,6 +29,8 @@ export class HeaderComponent {
   public onSearch(): void {
     if (this.searchValue === '') return;
 
+    this.goToHomePage();
+
     const searchItems = this.dataService.getSearchItems(this.searchValue);
     if (searchItems instanceof Observable) {
       searchItems.subscribe(items => {
