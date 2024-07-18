@@ -12,20 +12,17 @@ const routes: Routes = [
   },
   {
     path: 'main',
-    title: 'Home page',
     canActivate: [AuthGuard],
     loadChildren: () =>
       import('./youtube/youtube.module').then(m => m.YoutubeModule),
   },
   {
     path: 'login',
-    title: 'Login page',
     canActivate: [AuthGuard],
     loadChildren: () => import('./auth/auth.module').then(m => m.AuthModule),
   },
   {
     path: '**',
-    title: 'Not found :(',
     canActivate: [AuthGuard],
     component: NotFoundPageComponent,
   },
