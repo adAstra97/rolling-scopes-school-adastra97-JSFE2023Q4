@@ -2,8 +2,8 @@
   <a class="logo" aria-label="YouTube" (click)="goToHomePage()">
     <mat-icon>play_arrow</mat-icon>
   </a>
-  <div class="header-center">
-    <div class="header-form">
+  <div class="header__center">
+    <div class="header__form">
       <mat-form-field appearance="outline" style="height: 40px">
         <input
           matInput
@@ -26,12 +26,12 @@
   </div>
   <button *ngIf="!isLoggedIn(); else logoutCard" class="auth-button">
     <span>Login</span>
-    <mat-icon class="header-person">person</mat-icon>
+    <mat-icon>person</mat-icon>
   </button>
   <ng-template #logoutCard>
     <button (click)="logout()" class="auth-button">
       <span>Logout</span>
-      <mat-icon class="header-person">person</mat-icon>
+      <mat-icon>person</mat-icon>
     </button>
   </ng-template>
 </mat-toolbar>

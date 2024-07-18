@@ -14,7 +14,7 @@
   justify-items: center;
 
 
-  &-center {
+  &__center {
     display: flex;
     align-items: center;
     justify-content: center;
@@ -26,7 +26,7 @@
     }
   }
 
-  &-form {
+  &__form {
     width: 40vw;
     min-width: 300px;
     display: flex;

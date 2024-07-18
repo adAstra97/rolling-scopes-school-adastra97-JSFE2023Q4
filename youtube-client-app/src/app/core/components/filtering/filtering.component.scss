@@ -9,27 +9,27 @@
   &.visible {
     display: flex;
   }
-}
 
-.sort-buttons {
-  display: flex;
-  align-items: center;
-  gap: 5px;
+  &__buttons {
+    display: flex;
+    align-items: center;
+    gap: 5px;
 
-  & span {
-    color: $grey;
+    & span {
+      color: $grey;
+    }
   }
-}
 
-.sort-field {
-  display: flex;
-  align-items: center;
-  gap: 10px;
+  &__field {
+    display: flex;
+    align-items: center;
+    gap: 10px;
 
-  & label {
-    color: $light-pink;
-    font-weight: 500;
-    font-size: 14px;
-    margin: 0 10px;
+    & label {
+      color: $light-pink;
+      font-weight: 500;
+      font-size: 14px;
+      margin: 0 10px;
+    }
   }
 }
