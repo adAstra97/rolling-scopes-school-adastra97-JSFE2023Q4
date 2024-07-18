@@ -6,6 +6,8 @@ import { Directive, ElementRef, Input, OnInit, Renderer2 } from '@angular/core';
 })
 export class ColoredBorderDirective implements OnInit {
   @Input() public publishedDateString!: string;
+  @Input() public styleProp: string = '';
+  @Input() public styleValue: string = '';
 
   constructor(
     private el: ElementRef,
@@ -28,27 +30,27 @@ export class ColoredBorderDirective implements OnInit {
     const MONTH = 30;
     const WEEK = 7;
 
-    let borderColor = '';
+    let styleValue = '';
 
     switch (true) {
       case daysDifference > HALF_YEAR:
-        borderColor = '#EB5757';
+        styleValue = '#EB5757';
         break;
       case daysDifference >= MONTH && daysDifference <= HALF_YEAR:
-        borderColor = '#F2C94C';
+        styleValue = '#F2C94C';
         break;
       case daysDifference >= WEEK && daysDifference < MONTH:
-        borderColor = '#27AE60';
+        styleValue = '#27AE60';
         break;
       default:
-        borderColor = '#2f80ed;';
+        styleValue = '#2f80ed';
         break;
     }
 
-    this.renderer.setStyle(
-      this.el.nativeElement,
-      'border-bottom',
-      `5px solid ${borderColor}`
-    );
+    if (this.styleValue) {
+      styleValue = this.styleValue;
+    }
+
+    this.renderer.setStyle(this.el.nativeElement, this.styleProp, styleValue);
   }
 }

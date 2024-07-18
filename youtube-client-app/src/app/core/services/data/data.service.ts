@@ -14,10 +14,6 @@ export class DataService {
     ISearchItem[]
   >([]);
 
-  public getAllItems(): ISearchItem[] {
-    return this.youtubeResponse.items;
-  }
-
   public getSearchItems(value: string): Observable<ISearchItem[]> | never[] {
     if (!value.trim()) return [];
 
@@ -34,6 +30,10 @@ export class DataService {
 
   public getResultSearchItems(): Observable<ISearchItem[]> {
     return this.searchItems.asObservable();
+  }
+
+  public getAllItems(): ISearchItem[] {
+    return this.youtubeResponse.items;
   }
 
   public getItem(id: string): ISearchItem | undefined {

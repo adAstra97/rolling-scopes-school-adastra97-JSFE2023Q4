@@ -7,7 +7,6 @@ import { ISearchItem } from '../../../shared/models/search-item.model';
   standalone: false,
 })
 export class FilterByValuePipe implements PipeTransform {
-  // eslint-disable-next-line class-methods-use-this
   transform(searchResults: ISearchItem[], filterValue: string): ISearchItem[] {
     if (!searchResults.length || !filterValue) return searchResults;
 

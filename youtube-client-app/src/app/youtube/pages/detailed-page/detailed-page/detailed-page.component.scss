@@ -1,0 +1,78 @@
+@import "../../../../../styles/variables.scss";
+
+.details {
+  display: flex;
+  flex-direction: row;
+  max-width: 1165px;
+  margin: 20px auto;
+
+  button {
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
+  }
+
+  &__left {
+    border-bottom-left-radius: 10px;
+    flex: 1;
+
+    img {
+      height: 100%;
+      max-width: 100%;
+    }
+  }
+
+  &__right {
+    display: grid;
+    grid-template-rows: 95px 30px 280px 60px;
+    max-width: 436px;
+    color: $white;
+    padding: 35px 35px 0;
+    border-top-right-radius: 10px;
+    border-bottom-right-radius: 10px;
+    background-color: $card;
+    border-bottom: 5px solid transparent;
+
+    b {
+      margin-bottom: 10px;
+      display: inline-block;
+    }
+
+    p {
+      font-size: 12px;
+      font-weight: 400;
+      line-height: 14.06px;
+      color: $grey;
+      max-height: 220px;
+      height: 100%;
+      overflow-x: auto;
+      margin: 0;
+    }
+
+    app-statistics {
+      align-self: center;
+    }
+  }
+
+  &__title {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    align-self: flex-start;
+    margin-bottom: 15px;
+
+    h3 {
+      font-size: 24px;
+      line-height: 28px;
+      font-weight: 700;
+      margin: 0;
+      max-width: 300px;
+    }
+
+    span {
+      font-size: 10px;
+      font-weight: 400;
+      line-height: 11.72px;
+      text-align: right;
+    }
+  }
+}

@@ -1,1 +1,26 @@
-<p>detailed-page works!</p>
+<mat-card class="details">
+  <button
+    mat-mini-fab
+    appColoredBorderDirective
+    [publishedDateString]="chosenItem.snippet.publishedAt"
+    [styleProp]="'background-color'"
+    (click)="goBack()">
+    <mat-icon>arrow_back</mat-icon>
+  </button>
+  <div class="details__left">
+    <img src="{{ chosenItem.snippet.thumbnails.high.url }}" alt="Video" />
+  </div>
+  <div
+    class="details__right"
+    appColoredBorderDirective
+    [publishedDateString]="chosenItem.snippet.publishedAt"
+    [styleProp]="'border-bottom-color'">
+    <div class="details__title">
+      <h3>{{ chosenItem.snippet.title }}</h3>
+      <span>{{ changeDateFormat(chosenItem.snippet.publishedAt) }}</span>
+    </div>
+    <b>Description:</b>
+    <p>{{ chosenItem.snippet.description }}</p>
+    <app-statistics [item]="chosenItem"></app-statistics>
+  </div>
+</mat-card>

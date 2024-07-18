@@ -10,7 +10,7 @@ const routes: Routes = [
     component: MainPageComponent,
   },
   {
-    path: 'details/:id',
+    path: ':id',
     component: DetailedPageComponent,
   },
 ];
