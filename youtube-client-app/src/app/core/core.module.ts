@@ -1,5 +1,6 @@
 import { CommonModule } from '@angular/common';
 import { NgModule } from '@angular/core';
+import { ReactiveFormsModule } from '@angular/forms';
 
 import { SharedModule } from '../shared/shared.module';
 import { FilteringComponent } from './components/filtering/filtering.component';
@@ -14,7 +15,7 @@ import { NotFoundPageComponent } from './pages/not-found-page/not-found-page.com
     HeaderComponent,
     NotFoundPageComponent,
   ],
-  imports: [CommonModule, SharedModule],
+  imports: [CommonModule, SharedModule, ReactiveFormsModule],
   exports: [HeaderComponent],
 })
 export class CoreModule {}

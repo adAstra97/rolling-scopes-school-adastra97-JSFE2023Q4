@@ -1,6 +1,7 @@
-import { Component, EventEmitter, Output } from '@angular/core';
+import { Component, EventEmitter, OnInit, Output } from '@angular/core';
+import { FormControl } from '@angular/forms';
 import { Router } from '@angular/router';
-import { Observable } from 'rxjs';
+import { debounceTime, distinctUntilChanged, filter, Observable } from 'rxjs';
 
 import { DataService } from '../../services/data/data.service';
 import { LoginService } from '../../services/login/login.service';
@@ -11,8 +12,8 @@ import { LoginService } from '../../services/login/login.service';
   templateUrl: './toolbar.component.html',
   styleUrl: './toolbar.component.scss',
 })
-export class ToolbarComponent {
-  public searchValue: string = '';
+export class ToolbarComponent implements OnInit {
+  public seachInput: FormControl = new FormControl();
 
   @Output() private toggleFilterEvent = new EventEmitter<void>();
 
@@ -22,16 +23,24 @@ export class ToolbarComponent {
     private loginService: LoginService
   ) {}
 
+  public ngOnInit(): void {
+    this.seachInput.valueChanges
+      .pipe(
+        filter(value => value.length >= 3),
+        debounceTime(500),
+        distinctUntilChanged()
+      )
+      .subscribe(value => this.onSearch(value));
+  }
+
   public onToggleFiltering(): void {
     this.toggleFilterEvent.emit();
   }
 
-  public onSearch(): void {
-    if (this.searchValue === '') return;
-
+  public onSearch(value: string): void {
     this.goToHomePage();
 
-    const searchItems = this.dataService.getSearchItems(this.searchValue);
+    const searchItems = this.dataService.getSearchItems(value);
     if (searchItems instanceof Observable) {
       searchItems.subscribe(items => {
         this.dataService.setSearchItems(items);
