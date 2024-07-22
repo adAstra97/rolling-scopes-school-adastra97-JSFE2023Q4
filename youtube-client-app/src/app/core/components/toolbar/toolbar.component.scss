@@ -1,0 +1,100 @@
+@import "../../../../styles/variables.scss";
+
+:host {
+  display: inline-block;
+  width: 100%;
+  padding: 10px 0;
+}
+
+.header {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 6fr 1fr;
+  justify-items: center;
+
+
+  &__center {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+
+    app-custom-button.disabled {
+      pointer-events: none;
+      opacity: 0.5;
+    }
+  }
+
+  &__form {
+    width: 40vw;
+    min-width: 300px;
+    display: flex;
+    max-width: 670px;
+    gap: 5px;
+  }
+}
+
+// logo
+.logo {
+  background-color: $pink;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 45px;
+  height: 30px;
+  border-radius: 10px;
+  box-shadow: 0 0 15px 0px $pink-shadow;
+  transition: box-shadow 0.2s;
+  cursor: pointer;
+
+  &:hover {
+    box-shadow: none;
+  }
+
+  .mat-icon {
+    color: $white;
+  }
+}
+
+// search form
+::ng-deep .mat-mdc-form-field-subscript-wrapper {
+  margin-bottom: -1.25em;
+}
+
+::ng-deep .mat-mdc-text-field-wrapper {
+  height: 40px !important;
+}
+
+::ng-deep .mat-mdc-form-field-flex {
+  margin-top: -7px !important;
+}
+
+.mat-mdc-form-field {
+  width: 100%;
+}
+
+// login
+.auth-button {
+  display: flex;
+  align-items: center;
+  width: 100px;
+  background-color: transparent;
+  border: 0;
+  gap: 5px;
+  color: $white;
+  cursor: pointer;
+
+  span {
+    width: 50px;
+    color: $white;
+    font-size: 16px;
+    font-family: Roboto, sans-serif;
+  }
+
+  mat-icon {
+    background-color: $pink;
+    border-radius: 50%;
+    padding: 4px;
+  }
+}

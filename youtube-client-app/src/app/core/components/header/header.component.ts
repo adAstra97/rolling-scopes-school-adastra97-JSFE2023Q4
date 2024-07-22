@@ -1,9 +1,6 @@
-import { Component, EventEmitter, Output } from '@angular/core';
-import { Router } from '@angular/router';
-import { Observable } from 'rxjs';
+import { Component } from '@angular/core';
 
-import { DataService } from '../../services/data/data.service';
-import { LoginService } from '../../services/login/login.service';
+import { FilterService } from '../../services/filter/filter.service';
 
 @Component({
   selector: 'app-header',
@@ -12,44 +9,19 @@ import { LoginService } from '../../services/login/login.service';
   styleUrl: './header.component.scss',
 })
 export class HeaderComponent {
-  public searchValue: string = '';
+  public isFilteringVisible: boolean = false;
 
-  @Output() private toggleFilterEvent = new EventEmitter<void>();
+  constructor(private filterService: FilterService) {}
 
-  constructor(
-    private router: Router,
-    private dataService: DataService,
-    private loginService: LoginService
-  ) {}
-
-  public onToggleFiltering(): void {
-    this.toggleFilterEvent.emit();
+  public toggleFiltering(): void {
+    this.isFilteringVisible = !this.isFilteringVisible;
   }
 
-  public onSearch(): void {
-    if (this.searchValue === '') return;
-
-    this.goToHomePage();
-
-    const searchItems = this.dataService.getSearchItems(this.searchValue);
-    if (searchItems instanceof Observable) {
-      searchItems.subscribe(items => {
-        this.dataService.setSearchItems(items);
-      });
-    } else {
-      this.dataService.setSearchItems(searchItems);
-    }
+  public onFilterValueChange(value: string): void {
+    this.filterService.setFilterValue(value);
   }
 
-  public goToHomePage(): void {
-    this.router.navigateByUrl('/');
-  }
-
-  public isLoggedIn(): boolean {
-    return !!localStorage.getItem('loginToken');
-  }
-
-  public logout(): void {
-    this.loginService.logout();
+  public onSortFieldChange(field: string): void {
+    this.filterService.setSortField(field);
   }
 }
