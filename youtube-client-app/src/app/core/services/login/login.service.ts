@@ -10,6 +10,13 @@ export class LoginService {
 
   constructor(private router: Router) {}
 
+  public checkLogin(): void {
+    const loginToken = localStorage.getItem('loginToken');
+    if (loginToken) {
+      this.isLoggedIn.next(true);
+    }
+  }
+
   public login(): void {
     localStorage.setItem('loginToken', JSON.stringify(Date.now()));
     this.isLoggedIn.next(true);
@@ -23,6 +30,7 @@ export class LoginService {
   }
 
   public getLoggedIn(): Observable<boolean> {
+    this.checkLogin();
     return this.isLoggedIn.asObservable();
   }
 }

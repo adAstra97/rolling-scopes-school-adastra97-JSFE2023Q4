@@ -38,7 +38,9 @@ export class ToolbarComponent implements OnInit {
   }
 
   public onSearch(value: string): void {
-    this.goToHomePage();
+    if (this.router.url !== '/main') {
+      this.goToHomePage();
+    }
 
     const searchItems = this.dataService.getSearchItems(value);
     if (searchItems instanceof Observable) {
@@ -54,8 +56,8 @@ export class ToolbarComponent implements OnInit {
     this.router.navigateByUrl('/');
   }
 
-  public isLoggedIn(): boolean {
-    return !!localStorage.getItem('loginToken');
+  public isLoggedIn(): Observable<boolean> {
+    return this.loginService.getLoggedIn();
   }
 
   public logout(): void {

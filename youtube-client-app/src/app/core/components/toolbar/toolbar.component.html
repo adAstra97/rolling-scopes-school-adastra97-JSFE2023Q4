@@ -14,11 +14,13 @@
     <app-custom-button
       [buttonClass]="'settings-button'"
       (click)="onToggleFiltering()"
-      [ngClass]="{ disabled: !isLoggedIn() }">
+      [ngClass]="{ disabled: (isLoggedIn() | async) === false }">
       <mat-icon>settings</mat-icon>
     </app-custom-button>
   </div>
-  <button *ngIf="!isLoggedIn(); else logoutCard" class="auth-button">
+  <button
+    *ngIf="(isLoggedIn() | async) === false; else logoutCard"
+    class="auth-button">
     <span>Login</span>
     <mat-icon>person</mat-icon>
   </button>

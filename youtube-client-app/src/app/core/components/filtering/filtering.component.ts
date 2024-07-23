@@ -1,4 +1,7 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { Observable } from 'rxjs';
+
+import { LoginService } from '../../services/login/login.service';
 
 @Component({
   selector: 'app-filtering',
@@ -11,6 +14,8 @@ export class FilteringComponent {
 
   @Output() private filterValueChange = new EventEmitter<string>();
   @Output() private sortFieldChange = new EventEmitter<string>();
+
+  constructor(private loginService: LoginService) {}
 
   public onFilterValueChange(event: Event): void {
     if (event.target instanceof HTMLInputElement) {
@@ -26,7 +31,7 @@ export class FilteringComponent {
     this.sortFieldChange.emit('views');
   }
 
-  public isLoggedIn(): boolean {
-    return !!localStorage.getItem('loginToken');
+  public isLoggedIn(): Observable<boolean> {
+    return this.loginService.getLoggedIn();
   }
 }
