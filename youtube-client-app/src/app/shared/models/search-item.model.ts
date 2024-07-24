@@ -1,10 +1,12 @@
 export interface ISearchItem {
   kind: string;
   etag: string;
-  id: {
-    kind: string;
-    videoId: string;
-  };
+  id:
+    | {
+        kind: string;
+        videoId: string;
+      }
+    | string;
   snippet: ISnippet;
   statistics: IStatistics;
 }

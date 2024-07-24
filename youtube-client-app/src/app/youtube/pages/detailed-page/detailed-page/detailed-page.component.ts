@@ -29,13 +29,17 @@ export class DetailedPageComponent implements OnInit {
     this.subscription = this.route.params.subscribe(params => {
       const chosenItemId = params['id'];
 
-      const item = this.dataService.getItem(chosenItemId);
+      this.dataService
+        .getItemById(chosenItemId)
+        .subscribe((items: ISearchItem[]) => {
+          const [firstItem] = items;
 
-      if (item) {
-        this.chosenItem = item;
-      } else {
-        this.navigateTo404();
-      }
+          if (firstItem) {
+            this.chosenItem = firstItem;
+          } else {
+            this.navigateTo404();
+          }
+        });
     });
   }
 
