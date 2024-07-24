@@ -24,13 +24,7 @@ export class ToolbarComponent implements OnInit {
   ) {}
 
   public ngOnInit(): void {
-    this.seachInput.valueChanges
-      .pipe(
-        filter(value => value.length >= 3),
-        debounceTime(500),
-        distinctUntilChanged()
-      )
-      .subscribe(value => this.onSearch(value));
+    this.handleInputValue();
   }
 
   public onToggleFiltering(): void {
@@ -38,18 +32,16 @@ export class ToolbarComponent implements OnInit {
   }
 
   public onSearch(value: string): void {
+    if (!value.trim()) return;
+
     if (this.router.url !== '/main') {
       this.goToHomePage();
     }
 
     const searchItems = this.dataService.getSearchItems(value);
-    if (searchItems instanceof Observable) {
-      searchItems.subscribe(items => {
-        this.dataService.setSearchItems(items);
-      });
-    } else {
-      this.dataService.setSearchItems(searchItems);
-    }
+    searchItems.subscribe(items => {
+      this.dataService.setSearchItems(items);
+    });
   }
 
   public goToHomePage(): void {
@@ -62,5 +54,15 @@ export class ToolbarComponent implements OnInit {
 
   public logout(): void {
     this.loginService.logout();
+  }
+
+  private handleInputValue() {
+    this.seachInput.valueChanges
+      .pipe(
+        filter(value => value.length >= 3),
+        debounceTime(500),
+        distinctUntilChanged()
+      )
+      .subscribe(value => this.onSearch(value));
   }
 }

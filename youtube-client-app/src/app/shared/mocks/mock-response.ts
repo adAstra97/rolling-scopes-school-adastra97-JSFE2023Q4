@@ -11,7 +11,7 @@ export const youTubeResponse: ISearchResponse = {
     {
       kind: 'youtube#video',
       etag: '"Fznwjl6JEQdo1MGvHOGaz_YanRU/tmmI1yiRrmLWlKikXk1gD3TXsUI"',
-      id: 'YN8zNnV0sK8',
+      id: { kind: 'youtube#video', videoId: 'YN8zNnV0sK8' },
       snippet: {
         publishedAt: '2024-06-11T12:42:19.000Z',
         channelId: 'UCg8ss4xW9jASrqWGP30jXiw',
@@ -93,7 +93,7 @@ export const youTubeResponse: ISearchResponse = {
     {
       kind: 'youtube#video',
       etag: '"Fznwjl6JEQdo1MGvHOGaz_YanRU/uto79F2R8W05GFpiUAcLdFGs7PQ"',
-      id: 'Fdf5aTYRW0E',
+      id: { kind: 'youtube#video', videoId: 'Fdf5aTYRW0E' },
       snippet: {
         publishedAt: '2024-05-30T17:46:58.000Z',
         channelId: 'UC29ju8bIPH5as8OGnQzwJyA',
@@ -149,7 +149,7 @@ export const youTubeResponse: ISearchResponse = {
     {
       kind: 'youtube#video',
       etag: '"Fznwjl6JEQdo1MGvHOGaz_YanRU/6e0k9ik7TThWpqueHGOhTRIN1-A"',
-      id: 'k5E2AVpwsko',
+      id: { kind: 'youtube#video', videoId: 'gY91e0G3GVo' },
       snippet: {
         publishedAt: '2024-03-05T16:48:15.000Z',
         channelId: 'UCWv7vMbMWH4-V0ZXdmDpPBA',
@@ -233,7 +233,7 @@ export const youTubeResponse: ISearchResponse = {
     {
       kind: 'youtube#video',
       etag: '"Fznwjl6JEQdo1MGvHOGaz_YanRU/cDwx4Ds5-J9CmiqmazUetzrLZKY"',
-      id: 'Rf54BH35yrY',
+      id: { kind: 'youtube#video', videoId: 'Rf54BH35yrY' },
       snippet: {
         publishedAt: '2024-07-04T15:00:12.000Z',
         channelId: 'UCg8ss4xW9jASrqWGP30jXiw',
@@ -314,7 +314,7 @@ export const youTubeResponse: ISearchResponse = {
     {
       kind: 'youtube#video',
       etag: '"Fznwjl6JEQdo1MGvHOGaz_YanRU/_99tEunMszVYvCj2-1aUTKgOoSY"',
-      id: 'm0yGx2MGZWg',
+      id: { kind: 'youtube#video', videoId: 'm0yGx2MGZWg' },
       snippet: {
         publishedAt: '2024-06-25T07:44:08.000Z',
         channelId: 'UCe_H8hzx9WV7Ca7Ps5gt72Q',
@@ -390,7 +390,7 @@ export const youTubeResponse: ISearchResponse = {
     {
       kind: 'youtube#video',
       etag: '"Fznwjl6JEQdo1MGvHOGaz_YanRU/GuGydXnkvpl-L4ntYhAaLNiseZ4"',
-      id: 'VAkio68d51A',
+      id: { kind: 'youtube#video', videoId: 'VAkio68d51A' },
       snippet: {
         publishedAt: '2019-02-25T00:09:23.000Z',
         channelId: 'UCZ9qFEC82qM6Pk-54Q4TVWA',
@@ -470,7 +470,7 @@ export const youTubeResponse: ISearchResponse = {
     {
       kind: 'youtube#video',
       etag: '"Fznwjl6JEQdo1MGvHOGaz_YanRU/u2qq5ltpXouoIrpkJgGLu8YOIeg"',
-      id: 'u1VCxpvDgsk',
+      id: { kind: 'youtube#video', videoId: 'u1VCxpvDgsk' },
       snippet: {
         publishedAt: '2018-12-01T15:00:05.000Z',
         channelId: 'UCvuY904el7JvBlPbdqbfguw',
@@ -541,7 +541,7 @@ export const youTubeResponse: ISearchResponse = {
     {
       kind: 'youtube#video',
       etag: '"Fznwjl6JEQdo1MGvHOGaz_YanRU/96JEWzuOaAgaHrcnKhmatlZzPME"',
-      id: '4KBVkQ7b6yk',
+      id: { kind: 'youtube#video', videoId: '4KBVkQ7b6yk' },
       snippet: {
         publishedAt: '2024-02-22T15:00:14.000Z',
         channelId: 'UCg8ss4xW9jASrqWGP30jXiw',
@@ -617,7 +617,7 @@ export const youTubeResponse: ISearchResponse = {
     {
       kind: 'youtube#video',
       etag: '"Fznwjl6JEQdo1MGvHOGaz_YanRU/pvVvPt5cchXjCoSYxodr18lOaEg"',
-      id: 'xGgwQvza0Ns',
+      id: { kind: 'youtube#video', videoId: 'xGgwQvza0Ns' },
       snippet: {
         publishedAt: '2023-07-31T16:06:13.000Z',
         channelId: 'UCg8ss4xW9jASrqWGP30jXiw',
@@ -698,7 +698,7 @@ export const youTubeResponse: ISearchResponse = {
     {
       kind: 'youtube#video',
       etag: '"Fznwjl6JEQdo1MGvHOGaz_YanRU/KuFm1jGNMzgjE2VlAEsPgRVra4o"',
-      id: 'G0bBLvWXBvc',
+      id: { kind: 'youtube#video', videoId: 'G0bBLvWXBvc' },
       snippet: {
         publishedAt: '2023-09-16T16:53:41.000Z',
         channelId: 'UCsBjURrPoezykLs9EqgamOA',

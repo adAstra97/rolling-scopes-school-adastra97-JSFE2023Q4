@@ -6,16 +6,11 @@ import { BehaviorSubject, Observable } from 'rxjs';
   providedIn: 'root',
 })
 export class LoginService {
-  private isLoggedIn = new BehaviorSubject<boolean>(false);
+  private isLoggedIn = new BehaviorSubject<boolean>(
+    !!localStorage.getItem('loginToken')
+  );
 
   constructor(private router: Router) {}
-
-  public checkLogin(): void {
-    const loginToken = localStorage.getItem('loginToken');
-    if (loginToken) {
-      this.isLoggedIn.next(true);
-    }
-  }
 
   public login(): void {
     localStorage.setItem('loginToken', JSON.stringify(Date.now()));
@@ -30,7 +25,6 @@ export class LoginService {
   }
 
   public getLoggedIn(): Observable<boolean> {
-    this.checkLogin();
     return this.isLoggedIn.asObservable();
   }
 }
