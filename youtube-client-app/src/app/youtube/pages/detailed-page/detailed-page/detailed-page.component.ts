@@ -1,3 +1,4 @@
+import { Location } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Subscription } from 'rxjs';
@@ -18,7 +19,8 @@ export class DetailedPageComponent implements OnInit {
   constructor(
     private route: ActivatedRoute,
     private router: Router,
-    private dataService: DataService
+    private dataService: DataService,
+    private location: Location
   ) {}
 
   private navigateTo404(): void {
@@ -44,7 +46,7 @@ export class DetailedPageComponent implements OnInit {
   }
 
   public goBack(): void {
-    this.router.navigate(['../']);
+    this.location.back();
   }
 
   public changeDateFormat(date: string): string {
