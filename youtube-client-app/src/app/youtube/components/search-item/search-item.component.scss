@@ -6,12 +6,13 @@ mat-card-actions {
 }
 
 mat-card-actions {
-  height: inherit;
-  align-items: flex-end;
-  justify-content: center;
+  min-height: 0;
+  justify-self: center;
 }
 
 .card {
+  display: grid;
+  grid-template-rows: 140px 120px 35px;
   width: 263px;
   height: 340px;
   padding: 20px 10px 20px;
@@ -21,7 +22,6 @@ mat-card-actions {
 
   img {
     max-width: 223px;
-    height: 123px;
     margin: 0 auto 20px;
     width: 100%;
   }
@@ -33,5 +33,7 @@ mat-card-actions {
     padding-right: 10px;
     text-align: end;
     color: $white;
+    max-height: 75px;
+    overflow: hidden;
   }
 }
