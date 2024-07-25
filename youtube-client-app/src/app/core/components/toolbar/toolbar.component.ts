@@ -1,7 +1,14 @@
 import { Component, EventEmitter, OnInit, Output } from '@angular/core';
 import { FormControl } from '@angular/forms';
 import { Router } from '@angular/router';
-import { debounceTime, distinctUntilChanged, filter, Observable } from 'rxjs';
+import {
+  debounceTime,
+  distinctUntilChanged,
+  EMPTY,
+  filter,
+  Observable,
+  switchMap,
+} from 'rxjs';
 
 import { DataService } from '../../services/data/data.service';
 import { LoginService } from '../../services/login/login.service';
@@ -13,7 +20,10 @@ import { LoginService } from '../../services/login/login.service';
   styleUrl: './toolbar.component.scss',
 })
 export class ToolbarComponent implements OnInit {
-  public seachInput: FormControl = new FormControl();
+  public seachInput: FormControl = new FormControl({
+    value: '',
+    disabled: true,
+  });
 
   @Output() private toggleFilterEvent = new EventEmitter<void>();
 
@@ -24,24 +34,12 @@ export class ToolbarComponent implements OnInit {
   ) {}
 
   public ngOnInit(): void {
+    this.changeInputState();
     this.handleInputValue();
   }
 
   public onToggleFiltering(): void {
     this.toggleFilterEvent.emit();
-  }
-
-  public onSearch(value: string): void {
-    if (!value.trim()) return;
-
-    if (this.router.url !== '/main') {
-      this.goToHomePage();
-    }
-
-    const searchItems = this.dataService.getSearchItems(value);
-    searchItems.subscribe(items => {
-      this.dataService.setSearchItems(items);
-    });
   }
 
   public goToHomePage(): void {
@@ -54,15 +52,47 @@ export class ToolbarComponent implements OnInit {
 
   public logout(): void {
     this.loginService.logout();
+    this.dataService.setSearchItems([]);
   }
 
-  private handleInputValue() {
-    this.seachInput.valueChanges
+  private handleInputValue(): void {
+    this.isLoggedIn()
       .pipe(
-        filter(value => value.length >= 3),
-        debounceTime(500),
-        distinctUntilChanged()
+        switchMap(isLoggedIn => {
+          if (isLoggedIn) {
+            return this.seachInput.valueChanges.pipe(
+              filter(value => value.length >= 3 && value.trim()),
+              debounceTime(500),
+              distinctUntilChanged(),
+              switchMap(value => {
+                if (this.router.url !== '/main') {
+                  this.goToHomePage();
+                }
+
+                return this.dataService.getSearchItems(value);
+              })
+            );
+          }
+          return EMPTY;
+        })
       )
-      .subscribe(value => this.onSearch(value));
+      .subscribe(items => {
+        this.dataService.setSearchItems(items);
+      });
+  }
+
+  private changeInputState(): void {
+    this.isLoggedIn().subscribe(isLoggedIn => {
+      if (isLoggedIn) {
+        this.seachInput.enable();
+      } else {
+        this.seachInput.disable();
+        this.resetSearchInput();
+      }
+    });
+  }
+
+  private resetSearchInput(): void {
+    this.seachInput.setValue('');
   }
 }

@@ -3,7 +3,8 @@
     <mat-icon>visibility</mat-icon>{{ item.statistics.viewCount }}</span
   >
   <span class="likes-count">
-    <mat-icon>thumb_up</mat-icon>{{ item.statistics.likeCount }}</span
+    <mat-icon>thumb_up</mat-icon
+    >{{ item.statistics.likeCount ? item.statistics.likeCount : 0 }}</span
   >
   <span class="dislikes-count">
     <mat-icon>thumb_down</mat-icon>{{ item.statistics.dislikeCount }}</span

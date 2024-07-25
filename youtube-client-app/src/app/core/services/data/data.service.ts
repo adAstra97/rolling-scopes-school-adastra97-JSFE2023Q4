@@ -23,15 +23,13 @@ export class DataService {
   private readonly SEARCH_URL = 'search';
   private readonly VIDEOS_URL = 'videos';
   private videosId: string[] = [];
-  private searchString: string = '';
 
   constructor(private http: HttpClient) {}
 
   public getSearchItems(value: string): Observable<ISearchItem[]> {
     if (!value.trim()) return of([]);
 
-    this.searchString = value;
-    const searchParams = new HttpParams().set('q', this.searchString);
+    const searchParams = new HttpParams().set('q', value);
 
     return this.http
       .get<ISearchResponse>(this.SEARCH_URL, { params: searchParams })
@@ -71,7 +69,7 @@ export class DataService {
     return this.searchItems.asObservable();
   }
 
-  public getItemById(id: string) {
+  public getItemById(id: string): Observable<ISearchItem[]> {
     const idParam = new HttpParams().set('id', id);
     return this.http
       .get<ISearchResponse>(this.VIDEOS_URL, { params: idParam })

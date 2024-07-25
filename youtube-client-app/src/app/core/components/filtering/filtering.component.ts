@@ -1,5 +1,5 @@
-import { Component, EventEmitter, Input, Output } from '@angular/core';
-import { Observable } from 'rxjs';
+import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { Observable, tap } from 'rxjs';
 
 import { LoginService } from '../../services/login/login.service';
 
@@ -9,7 +9,9 @@ import { LoginService } from '../../services/login/login.service';
   templateUrl: './filtering.component.html',
   styleUrl: './filtering.component.scss',
 })
-export class FilteringComponent {
+export class FilteringComponent implements OnInit {
+  public inputValue: string = '';
+
   @Input() public isFilteringVisible: boolean = false;
 
   @Output() private filterValueChange = new EventEmitter<string>();
@@ -17,9 +19,23 @@ export class FilteringComponent {
 
   constructor(private loginService: LoginService) {}
 
+  ngOnInit(): void {
+    this.isLoggedIn()
+      .pipe(
+        tap(isLoggedIn => {
+          if (!isLoggedIn) {
+            this.clearInputValue();
+          }
+        })
+      )
+      .subscribe();
+  }
+
   public onFilterValueChange(event: Event): void {
     if (event.target instanceof HTMLInputElement) {
-      this.filterValueChange.emit(event.target.value);
+      const value = event.target.value.trim();
+      this.inputValue = value;
+      this.filterValueChange.emit(value);
     }
   }
 
@@ -33,5 +49,10 @@ export class FilteringComponent {
 
   public isLoggedIn(): Observable<boolean> {
     return this.loginService.getLoggedIn();
+  }
+
+  public clearInputValue(): void {
+    this.inputValue = '';
+    this.filterValueChange.emit(this.inputValue);
   }
 }

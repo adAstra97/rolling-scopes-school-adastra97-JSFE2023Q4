@@ -9,7 +9,11 @@
   <div class="filtering__field">
     <label for="filter">by word or sentence</label>
     <mat-form-field appearance="outline">
-      <input matInput id="filter" (input)="onFilterValueChange($event)" />
+      <input
+        matInput
+        id="filter"
+        (input)="onFilterValueChange($event)"
+        [(ngModel)]="inputValue" />
     </mat-form-field>
   </div>
 </div>
