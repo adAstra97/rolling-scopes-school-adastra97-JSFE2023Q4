@@ -1,15 +1,34 @@
 <form class="form" [formGroup]="loginForm" (ngSubmit)="onLoginSubmit()">
-  <mat-form-field>
+  <mat-form-field subscriptSizing="dynamic">
     <mat-label>Username</mat-label>
     <input matInput placeholder="Enter your username" formControlName="login" />
+    <mat-error *ngIf="loginForm.get('login')?.hasError('required')">
+      Please enter a login email
+    </mat-error>
+    <mat-error *ngIf="loginForm.get('login')?.hasError('email')">
+      The login email is invalid
+    </mat-error>
   </mat-form-field>
-  <mat-form-field>
+  <mat-form-field subscriptSizing="dynamic">
     <mat-label>Password</mat-label>
     <input
       matInput
       type="password"
       placeholder="Enter your password"
       formControlName="password" />
+    <mat-error *ngIf="loginForm.get('password')?.hasError('required')">
+      Please enter a password
+    </mat-error>
+    <mat-error *ngIf="loginForm.get('password')?.hasError('passwordStrength')">
+      <div
+        *ngFor="
+          let error of loginForm
+            .get('password')
+            ?.errors?.['passwordStrength'].split('-')
+        ">
+        {{ error }}
+      </div>
+    </mat-error>
   </mat-form-field>
   <app-custom-button [buttonClass]="'login-button'">Login</app-custom-button>
 </form>

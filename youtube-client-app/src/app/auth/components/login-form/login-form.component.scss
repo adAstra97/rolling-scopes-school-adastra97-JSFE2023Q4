@@ -1,5 +1,10 @@
 .form {
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 35px;
+
+  .mat-mdc-form-field-bottom-align::before {
+    display: block;
+    height: 10px;
+  }
 }

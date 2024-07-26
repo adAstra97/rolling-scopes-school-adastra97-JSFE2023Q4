@@ -1,9 +1,9 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
-import { FormControl, FormGroup, Validators } from '@angular/forms';
-import { Router } from '@angular/router';
+import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 
 import { LoginService } from '../../../core/services/login/login.service';
 import { CustomButtonComponent } from '../../../shared/components/custom-button/custom-button.component';
+import { PasswordValidator } from '../../helpers/password.validator';
 
 @Component({
   selector: 'app-login-form',
@@ -14,13 +14,10 @@ import { CustomButtonComponent } from '../../../shared/components/custom-button/
 export class LoginFormComponent implements OnInit {
   @ViewChild(CustomButtonComponent) customButton!: CustomButtonComponent;
 
-  public loginForm = new FormGroup({
-    login: new FormControl('', Validators.required),
-    password: new FormControl('', Validators.required),
-  });
+  loginForm!: FormGroup;
 
   constructor(
-    private router: Router,
+    private formBuilder: FormBuilder,
     private loginService: LoginService
   ) {}
 
@@ -28,6 +25,11 @@ export class LoginFormComponent implements OnInit {
     setTimeout(() => {
       this.customButton.buttonType = 'submit';
     }, 0);
+
+    this.loginForm = this.formBuilder.group({
+      login: ['', [Validators.required, Validators.email]],
+      password: ['', [Validators.required, PasswordValidator]],
+    });
   }
 
   public onLoginSubmit(): void {
