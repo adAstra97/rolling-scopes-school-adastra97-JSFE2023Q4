@@ -21,7 +21,7 @@ interface ILoginForm {
   styleUrl: './login-form.component.scss',
 })
 export class LoginFormComponent implements OnInit {
-  loginForm!: FormGroup<ILoginForm>;
+  public loginForm!: FormGroup<ILoginForm>;
 
   constructor(
     private formBuilder: FormBuilder,

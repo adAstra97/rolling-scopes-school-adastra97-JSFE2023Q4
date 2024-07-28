@@ -32,7 +32,7 @@ interface ICreationCardForm {
 export class CreationCardFormComponent implements OnInit {
   @ViewChild(FormGroupDirective) formGroupDirective!: FormGroupDirective;
 
-  cardCreationForm!: FormGroup<ICreationCardForm>;
+  public cardCreationForm!: FormGroup<ICreationCardForm>;
 
   constructor(private formBuilder: FormBuilder) {}
 

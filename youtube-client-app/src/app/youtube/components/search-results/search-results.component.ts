@@ -13,8 +13,8 @@ import { ISearchItem } from '../../../shared/models/search-item.model';
 })
 export class SearchResultsComponent implements OnInit, OnDestroy {
   private searchItems: ISearchItem[] = [];
-  public filteredItems: ISearchItem[] = [];
   private subscription!: Subscription;
+  public filteredItems: ISearchItem[] = [];
 
   constructor(
     private dataService: DataService,
