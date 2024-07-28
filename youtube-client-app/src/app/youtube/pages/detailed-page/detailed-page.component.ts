@@ -3,8 +3,8 @@ import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Subscription } from 'rxjs';
 
-import { DataService } from '../../../../core/services/data/data.service';
-import { ISearchItem } from '../../../../shared/models/search-item.model';
+import { DataService } from '../../../core/services/data/data.service';
+import { ISearchItem } from '../../../shared/models/search-item.model';
 
 @Component({
   selector: 'app-detailed-page',

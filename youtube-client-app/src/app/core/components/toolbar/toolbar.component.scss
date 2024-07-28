@@ -62,7 +62,7 @@
   margin-bottom: -1.25em;
 }
 
-::ng-deep .mat-mdc-text-field-wrapper {
+::ng-deep .mat-mdc-text-field-wrapper:not(:has(textarea)) {
   height: 40px !important;
 }
 

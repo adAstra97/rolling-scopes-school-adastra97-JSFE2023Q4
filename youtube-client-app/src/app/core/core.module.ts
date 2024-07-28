@@ -5,7 +5,10 @@ import {
   withInterceptorsFromDi,
 } from '@angular/common/http';
 import { NgModule } from '@angular/core';
-import { ReactiveFormsModule } from '@angular/forms';
+import {
+  MAT_DATE_LOCALE,
+  provideNativeDateAdapter,
+} from '@angular/material/core';
 
 import { SharedModule } from '../shared/shared.module';
 import { FilteringComponent } from './components/filtering/filtering.component';
@@ -21,7 +24,7 @@ import { NotFoundPageComponent } from './pages/not-found-page/not-found-page.com
     HeaderComponent,
     NotFoundPageComponent,
   ],
-  imports: [CommonModule, SharedModule, ReactiveFormsModule],
+  imports: [CommonModule, SharedModule],
   exports: [HeaderComponent],
   providers: [
     provideHttpClient(withInterceptorsFromDi()),
@@ -30,6 +33,8 @@ import { NotFoundPageComponent } from './pages/not-found-page/not-found-page.com
       useClass: ApiInterceptor,
       multi: true,
     },
+    provideNativeDateAdapter(),
+    { provide: MAT_DATE_LOCALE, useValue: 'en-GB' },
   ],
 })
 export class CoreModule {}

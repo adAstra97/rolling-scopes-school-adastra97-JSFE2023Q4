@@ -1,7 +1,8 @@
 @import "../../../../styles/variables.scss";
 
 .search-button,
-.settings-button {
+.settings-button,
+.remove-tag-button {
   display: flex;
   justify-content: center;
   align-items: center;
@@ -24,7 +25,8 @@
   }
 }
 
-.settings-button {
+.settings-button,
+.remove-tag-button {
   width: 40px;
 
   &:hover {
@@ -35,7 +37,10 @@
 
 .more-button,
 .login-button,
-.back-button {
+.back-button,
+.create-button,
+.reset-button,
+.add-button {
   font-size: 12px;
   width: 120px;
   height: 32px;
@@ -55,11 +60,26 @@
 }
 
 .login-button,
-.back-button {
+.back-button,
+.create-button,
+.reset-button,
+.add-button {
   font-size: 18px;
   height: 40px;
   margin: 0 auto;
   display: block;
   border: 1px solid $white;
   color: $white;
+}
+
+.reset-button,
+.add-button {
+  border: 1px solid $grey;
+  color: $grey;
+
+  &:hover {
+    color: $white;
+    border-color: $white;
+    box-shadow: none;
+  }
 }

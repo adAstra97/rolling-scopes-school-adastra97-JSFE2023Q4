@@ -1,9 +1,18 @@
-import { Component, OnInit, ViewChild } from '@angular/core';
-import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { Component, OnInit } from '@angular/core';
+import {
+  FormBuilder,
+  FormControl,
+  FormGroup,
+  Validators,
+} from '@angular/forms';
 
 import { LoginService } from '../../../core/services/login/login.service';
-import { CustomButtonComponent } from '../../../shared/components/custom-button/custom-button.component';
 import { PasswordValidator } from '../../helpers/password.validator';
+
+interface ILoginForm {
+  login: FormControl<string | null>;
+  password: FormControl<string | null>;
+}
 
 @Component({
   selector: 'app-login-form',
@@ -12,9 +21,7 @@ import { PasswordValidator } from '../../helpers/password.validator';
   styleUrl: './login-form.component.scss',
 })
 export class LoginFormComponent implements OnInit {
-  @ViewChild(CustomButtonComponent) customButton!: CustomButtonComponent;
-
-  loginForm!: FormGroup;
+  loginForm!: FormGroup<ILoginForm>;
 
   constructor(
     private formBuilder: FormBuilder,
@@ -22,13 +29,15 @@ export class LoginFormComponent implements OnInit {
   ) {}
 
   public ngOnInit(): void {
-    setTimeout(() => {
-      this.customButton.buttonType = 'submit';
-    }, 0);
-
-    this.loginForm = this.formBuilder.group({
-      login: ['', [Validators.required, Validators.email]],
-      password: ['', [Validators.required, PasswordValidator]],
+    this.loginForm = this.formBuilder.group<ILoginForm>({
+      login: this.formBuilder.control('', [
+        Validators.required,
+        Validators.email,
+      ]),
+      password: this.formBuilder.control('', [
+        Validators.required,
+        PasswordValidator,
+      ]),
     });
   }
 

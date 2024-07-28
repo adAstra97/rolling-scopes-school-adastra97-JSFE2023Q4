@@ -1,0 +1,98 @@
+<form
+  [formGroup]="cardCreationForm"
+  class="creation-form"
+  (ngSubmit)="onCreationSubmit()">
+  <mat-form-field>
+    <mat-label>Title</mat-label>
+    <input matInput formControlName="title" />
+    <mat-error *ngIf="cardCreationForm.get('title')?.hasError('required')"
+      >Please enter a title</mat-error
+    >
+    <mat-error *ngIf="cardCreationForm.get('title')?.hasError('minlength')"
+      >The title is too short</mat-error
+    >
+    <mat-error *ngIf="cardCreationForm.get('title')?.hasError('maxlength')"
+      >The title is too long</mat-error
+    >
+  </mat-form-field>
+
+  <mat-form-field>
+    <mat-label>Description</mat-label>
+    <textarea
+      matInput
+      formControlName="description"
+      cdkTextareaAutosize
+      cdkAutosizeMinRows="3"
+      cdkAutosizeMaxRows="8"></textarea>
+    <mat-error
+      *ngIf="cardCreationForm.get('description')?.hasError('maxlength')"
+      >The description is too long</mat-error
+    >
+  </mat-form-field>
+
+  <mat-form-field>
+    <mat-label>Image</mat-label>
+    <input matInput formControlName="imageCover" />
+    <mat-error *ngIf="cardCreationForm.get('imageCover')?.hasError('required')"
+      >Please enter a link to the image</mat-error
+    >
+  </mat-form-field>
+
+  <mat-form-field>
+    <mat-label>Video</mat-label>
+    <input matInput formControlName="video" />
+    <mat-error *ngIf="cardCreationForm.get('video')?.hasError('required')"
+      >Please enter a link to the video</mat-error
+    >
+  </mat-form-field>
+
+  <mat-form-field>
+    <mat-label>Creation Date</mat-label>
+    <input matInput formControlName="creationDate" [matDatepicker]="picker" />
+    <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+    <mat-datepicker #picker></mat-datepicker>
+    <mat-error
+      *ngIf="cardCreationForm.get('creationDate')?.hasError('required')"
+      >Please enter a creation date</mat-error
+    >
+    <mat-error
+      *ngIf="cardCreationForm.get('creationDate')?.hasError('invalidDate')"
+      >The date is invalid</mat-error
+    >
+  </mat-form-field>
+
+  <div formArrayName="tags" class="tags">
+    <h5 class="tags__title">Tags</h5>
+    <div
+      class="tag"
+      *ngFor="let tag of tags.controls; let i = index"
+      [formGroupName]="i">
+      <mat-form-field>
+        <mat-label>Tag {{ i + 1 }}</mat-label>
+        <input matInput formControlName="tag" required />
+        <mat-error *ngIf="tag.get('tag')?.hasError('required')"
+          >Tag is required</mat-error
+        >
+      </mat-form-field>
+      <app-custom-button
+        *ngIf="tags.controls.length > 1"
+        [buttonClass]="'remove-tag-button'"
+        mat-icon-button
+        (click)="removeTag(i)">
+        <mat-icon>delete</mat-icon>
+      </app-custom-button>
+    </div>
+    <app-custom-button [buttonClass]="'add-button'" (click)="addTag()">
+      Add Tag
+    </app-custom-button>
+  </div>
+
+  <div class="creation-form__buttons">
+    <app-custom-button [buttonClass]="'reset-button'" (click)="onResetForm()"
+      >Reset</app-custom-button
+    >
+    <app-custom-button [buttonType]="'submit'" [buttonClass]="'create-button'"
+      >Create card</app-custom-button
+    >
+  </div>
+</form>

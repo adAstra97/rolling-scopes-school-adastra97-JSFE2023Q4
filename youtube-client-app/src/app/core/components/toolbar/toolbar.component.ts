@@ -20,7 +20,7 @@ import { LoginService } from '../../services/login/login.service';
   styleUrl: './toolbar.component.scss',
 })
 export class ToolbarComponent implements OnInit {
-  public seachInput: FormControl = new FormControl({
+  public seachInput = new FormControl<string | null>({
     value: '',
     disabled: true,
   });
@@ -61,7 +61,13 @@ export class ToolbarComponent implements OnInit {
         switchMap(isLoggedIn => {
           if (isLoggedIn) {
             return this.seachInput.valueChanges.pipe(
-              filter(value => value.length >= 3 && value.trim()),
+              filter(value => {
+                return (
+                  typeof value === 'string' &&
+                  value.length >= 3 &&
+                  value.trim().length > 0
+                );
+              }),
               debounceTime(500),
               distinctUntilChanged(),
               switchMap(value => {
@@ -69,7 +75,9 @@ export class ToolbarComponent implements OnInit {
                   this.goToHomePage();
                 }
 
-                return this.dataService.getSearchItems(value);
+                return value !== null
+                  ? this.dataService.getSearchItems(value)
+                  : EMPTY;
               })
             );
           }
