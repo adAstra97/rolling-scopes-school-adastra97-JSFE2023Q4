@@ -17,6 +17,12 @@
       [ngClass]="{ disabled: (isLoggedIn() | async) === false }">
       <mat-icon>settings</mat-icon>
     </app-custom-button>
+    <app-custom-button
+      *ngIf="isLoggedIn() | async"
+      [buttonClass]="'admin-button'"
+      (click)="goToAdminPage()">
+      <mat-icon>my_library_add</mat-icon>
+    </app-custom-button>
   </div>
   <button
     *ngIf="(isLoggedIn() | async) === false; else logoutCard"

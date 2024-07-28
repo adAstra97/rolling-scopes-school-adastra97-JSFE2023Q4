@@ -2,7 +2,8 @@
 
 .search-button,
 .settings-button,
-.remove-tag-button {
+.remove-tag-button,
+.admin-button {
   display: flex;
   justify-content: center;
   align-items: center;
@@ -26,7 +27,8 @@
 }
 
 .settings-button,
-.remove-tag-button {
+.remove-tag-button,
+.admin-button {
   width: 40px;
 
   &:hover {

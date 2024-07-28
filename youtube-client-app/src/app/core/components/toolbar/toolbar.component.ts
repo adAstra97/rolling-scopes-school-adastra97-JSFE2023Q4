@@ -46,6 +46,10 @@ export class ToolbarComponent implements OnInit {
     this.router.navigateByUrl('/');
   }
 
+  public goToAdminPage(): void {
+    this.router.navigateByUrl('main/admin');
+  }
+
   public isLoggedIn(): Observable<boolean> {
     return this.loginService.getLoggedIn();
   }
