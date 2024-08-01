@@ -10,5 +10,13 @@ export const fetchSearchResults = createAction(
 
 export const fetchSearchResultsSuccess = createAction(
   `${actionSource} Fetch Youtube Videos Success`,
-  props<{ searchItems: ISearchItem[] }>()
+  props<{
+    searchItems: ISearchItem[];
+    nextPageToken: string | null;
+    prevPageToken: string | null;
+  }>()
+);
+
+export const fetchSearchResultsFailed = createAction(
+  `${actionSource} Fetch Youtube Videos Failed`
 );

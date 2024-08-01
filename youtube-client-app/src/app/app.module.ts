@@ -9,7 +9,7 @@ import { AppComponent } from './app.component';
 import { AppEffects } from './app.effects';
 import { AppRoutingModule } from './app-routing.module';
 import { CoreModule } from './core/core.module';
-import { metaReducers, reducers } from './redux/reducers';
+import { reducers } from './redux/app.state';
 
 @NgModule({
   declarations: [AppComponent],
@@ -18,9 +18,7 @@ import { metaReducers, reducers } from './redux/reducers';
     BrowserAnimationsModule,
     AppRoutingModule,
     CoreModule,
-    StoreModule.forRoot(reducers, {
-      metaReducers,
-    }),
+    StoreModule.forRoot(reducers),
     StoreDevtoolsModule.instrument({ maxAge: 25, logOnly: !isDevMode() }),
     EffectsModule.forRoot([AppEffects]),
   ],

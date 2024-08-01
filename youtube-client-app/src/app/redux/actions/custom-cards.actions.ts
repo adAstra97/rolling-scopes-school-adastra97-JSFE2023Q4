@@ -1,15 +1,8 @@
 import { createAction, props } from '@ngrx/store';
 
-const actionSource = '[Custom Card]';
+import { ICustomCard } from '../../shared/models/custom-card.model';
 
-interface ICustomCard {
-  id: string;
-  title: string;
-  description?: string;
-  imageUrl: string;
-  videoUrl: string;
-  creationDate: string;
-}
+const actionSource = '[Custom Card]';
 
 export const createCustomCard = createAction(
   `${actionSource} Create Custom Card`,
