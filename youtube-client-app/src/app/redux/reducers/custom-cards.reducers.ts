@@ -18,6 +18,6 @@ export const customCardsReducer = createReducer(
   ),
   on(CustomCardsActions.deleteCustomCard, (state, { customCardId }) => ({
     ...state,
-    customCards: state.customCards.filter((_, idx) => idx !== +customCardId),
+    customCards: state.customCards.filter(card => card.id !== customCardId),
   }))
 );

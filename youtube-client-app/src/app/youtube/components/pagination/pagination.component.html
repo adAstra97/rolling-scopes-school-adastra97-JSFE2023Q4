@@ -2,15 +2,15 @@
   <button
     class="pagination__control"
     mat-button
-    (click)="goToPreviousPage()"
-    [disabled]="!prevPageToken">
+    (click)="loadMoreVideos('prev')"
+    [disabled]="(currentPage$ | async) === 1">
     <mat-icon>chevron_left</mat-icon>
     Prev
   </button>
   <button
     class="pagination__control"
     mat-button
-    (click)="goToNextPage()"
+    (click)="loadMoreVideos('next')"
     [disabled]="!nextPageToken">
     Next
     <mat-icon>chevron_right</mat-icon>

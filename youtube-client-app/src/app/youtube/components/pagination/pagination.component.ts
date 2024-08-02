@@ -1,9 +1,9 @@
 import { Component, OnInit } from '@angular/core';
 import { Store } from '@ngrx/store';
-import { Observable } from 'rxjs';
+import { take } from 'rxjs/operators';
 
 import { DataService } from '../../../core/services/data/data.service';
-import { fetchSearchResults } from '../../../redux/actions/youtube-cards.actions';
+import * as YoutubeCardsActions from '../../../redux/actions/youtube-cards.actions';
 import * as YoutubeCardsSelectors from '../../../redux/selectors/youtube-cards.selectors';
 
 @Component({
@@ -14,10 +14,16 @@ import * as YoutubeCardsSelectors from '../../../redux/selectors/youtube-cards.s
 })
 export class PaginationComponent implements OnInit {
   private searchQuery: string = '';
-  private nextPageToken$!: Observable<string | undefined>;
-  private prevPageToken$!: Observable<string | undefined>;
+  private nextPageToken$ = this.store.select(
+    YoutubeCardsSelectors.selectNextPageToken
+  );
+  public currentPage$ = this.store.select(
+    YoutubeCardsSelectors.selectCurrentPage
+  );
+  public totalLength$ = this.store.select(
+    YoutubeCardsSelectors.selectCombinedCardsLength
+  );
   public nextPageToken?: string;
-  public prevPageToken?: string;
 
   constructor(
     private dataService: DataService,
@@ -29,39 +35,39 @@ export class PaginationComponent implements OnInit {
       this.searchQuery = query;
     });
 
-    this.prevPageToken$ = this.store.select(
-      YoutubeCardsSelectors.selectPrevPageToken
-    );
-
-    this.prevPageToken$.subscribe(prevToken => {
-      this.prevPageToken = prevToken;
-    });
-
-    this.nextPageToken$ = this.store.select(
-      YoutubeCardsSelectors.selectNextPageToken
-    );
-
     this.nextPageToken$.subscribe(nextToken => {
       this.nextPageToken = nextToken;
     });
   }
 
-  private dispatchSearchResults(token: string | undefined): void {
-    if (token) {
+  public fetchNextPageItems(): void {
+    if (this.nextPageToken) {
       this.store.dispatch(
-        fetchSearchResults({
+        YoutubeCardsActions.fetchSearchResults({
           query: this.searchQuery,
-          nextPageToken: token,
+          nextPageToken: this.nextPageToken,
         })
       );
     }
   }
 
-  public goToNextPage(): void {
-    this.dispatchSearchResults(this.nextPageToken);
-  }
+  public loadMoreVideos(direction: 'next' | 'prev') {
+    this.currentPage$.pipe(take(1)).subscribe(currentPage => {
+      let nextPage = 0;
+      if (direction === 'next') {
+        this.totalLength$.pipe(take(1)).subscribe(totalLength => {
+          if (currentPage * 20 === totalLength) {
+            this.fetchNextPageItems();
+          }
+        });
+        nextPage = currentPage + 1;
+      } else {
+        nextPage = currentPage - 1;
+      }
 
-  public goToPreviousPage(): void {
-    this.dispatchSearchResults(this.prevPageToken);
+      this.store.dispatch(
+        YoutubeCardsActions.setCurrentPage({ page: nextPage })
+      );
+    });
   }
 }

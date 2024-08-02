@@ -1,9 +1,10 @@
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import { Store } from '@ngrx/store';
-import { Observable, Subscription } from 'rxjs';
+import { Subscription } from 'rxjs';
 
 import { FilterService } from '../../../core/services/filter/filter.service';
 import * as YoutubeCardsSelectors from '../../../redux/selectors/youtube-cards.selectors';
+import { ICustomCard } from '../../../shared/models/custom-card.model';
 import { ISearchItem } from '../../../shared/models/search-item.model';
 
 @Component({
@@ -13,10 +14,12 @@ import { ISearchItem } from '../../../shared/models/search-item.model';
   styleUrl: './search-results.component.scss',
 })
 export class SearchResultsComponent implements OnInit, OnDestroy {
-  private searchItems: ISearchItem[] = [];
-  private searchResults$?: Observable<ISearchItem[]>;
-  private subscription!: Subscription;
-  public filteredItems: ISearchItem[] = [];
+  private searchItems: (ISearchItem | ICustomCard)[] = [];
+  private totalCards$ = this.store.select(
+    YoutubeCardsSelectors.selectCombinedCardsPerPage
+  );
+  private subscription: Subscription = new Subscription();
+  public filteredItems: (ISearchItem | ICustomCard)[] = [];
 
   constructor(
     private filterService: FilterService,
@@ -24,11 +27,7 @@ export class SearchResultsComponent implements OnInit, OnDestroy {
   ) {}
 
   public ngOnInit(): void {
-    this.searchResults$ = this.store.select(
-      YoutubeCardsSelectors.selectYoutubeCards
-    );
-
-    this.subscription = this.searchResults$.subscribe(items => {
+    this.subscription = this.totalCards$.subscribe(items => {
       this.searchItems = items;
       this.filterItems();
     });

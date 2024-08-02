@@ -1,5 +1,6 @@
 import { Component, Input } from '@angular/core';
 
+import { ICustomCard } from '../../../../shared/models/custom-card.model';
 import { ISearchItem } from '../../../../shared/models/search-item.model';
 
 @Component({
@@ -9,5 +10,5 @@ import { ISearchItem } from '../../../../shared/models/search-item.model';
   styleUrl: './statistics.component.scss',
 })
 export class StatisticsComponent {
-  @Input() public item!: ISearchItem;
+  @Input() public item!: ISearchItem | ICustomCard;
 }

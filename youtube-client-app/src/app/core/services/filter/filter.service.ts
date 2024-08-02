@@ -1,6 +1,7 @@
 import { Injectable } from '@angular/core';
 import { BehaviorSubject, Observable } from 'rxjs';
 
+import { ICustomCard } from '../../../shared/models/custom-card.model';
 import { ISearchItem } from '../../../shared/models/search-item.model';
 
 @Injectable({
@@ -15,7 +16,9 @@ export class FilterService {
     views: 'desc',
   };
 
-  public filterItems(items: ISearchItem[]): ISearchItem[] {
+  public filterItems(
+    items: (ISearchItem | ICustomCard)[]
+  ): (ICustomCard | ISearchItem)[] {
     if (items.length === 0) return [];
 
     return this.filterByValue(items).sort((a, b) => this.sortBy(a, b));
@@ -43,14 +46,19 @@ export class FilterService {
     this.sortOrder.next(this.sortOrders[field]);
   }
 
-  private filterByValue(items: ISearchItem[]): ISearchItem[] {
+  private filterByValue(
+    items: (ISearchItem | ICustomCard)[]
+  ): (ICustomCard | ISearchItem)[] {
     const filterValue = this.filterValue.value;
     return items.filter(item =>
       item.snippet.title.toLowerCase().includes(filterValue.toLowerCase())
     );
   }
 
-  private sortBy(a: ISearchItem, b: ISearchItem): number {
+  private sortBy(
+    a: ISearchItem | ICustomCard,
+    b: ISearchItem | ICustomCard
+  ): number {
     const sortField = this.sortField.value;
     const sortOrder = this.sortOrder.value;
 

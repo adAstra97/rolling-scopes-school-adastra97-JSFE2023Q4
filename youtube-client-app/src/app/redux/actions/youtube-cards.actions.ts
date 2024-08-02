@@ -9,6 +9,11 @@ export const fetchSearchResults = createAction(
   props<{ query: string; nextPageToken?: string; prevPageToken?: string }>()
 );
 
+export const clearAndFetchSearchResults = createAction(
+  `${actionSource} Clear and Fetch Search Results`,
+  props<{ query: string }>()
+);
+
 export const fetchSearchResultsSuccess = createAction(
   `${actionSource} Fetch Youtube Videos Success`,
   props<{
@@ -24,4 +29,9 @@ export const fetchSearchResultsFailed = createAction(
 
 export const clearSearchResults = createAction(
   `${actionSource} Clear Search Results`
+);
+
+export const setCurrentPage = createAction(
+  `${actionSource} Set Current Page`,
+  props<{ page: number }>()
 );

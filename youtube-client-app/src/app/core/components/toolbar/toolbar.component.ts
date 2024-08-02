@@ -12,7 +12,6 @@ import {
   tap,
 } from 'rxjs';
 
-import { fetchSearchResults } from '../../../redux/actions/youtube-cards.actions';
 import * as YoutubeCardsActions from '../../../redux/actions/youtube-cards.actions';
 import { DataService } from '../../services/data/data.service';
 import { LoginService } from '../../services/login/login.service';
@@ -85,7 +84,11 @@ export class ToolbarComponent implements OnInit {
                 }
                 if (value !== null) {
                   this.dataService.setSearchQuery(value);
-                  this.store.dispatch(fetchSearchResults({ query: value }));
+                  this.store.dispatch(
+                    YoutubeCardsActions.clearAndFetchSearchResults({
+                      query: value,
+                    })
+                  );
                 }
               }),
               switchMap(() => EMPTY)

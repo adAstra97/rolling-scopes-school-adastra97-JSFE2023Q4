@@ -13,19 +13,26 @@ export const initialYoutubeCardsState: IYoutubeCardsState = {
 export const youtubeCardsReducer = createReducer(
   initialYoutubeCardsState,
   on(
+    YoutubeCardsActions.clearSearchResults,
+    (): IYoutubeCardsState => initialYoutubeCardsState
+  ),
+  on(
     YoutubeCardsActions.fetchSearchResultsSuccess,
     (
       state,
       { searchItems, nextPageToken, prevPageToken }
     ): IYoutubeCardsState => ({
       ...state,
-      youtubeCards: [...searchItems],
+      youtubeCards: [...state.youtubeCards, ...searchItems],
       nextPageToken,
       prevPageToken,
     })
   ),
   on(
-    YoutubeCardsActions.clearSearchResults,
-    (): IYoutubeCardsState => initialYoutubeCardsState
+    YoutubeCardsActions.setCurrentPage,
+    (state, { page }): IYoutubeCardsState => ({
+      ...state,
+      currentPage: page,
+    })
   )
 );
