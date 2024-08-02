@@ -1,0 +1,18 @@
+<div class="pagination">
+  <button
+    class="pagination__control"
+    mat-button
+    (click)="goToPreviousPage()"
+    [disabled]="!prevPageToken">
+    <mat-icon>chevron_left</mat-icon>
+    Prev
+  </button>
+  <button
+    class="pagination__control"
+    mat-button
+    (click)="goToNextPage()"
+    [disabled]="!nextPageToken">
+    Next
+    <mat-icon>chevron_right</mat-icon>
+  </button>
+</div>

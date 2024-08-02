@@ -1,0 +1,19 @@
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  &__control {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+
+    &:nth-child(2) {
+      flex-direction: row-reverse;
+    }
+  }
+
+  mat-icon {
+    margin: 0;
+  }
+}

@@ -17,14 +17,23 @@ import { ISearchResponse } from '../../../shared/models/search-response.model';
   providedIn: 'root',
 })
 export class DataService {
-  private searchItems: BehaviorSubject<ISearchItem[]> = new BehaviorSubject<
-    ISearchItem[]
-  >([]);
+  private searchQuery: BehaviorSubject<string> = new BehaviorSubject<string>(
+    ''
+  );
   private readonly SEARCH_URL = 'search';
   private readonly VIDEOS_URL = 'videos';
   private videosId: string[] = [];
 
   constructor(private http: HttpClient) {}
+
+  public setSearchQuery(query: string): void {
+    this.searchQuery.next(query);
+    console.log(this.searchQuery.value);
+  }
+
+  public getSearchQuery(): Observable<string> {
+    return this.searchQuery.asObservable();
+  }
 
   public getSearchItems(
     value: string,

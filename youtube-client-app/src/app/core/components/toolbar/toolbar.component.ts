@@ -33,8 +33,8 @@ export class ToolbarComponent implements OnInit {
 
   constructor(
     private router: Router,
-    private dataService: DataService,
     private loginService: LoginService,
+    private dataService: DataService,
     private store: Store
   ) {}
 
@@ -84,6 +84,7 @@ export class ToolbarComponent implements OnInit {
                   this.goToHomePage();
                 }
                 if (value !== null) {
+                  this.dataService.setSearchQuery(value);
                   this.store.dispatch(fetchSearchResults({ query: value }));
                 }
               }),
