@@ -26,47 +26,77 @@ export class DataService {
 
   constructor(private http: HttpClient) {}
 
-  public getSearchItems(value: string): Observable<ISearchItem[]> {
-    if (!value.trim()) return of([]);
+  public getSearchItems(
+    value: string,
+    nextPageToken?: string,
+    prevPageToken?: string
+  ): Observable<{
+    items: ISearchItem[];
+    nextPageToken?: string;
+    prevPageToken?: string;
+  }> {
+    if (!value.trim())
+      return of({
+        items: [],
+        nextPageToken: '',
+        prevPageToken: '',
+      });
 
-    const searchParams = new HttpParams().set('q', value);
+    let searchParams = new HttpParams().set('q', value);
+
+    if (nextPageToken) {
+      searchParams = searchParams.set('pageToken', nextPageToken);
+    } else if (prevPageToken) {
+      searchParams = searchParams.set('pageToken', prevPageToken);
+    }
 
     return this.http
       .get<ISearchResponse>(this.SEARCH_URL, { params: searchParams })
       .pipe(
         retry(3),
         map(result => {
+          console.log(result);
           this.videosId = result.items.map(item => {
             return typeof item.id === 'string' ? item.id : item.id?.videoId;
           });
-          return result.items;
+          return {
+            items: result.items,
+            nextPageToken: result.nextPageToken,
+            prevPageToken: result.prevPageToken,
+          };
         }),
-        catchError(this.handleError<ISearchItem[]>('Get videos', [])),
-        concatMap(() => {
+        catchError(
+          this.handleError<{
+            items: ISearchItem[];
+            nextPageToken?: string;
+            prevPageToken?: string;
+          }>('Get videos', { items: [] })
+        ),
+        concatMap(({ nextPageToken: nextToken, prevPageToken: prevToken }) => {
           const videosParams = new HttpParams().set(
             'id',
             this.videosId.join(',')
           );
 
           return this.http
-            .get<ISearchResponse>(this.VIDEOS_URL, {
-              params: videosParams,
-            })
+            .get<ISearchResponse>(this.VIDEOS_URL, { params: videosParams })
             .pipe(
               retry(3),
-              map(response => response.items),
-              catchError(this.handleError<ISearchItem[]>('Get videos', []))
+              map(response => ({
+                items: response.items,
+                nextPageToken: nextToken,
+                prevPageToken: prevToken,
+              })),
+              catchError(
+                this.handleError<{
+                  items: ISearchItem[];
+                  nextPageToken?: string;
+                  prevPageToken?: string;
+                }>('Get videos', { items: [] })
+              )
             );
         })
       );
-  }
-
-  public setSearchItems(items: ISearchItem[]): void {
-    this.searchItems.next(items);
-  }
-
-  public getResultSearchItems(): Observable<ISearchItem[]> {
-    return this.searchItems.asObservable();
   }
 
   public getItemById(id: string): Observable<ISearchItem[]> {

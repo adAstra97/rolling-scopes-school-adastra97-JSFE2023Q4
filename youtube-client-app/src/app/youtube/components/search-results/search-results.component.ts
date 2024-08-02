@@ -1,8 +1,9 @@
 import { Component, OnDestroy, OnInit } from '@angular/core';
-import { Subscription } from 'rxjs';
+import { Store } from '@ngrx/store';
+import { Observable, Subscription } from 'rxjs';
 
-import { DataService } from '../../../core/services/data/data.service';
 import { FilterService } from '../../../core/services/filter/filter.service';
+import * as YoutubeCardsSelectors from '../../../redux/selectors/youtube-cards.selectors';
 import { ISearchItem } from '../../../shared/models/search-item.model';
 
 @Component({
@@ -13,21 +14,24 @@ import { ISearchItem } from '../../../shared/models/search-item.model';
 })
 export class SearchResultsComponent implements OnInit, OnDestroy {
   private searchItems: ISearchItem[] = [];
+  private searchResults$?: Observable<ISearchItem[]>;
   private subscription!: Subscription;
   public filteredItems: ISearchItem[] = [];
 
   constructor(
-    private dataService: DataService,
-    private filterService: FilterService
+    private filterService: FilterService,
+    private store: Store
   ) {}
 
   public ngOnInit(): void {
-    this.subscription = this.dataService
-      .getResultSearchItems()
-      .subscribe(items => {
-        this.searchItems = items;
-        this.filterItems();
-      });
+    this.searchResults$ = this.store.select(
+      YoutubeCardsSelectors.selectYoutubeCards
+    );
+
+    this.subscription = this.searchResults$.subscribe(items => {
+      this.searchItems = items;
+      this.filterItems();
+    });
 
     this.subscription.add(
       this.filterService.getSortField().subscribe(() => this.filterItems())

@@ -9,8 +9,8 @@ export interface IAppState {
 export interface IYoutubeCardsState {
   youtubeCards: ISearchItem[];
   currentPage: number;
-  nextPageToken: string | null;
-  prevPageToken: string | null;
+  nextPageToken?: string;
+  prevPageToken?: string;
 }
 
 export interface ICustomCardsState {

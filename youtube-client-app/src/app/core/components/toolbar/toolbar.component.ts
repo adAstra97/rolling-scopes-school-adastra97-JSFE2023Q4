@@ -1,6 +1,7 @@
 import { Component, EventEmitter, OnInit, Output } from '@angular/core';
 import { FormControl } from '@angular/forms';
 import { Router } from '@angular/router';
+import { Store } from '@ngrx/store';
 import {
   debounceTime,
   distinctUntilChanged,
@@ -8,8 +9,11 @@ import {
   filter,
   Observable,
   switchMap,
+  tap,
 } from 'rxjs';
 
+import { fetchSearchResults } from '../../../redux/actions/youtube-cards.actions';
+import * as YoutubeCardsActions from '../../../redux/actions/youtube-cards.actions';
 import { DataService } from '../../services/data/data.service';
 import { LoginService } from '../../services/login/login.service';
 
@@ -30,7 +34,8 @@ export class ToolbarComponent implements OnInit {
   constructor(
     private router: Router,
     private dataService: DataService,
-    private loginService: LoginService
+    private loginService: LoginService,
+    private store: Store
   ) {}
 
   public ngOnInit(): void {
@@ -56,7 +61,7 @@ export class ToolbarComponent implements OnInit {
 
   public logout(): void {
     this.loginService.logout();
-    this.dataService.setSearchItems([]);
+    this.store.dispatch(YoutubeCardsActions.clearSearchResults());
   }
 
   private handleInputValue(): void {
@@ -74,23 +79,21 @@ export class ToolbarComponent implements OnInit {
               }),
               debounceTime(500),
               distinctUntilChanged(),
-              switchMap(value => {
+              tap(value => {
                 if (this.router.url !== '/main') {
                   this.goToHomePage();
                 }
-
-                return value !== null
-                  ? this.dataService.getSearchItems(value)
-                  : EMPTY;
-              })
+                if (value !== null) {
+                  this.store.dispatch(fetchSearchResults({ query: value }));
+                }
+              }),
+              switchMap(() => EMPTY)
             );
           }
           return EMPTY;
         })
       )
-      .subscribe(items => {
-        this.dataService.setSearchItems(items);
-      });
+      .subscribe();
   }
 
   private changeInputState(): void {

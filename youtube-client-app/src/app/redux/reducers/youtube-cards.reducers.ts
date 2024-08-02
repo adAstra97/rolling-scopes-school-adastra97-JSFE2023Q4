@@ -6,8 +6,8 @@ import { IYoutubeCardsState } from '../state.models';
 export const initialYoutubeCardsState: IYoutubeCardsState = {
   youtubeCards: [],
   currentPage: 1,
-  nextPageToken: null,
-  prevPageToken: null,
+  nextPageToken: '',
+  prevPageToken: '',
 };
 
 export const youtubeCardsReducer = createReducer(
@@ -24,4 +24,8 @@ export const youtubeCardsReducer = createReducer(
       prevPageToken,
     })
   ),
+  on(
+    YoutubeCardsActions.clearSearchResults,
+    (): IYoutubeCardsState => initialYoutubeCardsState
+  )
 );
