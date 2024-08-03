@@ -24,7 +24,7 @@
     <app-statistics [item]="chosenItem"></app-statistics>
     <app-custom-button
       *ngIf="chosenItem.kind === 'custom#card'"
-      class="detailsp__remove"
+      class="details__remove"
       [buttonClass]="'remove-tag-button'"
       mat-icon-button
       (click)="deleteCard(chosenItem)">

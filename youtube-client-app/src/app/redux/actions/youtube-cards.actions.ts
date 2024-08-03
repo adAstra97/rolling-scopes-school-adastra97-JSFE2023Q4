@@ -35,3 +35,8 @@ export const setCurrentPage = createAction(
   `${actionSource} Set Current Page`,
   props<{ page: number }>()
 );
+
+export const toggleFavorite = createAction(
+  `${actionSource} Toggle Favorite`,
+  props<{ cardId: string }>()
+);

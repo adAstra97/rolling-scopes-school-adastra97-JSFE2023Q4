@@ -11,7 +11,7 @@ import {
   retry,
 } from 'rxjs';
 
-import * as CustomCardsSelectors from '../../../redux/selectors/custom-cards.selectors';
+import * as CardsSelectors from '../../../redux/selectors/cards.selectors';
 import { ICustomCard } from '../../../shared/models/custom-card.model';
 import { ISearchItem } from '../../../shared/models/search-item.model';
 import { ISearchResponse } from '../../../shared/models/search-response.model';
@@ -125,8 +125,10 @@ export class DataService {
       );
   }
 
-  public getCustomCardById(id: string): Observable<ICustomCard | undefined> {
-    return this.store.select(CustomCardsSelectors.selectCustomCardById(id));
+  public getCustomCardById(
+    id: string
+  ): Observable<ICustomCard | ISearchItem | undefined> {
+    return this.store.select(CardsSelectors.selectCustomCardById(id));
   }
 
   private handleError<T>(

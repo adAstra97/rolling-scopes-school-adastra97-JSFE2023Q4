@@ -3,7 +3,7 @@ import { Store } from '@ngrx/store';
 import { Subscription } from 'rxjs';
 
 import { FilterService } from '../../../core/services/filter/filter.service';
-import * as YoutubeCardsSelectors from '../../../redux/selectors/youtube-cards.selectors';
+import * as CardsSelectors from '../../../redux/selectors/cards.selectors';
 import { ICustomCard } from '../../../shared/models/custom-card.model';
 import { ISearchItem } from '../../../shared/models/search-item.model';
 
@@ -16,7 +16,7 @@ import { ISearchItem } from '../../../shared/models/search-item.model';
 export class SearchResultsComponent implements OnInit, OnDestroy {
   private searchItems: (ISearchItem | ICustomCard)[] = [];
   private totalCards$ = this.store.select(
-    YoutubeCardsSelectors.selectCombinedCardsPerPage
+    CardsSelectors.selectYoutubeAndCustomCardsPerPage
   );
   private subscription: Subscription = new Subscription();
   public filteredItems: (ISearchItem | ICustomCard)[] = [];

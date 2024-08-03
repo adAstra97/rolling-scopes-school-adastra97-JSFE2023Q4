@@ -1,10 +1,8 @@
 import { ActionReducerMap } from '@ngrx/store';
 
-import { customCardsReducer } from './reducers/custom-cards.reducers';
-import { youtubeCardsReducer } from './reducers/youtube-cards.reducers';
+import { cardsReducer } from './reducers/cards.reducer';
 import { IAppState } from './state.models';
 
 export const reducers: ActionReducerMap<IAppState> = {
-  youtubeCards: youtubeCardsReducer,
-  customCards: customCardsReducer,
+  cards: cardsReducer,
 };

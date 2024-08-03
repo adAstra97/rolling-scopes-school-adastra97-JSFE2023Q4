@@ -4,7 +4,7 @@ import { take } from 'rxjs/operators';
 
 import { DataService } from '../../../core/services/data/data.service';
 import * as YoutubeCardsActions from '../../../redux/actions/youtube-cards.actions';
-import * as YoutubeCardsSelectors from '../../../redux/selectors/youtube-cards.selectors';
+import * as CardsSelectors from '../../../redux/selectors/cards.selectors';
 
 @Component({
   selector: 'app-pagination',
@@ -15,17 +15,11 @@ import * as YoutubeCardsSelectors from '../../../redux/selectors/youtube-cards.s
 export class PaginationComponent implements OnInit {
   private searchQuery: string = '';
   private nextPageToken$ = this.store.select(
-    YoutubeCardsSelectors.selectNextPageToken
+    CardsSelectors.selectNextPageToken
   );
-  public currentPage$ = this.store.select(
-    YoutubeCardsSelectors.selectCurrentPage
-  );
-  public youtubeCards$ = this.store.select(
-    YoutubeCardsSelectors.selectYoutubeCards
-  );
-  public hasMoreVideos$ = this.store.select(
-    YoutubeCardsSelectors.selectHasMoreVideos
-  );
+  public currentPage$ = this.store.select(CardsSelectors.selectCurrentPage);
+  public youtubeCards$ = this.store.select(CardsSelectors.selectYoutubeCards);
+  public hasMoreVideos$ = this.store.select(CardsSelectors.selectHasMoreVideos);
   public nextPageToken?: string;
 
   constructor(

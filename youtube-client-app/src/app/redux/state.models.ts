@@ -1,18 +1,16 @@
 import { ICustomCard } from '../shared/models/custom-card.model';
 import { ISearchItem } from '../shared/models/search-item.model';
 
-export interface IAppState {
-  youtubeCards: IYoutubeCardsState;
-  customCards: ICustomCardsState;
-}
-
-export interface IYoutubeCardsState {
-  youtubeCards: ISearchItem[];
+export interface ICardsState {
+  cards: Record<string, ISearchItem | ICustomCard>;
+  favoriteIds: string[];
+  customIds: string[];
+  youtubeIds: string[];
   currentPage: number;
   nextPageToken?: string;
   prevPageToken?: string;
 }
 
-export interface ICustomCardsState {
-  customCards: ICustomCard[];
+export interface IAppState {
+  cards: ICardsState;
 }
