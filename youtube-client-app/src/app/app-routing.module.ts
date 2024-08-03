@@ -22,6 +22,12 @@ const routes: Routes = [
     loadChildren: () => import('./auth/auth.module').then(m => m.AuthModule),
   },
   {
+    path: 'favorite',
+    canActivate: [AuthGuard],
+    loadChildren: () =>
+      import('./favorite/favorite.module').then(m => m.FavoriteModule),
+  },
+  {
     path: '**',
     canActivate: [AuthGuard],
     component: NotFoundPageComponent,
