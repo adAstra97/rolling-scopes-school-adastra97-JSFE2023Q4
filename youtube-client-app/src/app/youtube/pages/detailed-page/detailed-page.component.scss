@@ -79,7 +79,7 @@
     }
   }
 
-  &__remove {
+  &__remove, &__favorite {
     background-color: $card;
     position: absolute;
     top: 0;

@@ -21,6 +21,11 @@ export const selectFavoriteCards = createSelector(
   (state: ICardsState) => state.favoriteIds.map(id => state.cards[id])
 );
 
+export const selectFavoriteCardsIds = createSelector(
+  selectCardsStore,
+  (state: ICardsState) => state.favoriteIds
+);
+
 export const selectCurrentPage = createSelector(
   selectCardsStore,
   (state: ICardsState) => state.currentPage

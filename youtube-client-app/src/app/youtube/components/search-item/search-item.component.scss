@@ -19,7 +19,9 @@ mat-card-actions {
   padding: 20px 10px 20px;
   background-color: $card;
   border-bottom: 5px solid $blue;
-  box-shadow: inset -6px 0 14px -6px rgba(50, 50, 50, 0.5), inset 6px 0 14px -6px rgba(50, 50, 50, 0.5);
+  box-shadow:
+    inset -6px 0 14px -6px rgba(50, 50, 50, 0.5),
+    inset 6px 0 14px -6px rgba(50, 50, 50, 0.5);
 
   img {
     max-width: 223px;
@@ -39,7 +41,8 @@ mat-card-actions {
     overflow: hidden;
   }
 
-  &__remove {
+  &__remove,
+  &__favorite {
     background-color: $card;
     position: absolute;
     top: 0;

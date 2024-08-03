@@ -6,6 +6,8 @@ import { map, Observable, Subscription } from 'rxjs';
 
 import { DataService } from '../../../core/services/data/data.service';
 import * as CustomCardsActions from '../../../redux/actions/custom-cards.actions';
+import * as YoutubeCardsActions from '../../../redux/actions/youtube-cards.actions';
+import * as CardSelectors from '../../../redux/selectors/cards.selectors';
 import { ICustomCard } from '../../../shared/models/custom-card.model';
 import { ISearchItem } from '../../../shared/models/search-item.model';
 
@@ -16,6 +18,9 @@ import { ISearchItem } from '../../../shared/models/search-item.model';
   styleUrl: './detailed-page.component.scss',
 })
 export class DetailedPageComponent implements OnInit {
+  private favoriteIds$ = this.store.select(
+    CardSelectors.selectFavoriteCardsIds
+  );
   public chosenItem!: ISearchItem | ICustomCard;
   private subscription: Subscription | undefined;
 
@@ -64,6 +69,22 @@ export class DetailedPageComponent implements OnInit {
     );
 
     this.goBack();
+  }
+
+  public toggleFavorite(searchItem: ISearchItem | ICustomCard): void {
+    const id =
+      typeof searchItem.id === 'string' ? searchItem.id : searchItem.id.videoId;
+    this.store.dispatch(YoutubeCardsActions.toggleFavorite({ cardId: id }));
+  }
+
+  public isFavorite(searchItem: ISearchItem | ICustomCard): boolean {
+    let isFav = false;
+    const id =
+      typeof searchItem.id === 'string' ? searchItem.id : searchItem.id.videoId;
+    this.favoriteIds$.subscribe(favoriteIds => {
+      isFav = favoriteIds.includes(id);
+    });
+    return isFav;
   }
 
   private getItem(

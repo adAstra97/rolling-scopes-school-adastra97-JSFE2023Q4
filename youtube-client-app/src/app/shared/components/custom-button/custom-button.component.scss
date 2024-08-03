@@ -17,16 +17,6 @@
   background-color: transparent;
 }
 
-.search-button {
-  width: 42px;
-
-  &:hover {
-    color: $light-pink;
-    border-color: $light-pink;
-    box-shadow: 0 0 0 1px $light-pink;
-  }
-}
-
 .settings-button,
 .remove-tag-button,
 .admin-button,
@@ -86,4 +76,9 @@
     border-color: $white;
     box-shadow: none;
   }
+}
+
+.favorite-button.active {
+  color: $white;
+  border-color: $white;
 }

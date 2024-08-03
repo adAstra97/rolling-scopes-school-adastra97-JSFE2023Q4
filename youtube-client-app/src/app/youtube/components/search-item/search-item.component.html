@@ -22,5 +22,20 @@
       (click)="deleteCard(searchItem)">
       <mat-icon>close</mat-icon>
     </app-custom-button>
+    <app-custom-button
+      *ngIf="searchItem.kind !== 'custom#card'"
+      class="card__favorite"
+      [buttonClass]="
+        isFavorite(searchItem) ? 'favorite-button active' : 'favorite-button'
+      "
+      mat-icon-button
+      (click)="toggleFavorite(searchItem)">
+      <mat-icon *ngIf="isFavorite(searchItem); else notFavorite"
+        >favorite</mat-icon
+      >
+      <ng-template #notFavorite>
+        <mat-icon>favorite_border</mat-icon>
+      </ng-template>
+    </app-custom-button>
   </mat-card-actions>
 </mat-card>
