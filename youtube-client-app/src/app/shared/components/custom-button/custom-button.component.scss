@@ -3,7 +3,8 @@
 .search-button,
 .settings-button,
 .remove-tag-button,
-.admin-button {
+.admin-button,
+.favorite-button {
   display: flex;
   justify-content: center;
   align-items: center;
@@ -28,7 +29,8 @@
 
 .settings-button,
 .remove-tag-button,
-.admin-button {
+.admin-button,
+.favorite-button {
   width: 40px;
 
   &:hover {

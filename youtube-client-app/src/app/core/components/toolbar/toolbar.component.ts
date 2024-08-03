@@ -54,6 +54,10 @@ export class ToolbarComponent implements OnInit {
     this.router.navigateByUrl('main/admin');
   }
 
+  public goToFavoritePage(): void {
+    this.router.navigateByUrl('favorite');
+  }
+
   public isLoggedIn(): Observable<boolean> {
     return this.loginService.getLoggedIn();
   }

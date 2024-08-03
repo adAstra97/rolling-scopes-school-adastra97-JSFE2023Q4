@@ -23,6 +23,12 @@
       (click)="goToAdminPage()">
       <mat-icon>my_library_add</mat-icon>
     </app-custom-button>
+    <app-custom-button
+      *ngIf="isLoggedIn() | async"
+      [buttonClass]="'favorite-button'"
+      (click)="goToFavoritePage()">
+      <mat-icon>favorite</mat-icon>
+    </app-custom-button>
   </div>
   <button
     *ngIf="(isLoggedIn() | async) === false; else logoutCard"
