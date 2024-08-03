@@ -1,4 +1,5 @@
 export interface ICustomCard {
+  kind: string;
   id: string;
   snippet: ICustomSnippet;
   statistics: ICustomStatistics;

@@ -12,6 +12,7 @@ mat-card-actions {
 
 .card {
   display: grid;
+  position: relative;
   grid-template-rows: 140px 120px 35px;
   width: 263px;
   height: 340px;
@@ -36,5 +37,12 @@ mat-card-actions {
     color: $white;
     max-height: 75px;
     overflow: hidden;
+  }
+
+  &__remove {
+    background-color: $card;
+    position: absolute;
+    top: 0;
+    right: 0;
   }
 }

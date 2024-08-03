@@ -14,5 +14,13 @@
       [routerLink]="[searchItem.id]"
       >more...</app-custom-button
     >
+    <app-custom-button
+      *ngIf="searchItem.kind === 'custom#card'"
+      class="card__remove"
+      [buttonClass]="'remove-tag-button'"
+      mat-icon-button
+      (click)="deleteCard(searchItem)">
+      <mat-icon>close</mat-icon>
+    </app-custom-button>
   </mat-card-actions>
 </mat-card>

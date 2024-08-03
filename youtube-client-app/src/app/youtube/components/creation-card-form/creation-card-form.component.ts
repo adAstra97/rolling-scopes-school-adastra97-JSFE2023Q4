@@ -73,6 +73,7 @@ export class CreationCardFormComponent implements OnInit {
   public onCreationSubmit(): void {
     if (this.cardCreationForm.valid) {
       const newCustomCard: ICustomCard = {
+        kind: 'custom#card',
         id: String(Date.now()),
         snippet: {
           publishedAt: this.cardCreationForm.value.creationDate!,
