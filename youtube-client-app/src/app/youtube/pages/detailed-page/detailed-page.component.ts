@@ -1,9 +1,12 @@
 import { Location } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
-import { Subscription } from 'rxjs';
+import { Store } from '@ngrx/store';
+import { map, Observable, Subscription } from 'rxjs';
 
 import { DataService } from '../../../core/services/data/data.service';
+import * as CustomCardsActions from '../../../redux/actions/custom-cards.actions';
+import { ICustomCard } from '../../../shared/models/custom-card.model';
 import { ISearchItem } from '../../../shared/models/search-item.model';
 
 @Component({
@@ -13,35 +16,28 @@ import { ISearchItem } from '../../../shared/models/search-item.model';
   styleUrl: './detailed-page.component.scss',
 })
 export class DetailedPageComponent implements OnInit {
-  public chosenItem!: ISearchItem;
+  public chosenItem!: ISearchItem | ICustomCard;
   private subscription: Subscription | undefined;
 
   constructor(
     private route: ActivatedRoute,
     private router: Router,
     private dataService: DataService,
-    private location: Location
+    private location: Location,
+    private store: Store
   ) {}
-
-  private navigateTo404(): void {
-    this.router.navigateByUrl('/404');
-  }
 
   public ngOnInit(): void {
     this.subscription = this.route.params.subscribe(params => {
       const chosenItemId = params['id'];
 
-      this.dataService
-        .getItemById(chosenItemId)
-        .subscribe((items: ISearchItem[]) => {
-          const [firstItem] = items;
-
-          if (firstItem) {
-            this.chosenItem = firstItem;
-          } else {
-            this.navigateTo404();
-          }
-        });
+      this.getItem(chosenItemId).subscribe(item => {
+        if (item) {
+          this.chosenItem = item;
+        } else {
+          this.navigateTo404();
+        }
+      });
     });
   }
 
@@ -58,5 +54,32 @@ export class DetailedPageComponent implements OnInit {
       day: 'numeric',
     });
     return formatter.format(dateObject);
+  }
+
+  public deleteCard(searchItem: ISearchItem | ICustomCard): void {
+    const id =
+      typeof searchItem.id === 'string' ? searchItem.id : searchItem.id.videoId;
+    this.store.dispatch(
+      CustomCardsActions.deleteCustomCard({ customCardId: id })
+    );
+
+    this.goBack();
+  }
+
+  private getItem(
+    id: string
+  ): Observable<ISearchItem | ICustomCard | undefined> {
+    if (this.isCustomCardId(id)) {
+      return this.dataService.getCustomCardById(id);
+    }
+    return this.dataService.getItemById(id).pipe(map(items => items[0]));
+  }
+
+  private navigateTo404(): void {
+    this.router.navigateByUrl('/404');
+  }
+
+  private isCustomCardId(id: string): boolean {
+    return id.startsWith('custom');
   }
 }

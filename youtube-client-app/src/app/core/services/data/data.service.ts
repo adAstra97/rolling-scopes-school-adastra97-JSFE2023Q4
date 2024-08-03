@@ -1,5 +1,6 @@
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { Injectable } from '@angular/core';
+import { Store } from '@ngrx/store';
 import {
   BehaviorSubject,
   catchError,
@@ -10,6 +11,8 @@ import {
   retry,
 } from 'rxjs';
 
+import * as CustomCardsSelectors from '../../../redux/selectors/custom-cards.selectors';
+import { ICustomCard } from '../../../shared/models/custom-card.model';
 import { ISearchItem } from '../../../shared/models/search-item.model';
 import { ISearchResponse } from '../../../shared/models/search-response.model';
 
@@ -24,7 +27,10 @@ export class DataService {
   private readonly VIDEOS_URL = 'videos';
   private videosId: string[] = [];
 
-  constructor(private http: HttpClient) {}
+  constructor(
+    private http: HttpClient,
+    private store: Store
+  ) {}
 
   public setSearchQuery(query: string): void {
     this.searchQuery.next(query);
@@ -117,6 +123,10 @@ export class DataService {
         map(response => response.items),
         catchError(this.handleError<ISearchItem[]>(`Get video by ID ${id}`, []))
       );
+  }
+
+  public getCustomCardById(id: string): Observable<ICustomCard | undefined> {
+    return this.store.select(CustomCardsSelectors.selectCustomCardById(id));
   }
 
   private handleError<T>(

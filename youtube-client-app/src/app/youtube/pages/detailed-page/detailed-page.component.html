@@ -22,5 +22,13 @@
     <b>Description:</b>
     <p>{{ chosenItem.snippet.description }}</p>
     <app-statistics [item]="chosenItem"></app-statistics>
+    <app-custom-button
+      *ngIf="chosenItem.kind === 'custom#card'"
+      class="detailsp__remove"
+      [buttonClass]="'remove-tag-button'"
+      mat-icon-button
+      (click)="deleteCard(chosenItem)">
+      <mat-icon>close</mat-icon>
+    </app-custom-button>
   </div>
 </mat-card>
