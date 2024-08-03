@@ -7,8 +7,10 @@ import {
   FormGroupDirective,
   Validators,
 } from '@angular/forms';
+import { Router } from '@angular/router';
 import { Store } from '@ngrx/store';
 
+import { SnackBarService } from '../../../core/services/snack-bar/snack-bar.service';
 import * as CustomCardsActions from '../../../redux/actions/custom-cards.actions';
 import { ICustomCard } from '../../../shared/models/custom-card.model';
 import { DateValidator } from '../../helpers/date.validator';
@@ -39,7 +41,9 @@ export class CreationCardFormComponent implements OnInit {
 
   constructor(
     private formBuilder: FormBuilder,
-    private store: Store
+    private store: Store,
+    private snackBarService: SnackBarService,
+    private router: Router
   ) {}
 
   public ngOnInit(): void {
@@ -102,7 +106,8 @@ export class CreationCardFormComponent implements OnInit {
       this.store.dispatch(
         CustomCardsActions.createCustomCard({ customCard: newCustomCard })
       );
-      console.log('Card is successfully created');
+      this.snackBarService.openSnackBar();
+      this.onResetForm();
     }
   }
 

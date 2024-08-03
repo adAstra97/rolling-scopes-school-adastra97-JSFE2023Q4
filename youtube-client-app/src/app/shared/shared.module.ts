@@ -7,6 +7,7 @@ import { MatDatepickerModule } from '@angular/material/datepicker';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
+import { MatSnackBarModule } from '@angular/material/snack-bar';
 import { MatToolbarModule } from '@angular/material/toolbar';
 
 import { CustomButtonComponent } from './components/custom-button/custom-button.component';
@@ -20,6 +21,7 @@ const materialModules = [
   MatIconModule,
   MatCardModule,
   MatDatepickerModule,
+  MatSnackBarModule,
 ];
 
 @NgModule({
