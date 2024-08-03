@@ -53,7 +53,7 @@ export const selectHasMoreVideos = createSelector(
     const itemsPerPage = 20;
     const totalItems = customCards.length + youtubeVideos.length;
     const lastPageStartIndex =
-      Math.floor((totalItems - 1) / itemsPerPage) * itemsPerPage;
+      Math.floor(totalItems / itemsPerPage) * itemsPerPage;
     return (currentPage - 1) * itemsPerPage < lastPageStartIndex;
   }
 );

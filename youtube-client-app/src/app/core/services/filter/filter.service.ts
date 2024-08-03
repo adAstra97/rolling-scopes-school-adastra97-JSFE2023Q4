@@ -10,10 +10,10 @@ import { ISearchItem } from '../../../shared/models/search-item.model';
 export class FilterService {
   private filterValue = new BehaviorSubject<string>('');
   private sortField = new BehaviorSubject<string>('');
-  private sortOrder = new BehaviorSubject<'asc' | 'desc'>('desc');
+  private sortOrder = new BehaviorSubject<'asc' | 'desc'>('asc');
   private sortOrders: { [key: string]: 'asc' | 'desc' } = {
-    date: 'desc',
-    views: 'desc',
+    date: 'asc',
+    views: 'asc',
   };
 
   public filterItems(

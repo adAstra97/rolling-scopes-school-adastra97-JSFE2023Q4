@@ -29,7 +29,7 @@ export class SearchResultsComponent implements OnInit, OnDestroy {
   public ngOnInit(): void {
     this.subscription = this.totalCards$.subscribe(items => {
       this.searchItems = items;
-      this.filterItems();
+      this.resetFilter();
     });
 
     this.subscription.add(
@@ -39,13 +39,23 @@ export class SearchResultsComponent implements OnInit, OnDestroy {
     this.subscription.add(
       this.filterService.getFilterValue().subscribe(() => this.filterItems())
     );
+
+    this.subscription.add(
+      this.totalCards$.subscribe(() => {
+        this.resetFilter();
+      })
+    );
   }
 
   public ngOnDestroy(): void {
     this.subscription.unsubscribe();
   }
 
-  public filterItems(): void {
+  private filterItems(): void {
     this.filteredItems = this.filterService.filterItems(this.searchItems);
+  }
+
+  private resetFilter(): void {
+    this.filteredItems = this.searchItems;
   }
 }

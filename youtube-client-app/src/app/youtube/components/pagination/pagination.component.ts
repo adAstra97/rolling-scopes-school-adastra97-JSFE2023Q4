@@ -20,9 +20,6 @@ export class PaginationComponent implements OnInit {
   public currentPage$ = this.store.select(
     YoutubeCardsSelectors.selectCurrentPage
   );
-  // public totalLength$ = this.store.select(
-  //   YoutubeCardsSelectors.selectCombinedCardsLength
-  // );
   public youtubeCards$ = this.store.select(
     YoutubeCardsSelectors.selectYoutubeCards
   );
