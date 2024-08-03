@@ -11,7 +11,7 @@
     class="pagination__control"
     mat-button
     (click)="loadMoreVideos('next')"
-    [disabled]="!nextPageToken">
+    [disabled]="!nextPageToken && (hasMoreVideos$ | async) === false">
     Next
     <mat-icon>chevron_right</mat-icon>
   </button>

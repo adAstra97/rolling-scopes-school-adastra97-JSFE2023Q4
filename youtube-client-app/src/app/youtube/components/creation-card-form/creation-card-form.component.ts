@@ -7,7 +7,10 @@ import {
   FormGroupDirective,
   Validators,
 } from '@angular/forms';
+import { Store } from '@ngrx/store';
 
+import * as CustomCardsActions from '../../../redux/actions/custom-cards.actions';
+import { ICustomCard } from '../../../shared/models/custom-card.model';
 import { DateValidator } from '../../helpers/date.validator';
 
 interface ICreationCardForm {
@@ -34,7 +37,10 @@ export class CreationCardFormComponent implements OnInit {
 
   public cardCreationForm!: FormGroup<ICreationCardForm>;
 
-  constructor(private formBuilder: FormBuilder) {}
+  constructor(
+    private formBuilder: FormBuilder,
+    private store: Store
+  ) {}
 
   public ngOnInit(): void {
     this.cardCreationForm = this.formBuilder.group<ICreationCardForm>({
@@ -66,6 +72,35 @@ export class CreationCardFormComponent implements OnInit {
 
   public onCreationSubmit(): void {
     if (this.cardCreationForm.valid) {
+      const newCustomCard: ICustomCard = {
+        id: String(Date.now()),
+        snippet: {
+          publishedAt: this.cardCreationForm.value.creationDate!,
+          thumbnails: {
+            high: {
+              url: this.cardCreationForm.value.imageCover!,
+            },
+            medium: {
+              url: this.cardCreationForm.value.imageCover!,
+            },
+          },
+          title: this.cardCreationForm.value.title!,
+          description: this.cardCreationForm.value.description || '',
+          videoUrl: this.cardCreationForm.value.video!,
+        },
+        tags: this.tags.controls.map(tagGroup => tagGroup.get('tag')!.value!),
+        statistics: {
+          viewCount: '0',
+          likeCount: '0',
+          dislikeCount: '',
+          favoriteCount: '0',
+          commentCount: '0',
+        },
+      };
+
+      this.store.dispatch(
+        CustomCardsActions.createCustomCard({ customCard: newCustomCard })
+      );
       console.log('Card is successfully created');
     }
   }

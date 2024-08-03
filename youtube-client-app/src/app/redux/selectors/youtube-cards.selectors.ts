@@ -44,3 +44,16 @@ export const selectCombinedCardsLength = createSelector(
     return [...customCards, ...youtubeCards].length;
   }
 );
+
+export const selectHasMoreVideos = createSelector(
+  selectCustomCards,
+  selectYoutubeCards,
+  selectCurrentPage,
+  (customCards, youtubeVideos, currentPage) => {
+    const itemsPerPage = 20;
+    const totalItems = customCards.length + youtubeVideos.length;
+    const lastPageStartIndex =
+      Math.floor((totalItems - 1) / itemsPerPage) * itemsPerPage;
+    return (currentPage - 1) * itemsPerPage < lastPageStartIndex;
+  }
+);

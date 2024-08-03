@@ -1,9 +1,8 @@
 export interface ICustomCard {
   id: string;
   snippet: ICustomSnippet;
-  imageUrl: string;
-  videoUrl: string;
   statistics: ICustomStatistics;
+  tags: string[];
 }
 
 interface ICustomSnippet {

@@ -20,8 +20,14 @@ export class PaginationComponent implements OnInit {
   public currentPage$ = this.store.select(
     YoutubeCardsSelectors.selectCurrentPage
   );
-  public totalLength$ = this.store.select(
-    YoutubeCardsSelectors.selectCombinedCardsLength
+  // public totalLength$ = this.store.select(
+  //   YoutubeCardsSelectors.selectCombinedCardsLength
+  // );
+  public youtubeCards$ = this.store.select(
+    YoutubeCardsSelectors.selectYoutubeCards
+  );
+  public hasMoreVideos$ = this.store.select(
+    YoutubeCardsSelectors.selectHasMoreVideos
   );
   public nextPageToken?: string;
 
@@ -55,8 +61,11 @@ export class PaginationComponent implements OnInit {
     this.currentPage$.pipe(take(1)).subscribe(currentPage => {
       let nextPage = 0;
       if (direction === 'next') {
-        this.totalLength$.pipe(take(1)).subscribe(totalLength => {
-          if (currentPage * 20 === totalLength) {
+        this.youtubeCards$.pipe(take(1)).subscribe(youtubeVideos => {
+          const totalYouTubeVideos = youtubeVideos.length;
+          const startIndex = currentPage * 20;
+
+          if (startIndex >= totalYouTubeVideos) {
             this.fetchNextPageItems();
           }
         });
