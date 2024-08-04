@@ -20,6 +20,7 @@ export class HeaderComponent {
 
   public toggleFiltering(): void {
     this.isFilteringVisible = !this.isFilteringVisible;
+    this.filterService.resetFilters();
 
     this.router.events.subscribe(() => {
       const currentUrl = this.router.url;

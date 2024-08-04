@@ -7,14 +7,14 @@ import { DataService } from '../../core/services/data/data.service';
 import * as YoutubeCardActions from '../actions/youtube-cards.actions';
 
 @Injectable()
-export class YoutubeCardsEffects {
+export class CardsEffects {
   constructor(
     private actions$: Actions,
     private dataService: DataService,
     private store: Store
   ) {}
 
-  clearAndFetchSearchResults$ = createEffect(() => {
+  handleSearchInput$ = createEffect(() => {
     return this.actions$.pipe(
       ofType(YoutubeCardActions.clearAndFetchSearchResults),
       switchMap(({ query }) => {
@@ -34,7 +34,7 @@ export class YoutubeCardsEffects {
     );
   });
 
-  searchYoutubeCards$ = createEffect(() => {
+  fetchNextYoutubeCards$ = createEffect(() => {
     return this.actions$.pipe(
       ofType(YoutubeCardActions.fetchSearchResults),
       switchMap(({ query, nextPageToken }) => {

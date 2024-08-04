@@ -9,7 +9,7 @@ import { AppComponent } from './app.component';
 import { AppRoutingModule } from './app-routing.module';
 import { CoreModule } from './core/core.module';
 import { reducers } from './redux/app.state';
-import { YoutubeCardsEffects } from './redux/effects/youtube-cards.effects';
+import { CardsEffects } from './redux/effects/youtube-cards.effects';
 
 @NgModule({
   declarations: [AppComponent],
@@ -20,7 +20,7 @@ import { YoutubeCardsEffects } from './redux/effects/youtube-cards.effects';
     CoreModule,
     StoreModule.forRoot(reducers),
     StoreDevtoolsModule.instrument({ maxAge: 25, logOnly: !isDevMode() }),
-    EffectsModule.forRoot([YoutubeCardsEffects]),
+    EffectsModule.forRoot([CardsEffects]),
   ],
   providers: [],
   bootstrap: [AppComponent],
