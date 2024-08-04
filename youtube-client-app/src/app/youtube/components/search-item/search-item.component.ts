@@ -4,8 +4,7 @@ import { Store } from '@ngrx/store';
 import * as CustomCardsActions from '../../../redux/actions/custom-cards.actions';
 import * as YoutubeCardsActions from '../../../redux/actions/youtube-cards.actions';
 import * as CardSelectors from '../../../redux/selectors/cards.selectors';
-import { ICustomCard } from '../../../shared/models/custom-card.model';
-import { ISearchItem } from '../../../shared/models/search-item.model';
+import { ICardItem } from '../../../shared/models/card-item.model';
 
 @Component({
   selector: 'app-search-item',
@@ -18,11 +17,11 @@ export class SearchItemComponent {
     CardSelectors.selectFavoriteCardsIds
   );
 
-  @Input() public searchItem!: ISearchItem | ICustomCard;
+  @Input() public searchItem!: ICardItem;
 
   constructor(private store: Store) {}
 
-  public deleteCard(searchItem: ISearchItem | ICustomCard): void {
+  public deleteCard(searchItem: ICardItem): void {
     const id = this.getCardId(searchItem);
 
     this.store.dispatch(
@@ -30,12 +29,12 @@ export class SearchItemComponent {
     );
   }
 
-  public toggleFavorite(searchItem: ISearchItem | ICustomCard): void {
+  public toggleFavorite(searchItem: ICardItem): void {
     const id = this.getCardId(searchItem);
     this.store.dispatch(YoutubeCardsActions.toggleFavorite({ cardId: id }));
   }
 
-  public isFavorite(searchItem: ISearchItem | ICustomCard): boolean {
+  public isFavorite(searchItem: ICardItem): boolean {
     let isFav = false;
     const id = this.getCardId(searchItem);
     this.favoriteIds$.subscribe(favoriteIds => {
@@ -44,7 +43,7 @@ export class SearchItemComponent {
     return isFav;
   }
 
-  private getCardId(searchItem: ISearchItem | ICustomCard): string {
+  private getCardId(searchItem: ICardItem): string {
     return typeof searchItem.id === 'string'
       ? searchItem.id
       : searchItem.id.videoId;

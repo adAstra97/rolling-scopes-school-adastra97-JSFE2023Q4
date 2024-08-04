@@ -1,12 +1,12 @@
 import { createAction, props } from '@ngrx/store';
 
-import { ICustomCard } from '../../shared/models/custom-card.model';
+import { ICardItem } from '../../shared/models/card-item.model';
 
 const actionSource = '[Custom Card]';
 
 export const createCustomCard = createAction(
   `${actionSource} Create Custom Card`,
-  props<{ customCard: ICustomCard }>()
+  props<{ customCard: ICardItem }>()
 );
 
 export const deleteCustomCard = createAction(

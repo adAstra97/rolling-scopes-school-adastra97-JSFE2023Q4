@@ -1,13 +1,13 @@
 import { Pipe, PipeTransform } from '@angular/core';
 
-import { ISearchItem } from '../../../shared/models/search-item.model';
+import { ICardItem } from '../../../shared/models/card-item.model';
 
 @Pipe({
   name: 'filterByValue',
   standalone: false,
 })
 export class FilterByValuePipe implements PipeTransform {
-  transform(searchResults: ISearchItem[], filterValue: string): ISearchItem[] {
+  transform(searchResults: ICardItem[], filterValue: string): ICardItem[] {
     if (!searchResults.length || !filterValue) return searchResults;
 
     return searchResults.filter(item =>

@@ -1,6 +1,6 @@
-export interface ISearchItem {
+export interface ICardItem {
   kind: string;
-  etag: string;
+  etag?: string;
   id: string | { kind: string; videoId: string };
   snippet: ISnippet;
   statistics: IStatistics;
@@ -8,31 +8,32 @@ export interface ISearchItem {
 
 interface ISnippet {
   publishedAt: string;
-  channelId: string;
+  channelId?: string;
   title: string;
   description: string;
   thumbnails: IThumbnails;
-  channelTitle: string;
+  channelTitle?: string;
   tags: string[];
-  categoryId: string;
-  liveBroadcastContent: string;
+  categoryId?: string;
+  liveBroadcastContent?: string;
   defaultLanguage?: string;
-  localized: ILocalized;
-  defaultAudioLanguage: string;
+  localized?: ILocalized;
+  defaultAudioLanguage?: string;
+  videoUrl?: string;
 }
 
 interface IThumbnailItem {
   url: string;
-  width: number;
-  height: number;
+  width?: number;
+  height?: number;
 }
 
 interface IThumbnails {
-  default: IThumbnailItem;
+  default?: IThumbnailItem;
   medium: IThumbnailItem;
   high: IThumbnailItem;
-  standard: IThumbnailItem;
-  maxres: IThumbnailItem;
+  standard?: IThumbnailItem;
+  maxres?: IThumbnailItem;
 }
 
 interface ILocalized {
@@ -43,7 +44,7 @@ interface ILocalized {
 interface IStatistics {
   viewCount: string;
   likeCount: string;
-  dislikeCount: string;
+  dislikeCount?: string;
   favoriteCount: string;
   commentCount: string;
 }

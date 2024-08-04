@@ -26,7 +26,6 @@ export class YoutubeCardsEffects {
             return YoutubeCardActions.fetchSearchResultsSuccess({
               searchItems: response.items,
               nextPageToken: response.nextPageToken,
-              prevPageToken: response.prevPageToken,
             });
           }),
           catchError(() => of(YoutubeCardActions.fetchSearchResultsFailed()))
@@ -38,19 +37,16 @@ export class YoutubeCardsEffects {
   searchYoutubeCards$ = createEffect(() => {
     return this.actions$.pipe(
       ofType(YoutubeCardActions.fetchSearchResults),
-      switchMap(({ query, nextPageToken, prevPageToken }) => {
-        return this.dataService
-          .getSearchItems(query, nextPageToken, prevPageToken)
-          .pipe(
-            map(response => {
-              return YoutubeCardActions.fetchSearchResultsSuccess({
-                searchItems: response.items,
-                nextPageToken: response.nextPageToken,
-                prevPageToken: response.prevPageToken,
-              });
-            }),
-            catchError(() => of(YoutubeCardActions.fetchSearchResultsFailed()))
-          );
+      switchMap(({ query, nextPageToken }) => {
+        return this.dataService.getSearchItems(query, nextPageToken).pipe(
+          map(response => {
+            return YoutubeCardActions.fetchSearchResultsSuccess({
+              searchItems: response.items,
+              nextPageToken: response.nextPageToken,
+            });
+          }),
+          catchError(() => of(YoutubeCardActions.fetchSearchResultsFailed()))
+        );
       })
     );
   });

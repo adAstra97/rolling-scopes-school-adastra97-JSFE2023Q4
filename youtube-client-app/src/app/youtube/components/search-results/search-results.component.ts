@@ -4,8 +4,7 @@ import { Subscription } from 'rxjs';
 
 import { FilterService } from '../../../core/services/filter/filter.service';
 import * as CardsSelectors from '../../../redux/selectors/cards.selectors';
-import { ICustomCard } from '../../../shared/models/custom-card.model';
-import { ISearchItem } from '../../../shared/models/search-item.model';
+import { ICardItem } from '../../../shared/models/card-item.model';
 
 @Component({
   selector: 'app-search-results',
@@ -14,12 +13,12 @@ import { ISearchItem } from '../../../shared/models/search-item.model';
   styleUrl: './search-results.component.scss',
 })
 export class SearchResultsComponent implements OnInit, OnDestroy {
-  private searchItems: (ISearchItem | ICustomCard)[] = [];
+  private searchItems: ICardItem[] = [];
   private totalCards$ = this.store.select(
     CardsSelectors.selectYoutubeAndCustomCardsPerPage
   );
   private subscription: Subscription = new Subscription();
-  public filteredItems: (ISearchItem | ICustomCard)[] = [];
+  public filteredItems: ICardItem[] = [];
 
   constructor(
     private filterService: FilterService,

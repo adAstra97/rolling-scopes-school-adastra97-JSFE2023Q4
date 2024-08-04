@@ -11,7 +11,6 @@ export const initialState: ICardsState = {
   youtubeIds: [],
   currentPage: 1,
   nextPageToken: '',
-  prevPageToken: '',
 };
 
 export const cardsReducer = createReducer(
@@ -19,7 +18,7 @@ export const cardsReducer = createReducer(
   on(YoutubeCardsActions.clearSearchResults, (): ICardsState => initialState),
   on(
     YoutubeCardsActions.fetchSearchResultsSuccess,
-    (state, { searchItems, nextPageToken, prevPageToken }): ICardsState => {
+    (state, { searchItems, nextPageToken }): ICardsState => {
       const newCards = Object.fromEntries(
         searchItems.map(video => [
           typeof video.id === 'string' ? video.id : video.id.videoId,
@@ -35,7 +34,6 @@ export const cardsReducer = createReducer(
         cards: { ...state.cards, ...newCards },
         youtubeIds: [...state.youtubeIds, ...youtubeIds],
         nextPageToken,
-        prevPageToken,
       };
     }
   ),
@@ -51,14 +49,21 @@ export const cardsReducer = createReducer(
   }),
   on(
     CustomCardsActions.createCustomCard,
-    (state, { customCard }): ICardsState => ({
-      ...state,
-      customIds: [...state.customIds, customCard.id],
-      cards: {
-        ...state.cards,
-        [customCard.id]: customCard,
-      },
-    })
+    (state, { customCard }): ICardsState => {
+      const idToAdd =
+        typeof customCard.id === 'string'
+          ? customCard.id
+          : customCard.id.videoId;
+
+      return {
+        ...state,
+        customIds: [...state.customIds, idToAdd],
+        cards: {
+          ...state.cards,
+          [idToAdd]: customCard,
+        },
+      };
+    }
   ),
   on(
     CustomCardsActions.deleteCustomCard,

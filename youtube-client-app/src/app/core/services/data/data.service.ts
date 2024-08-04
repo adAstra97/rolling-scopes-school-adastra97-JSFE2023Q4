@@ -12,8 +12,7 @@ import {
 } from 'rxjs';
 
 import * as CardsSelectors from '../../../redux/selectors/cards.selectors';
-import { ICustomCard } from '../../../shared/models/custom-card.model';
-import { ISearchItem } from '../../../shared/models/search-item.model';
+import { ICardItem } from '../../../shared/models/card-item.model';
 import { ISearchResponse } from '../../../shared/models/search-response.model';
 
 @Injectable({
@@ -43,26 +42,21 @@ export class DataService {
 
   public getSearchItems(
     value: string,
-    nextPageToken?: string,
-    prevPageToken?: string
+    nextPageToken?: string
   ): Observable<{
-    items: ISearchItem[];
+    items: ICardItem[];
     nextPageToken?: string;
-    prevPageToken?: string;
   }> {
     if (!value.trim())
       return of({
         items: [],
         nextPageToken: '',
-        prevPageToken: '',
       });
 
     let searchParams = new HttpParams().set('q', value);
 
     if (nextPageToken) {
       searchParams = searchParams.set('pageToken', nextPageToken);
-    } else if (prevPageToken) {
-      searchParams = searchParams.set('pageToken', prevPageToken);
     }
 
     return this.http
@@ -77,17 +71,15 @@ export class DataService {
           return {
             items: result.items,
             nextPageToken: result.nextPageToken,
-            prevPageToken: result.prevPageToken,
           };
         }),
         catchError(
           this.handleError<{
-            items: ISearchItem[];
+            items: ICardItem[];
             nextPageToken?: string;
-            prevPageToken?: string;
           }>('Get videos', { items: [] })
         ),
-        concatMap(({ nextPageToken: nextToken, prevPageToken: prevToken }) => {
+        concatMap(({ nextPageToken: nextToken }) => {
           const videosParams = new HttpParams().set(
             'id',
             this.videosId.join(',')
@@ -100,13 +92,11 @@ export class DataService {
               map(response => ({
                 items: response.items,
                 nextPageToken: nextToken,
-                prevPageToken: prevToken,
               })),
               catchError(
                 this.handleError<{
-                  items: ISearchItem[];
+                  items: ICardItem[];
                   nextPageToken?: string;
-                  prevPageToken?: string;
                 }>('Get videos', { items: [] })
               )
             );
@@ -114,20 +104,18 @@ export class DataService {
       );
   }
 
-  public getItemById(id: string): Observable<ISearchItem[]> {
+  public getItemById(id: string): Observable<ICardItem[]> {
     const idParam = new HttpParams().set('id', id);
     return this.http
       .get<ISearchResponse>(this.VIDEOS_URL, { params: idParam })
       .pipe(
         retry(3),
         map(response => response.items),
-        catchError(this.handleError<ISearchItem[]>(`Get video by ID ${id}`, []))
+        catchError(this.handleError<ICardItem[]>(`Get video by ID ${id}`, []))
       );
   }
 
-  public getCustomCardById(
-    id: string
-  ): Observable<ICustomCard | ISearchItem | undefined> {
+  public getCustomCardById(id: string): Observable<ICardItem | undefined> {
     return this.store.select(CardsSelectors.selectCustomCardById(id));
   }
 

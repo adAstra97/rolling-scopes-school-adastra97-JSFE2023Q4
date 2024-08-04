@@ -12,7 +12,7 @@ import { Store } from '@ngrx/store';
 
 import { SnackBarService } from '../../../core/services/snack-bar/snack-bar.service';
 import * as CustomCardsActions from '../../../redux/actions/custom-cards.actions';
-import { ICustomCard } from '../../../shared/models/custom-card.model';
+import { ICardItem } from '../../../shared/models/card-item.model';
 import { DateValidator } from '../../helpers/date.validator';
 
 interface ICreationCardForm {
@@ -76,7 +76,7 @@ export class CreationCardFormComponent implements OnInit {
 
   public onCreationSubmit(): void {
     if (this.cardCreationForm.valid) {
-      const newCustomCard: ICustomCard = {
+      const newCustomCard: ICardItem = {
         kind: 'custom#card',
         id: `custom${Date.now()}`,
         snippet: {
@@ -92,14 +92,13 @@ export class CreationCardFormComponent implements OnInit {
           title: this.cardCreationForm.value.title!,
           description: this.cardCreationForm.value.description || '',
           videoUrl: this.cardCreationForm.value.video!,
+          tags: this.tags.controls.map(tagGroup => tagGroup.get('tag')!.value!),
         },
-        tags: this.tags.controls.map(tagGroup => tagGroup.get('tag')!.value!),
         statistics: {
-          viewCount: '0',
-          likeCount: '0',
-          dislikeCount: '',
-          favoriteCount: '0',
-          commentCount: '0',
+          viewCount: '',
+          likeCount: '',
+          favoriteCount: '',
+          commentCount: '',
         },
       };
 

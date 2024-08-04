@@ -1,12 +1,12 @@
 import { createAction, props } from '@ngrx/store';
 
-import { ISearchItem } from '../../shared/models/search-item.model';
+import { ICardItem } from '../../shared/models/card-item.model';
 
 const actionSource = '[Youtube API]';
 
 export const fetchSearchResults = createAction(
   `${actionSource} Fetch Youtube Videos`,
-  props<{ query: string; nextPageToken?: string; prevPageToken?: string }>()
+  props<{ query: string; nextPageToken?: string }>()
 );
 
 export const clearAndFetchSearchResults = createAction(
@@ -17,9 +17,8 @@ export const clearAndFetchSearchResults = createAction(
 export const fetchSearchResultsSuccess = createAction(
   `${actionSource} Fetch Youtube Videos Success`,
   props<{
-    searchItems: ISearchItem[];
+    searchItems: ICardItem[];
     nextPageToken?: string;
-    prevPageToken?: string;
   }>()
 );
 

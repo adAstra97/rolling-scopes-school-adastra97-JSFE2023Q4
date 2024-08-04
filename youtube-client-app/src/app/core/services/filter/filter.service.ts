@@ -1,8 +1,7 @@
 import { Injectable } from '@angular/core';
 import { BehaviorSubject, Observable } from 'rxjs';
 
-import { ICustomCard } from '../../../shared/models/custom-card.model';
-import { ISearchItem } from '../../../shared/models/search-item.model';
+import { ICardItem } from '../../../shared/models/card-item.model';
 
 @Injectable({
   providedIn: 'root',
@@ -16,9 +15,7 @@ export class FilterService {
     views: 'asc',
   };
 
-  public filterItems(
-    items: (ISearchItem | ICustomCard)[]
-  ): (ICustomCard | ISearchItem)[] {
+  public filterItems(items: ICardItem[]): ICardItem[] {
     if (items.length === 0) return [];
 
     return this.filterByValue(items).sort((a, b) => this.sortBy(a, b));
@@ -46,19 +43,14 @@ export class FilterService {
     this.sortOrder.next(this.sortOrders[field]);
   }
 
-  private filterByValue(
-    items: (ISearchItem | ICustomCard)[]
-  ): (ICustomCard | ISearchItem)[] {
+  private filterByValue(items: ICardItem[]): ICardItem[] {
     const filterValue = this.filterValue.value;
     return items.filter(item =>
       item.snippet.title.toLowerCase().includes(filterValue.toLowerCase())
     );
   }
 
-  private sortBy(
-    a: ISearchItem | ICustomCard,
-    b: ISearchItem | ICustomCard
-  ): number {
+  private sortBy(a: ICardItem, b: ICardItem): number {
     const sortField = this.sortField.value;
     const sortOrder = this.sortOrder.value;
 

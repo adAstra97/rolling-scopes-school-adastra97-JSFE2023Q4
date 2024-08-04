@@ -1,6 +1,6 @@
 import { Pipe, PipeTransform } from '@angular/core';
 
-import { ISearchItem } from '../../../shared/models/search-item.model';
+import { ICardItem } from '../../../shared/models/card-item.model';
 
 @Pipe({
   name: 'sortBy',
@@ -8,10 +8,10 @@ import { ISearchItem } from '../../../shared/models/search-item.model';
 })
 export class SortByPipe implements PipeTransform {
   transform(
-    searchResults: ISearchItem[],
+    searchResults: ICardItem[],
     field: string,
     order: 'asc' | 'desc'
-  ): ISearchItem[] {
+  ): ICardItem[] {
     if (!searchResults.length || !field) return searchResults;
 
     const sortOrder = order === 'asc' ? 1 : -1;

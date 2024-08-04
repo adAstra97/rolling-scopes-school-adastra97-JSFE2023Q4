@@ -1,6 +1,7 @@
 <div class="statistics">
   <span class="views-count">
-    <mat-icon>visibility</mat-icon>{{ item.statistics.viewCount }}</span
+    <mat-icon>visibility</mat-icon
+    >{{ item.statistics.viewCount ? item.statistics.viewCount : 0 }}</span
   >
   <span class="likes-count">
     <mat-icon>thumb_up</mat-icon
@@ -10,6 +11,7 @@
     <mat-icon>thumb_down</mat-icon>{{ item.statistics.dislikeCount }}</span
   >
   <span class="comments-count">
-    <mat-icon>insert_comment </mat-icon>{{ item.statistics.commentCount }}</span
+    <mat-icon>insert_comment </mat-icon
+    >{{ item.statistics.commentCount ? item.statistics.commentCount : 0 }}</span
   >
 </div>

@@ -1,7 +1,6 @@
 import { createFeatureSelector, createSelector } from '@ngrx/store';
 
-import { ICustomCard } from '../../shared/models/custom-card.model';
-import { ISearchItem } from '../../shared/models/search-item.model';
+import { ICardItem } from '../../shared/models/card-item.model';
 import { ICardsState } from '../state.models';
 
 export const selectCardsStore = createFeatureSelector<ICardsState>('cards');
@@ -36,11 +35,6 @@ export const selectNextPageToken = createSelector(
   (state: ICardsState) => state.nextPageToken
 );
 
-export const selectPrevPageToken = createSelector(
-  selectCardsStore,
-  (state: ICardsState) => state.prevPageToken
-);
-
 export const selectYoutubeAndCustomCardsPerPage = createSelector(
   selectCustomCards,
   selectYoutubeCards,
@@ -67,6 +61,6 @@ export const selectHasMoreVideos = createSelector(
 );
 
 export const selectCustomCardById = (id: string) =>
-  createSelector(selectCustomCards, (cards: (ISearchItem | ICustomCard)[]) =>
+  createSelector(selectCustomCards, (cards: ICardItem[]) =>
     cards.find(card => card.id === id)
   );

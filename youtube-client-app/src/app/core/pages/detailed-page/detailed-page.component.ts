@@ -7,8 +7,7 @@ import { map, Observable, Subscription } from 'rxjs';
 import * as CustomCardsActions from '../../../redux/actions/custom-cards.actions';
 import * as YoutubeCardsActions from '../../../redux/actions/youtube-cards.actions';
 import * as CardSelectors from '../../../redux/selectors/cards.selectors';
-import { ICustomCard } from '../../../shared/models/custom-card.model';
-import { ISearchItem } from '../../../shared/models/search-item.model';
+import { ICardItem } from '../../../shared/models/card-item.model';
 import { DataService } from '../../services/data/data.service';
 
 @Component({
@@ -21,7 +20,7 @@ export class DetailedPageComponent implements OnInit {
   private favoriteIds$ = this.store.select(
     CardSelectors.selectFavoriteCardsIds
   );
-  public chosenItem!: ISearchItem | ICustomCard;
+  public chosenItem!: ICardItem;
   private subscription: Subscription | undefined;
 
   constructor(
@@ -61,7 +60,7 @@ export class DetailedPageComponent implements OnInit {
     return formatter.format(dateObject);
   }
 
-  public deleteCard(searchItem: ISearchItem | ICustomCard): void {
+  public deleteCard(searchItem: ICardItem): void {
     const id = this.getCardId(searchItem);
 
     this.store.dispatch(
@@ -71,12 +70,12 @@ export class DetailedPageComponent implements OnInit {
     this.goBack();
   }
 
-  public toggleFavorite(searchItem: ISearchItem | ICustomCard): void {
+  public toggleFavorite(searchItem: ICardItem): void {
     const id = this.getCardId(searchItem);
     this.store.dispatch(YoutubeCardsActions.toggleFavorite({ cardId: id }));
   }
 
-  public isFavorite(searchItem: ISearchItem | ICustomCard): boolean {
+  public isFavorite(searchItem: ICardItem): boolean {
     let isFav = false;
     const id = this.getCardId(searchItem);
     this.favoriteIds$.subscribe(favoriteIds => {
@@ -85,15 +84,13 @@ export class DetailedPageComponent implements OnInit {
     return isFav;
   }
 
-  private getCardId(searchItem: ISearchItem | ICustomCard): string {
+  private getCardId(searchItem: ICardItem): string {
     return typeof searchItem.id === 'string'
       ? searchItem.id
       : searchItem.id.videoId;
   }
 
-  private getItem(
-    id: string
-  ): Observable<ISearchItem | ICustomCard | undefined> {
+  private getItem(id: string): Observable<ICardItem | undefined> {
     if (this.isCustomCardId(id)) {
       return this.dataService.getCustomCardById(id);
     }
