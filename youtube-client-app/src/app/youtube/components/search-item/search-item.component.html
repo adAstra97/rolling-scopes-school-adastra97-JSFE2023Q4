@@ -5,7 +5,7 @@
   [styleProp]="'border-bottom-color'">
   <img
     [src]="searchItem.snippet.thumbnails.medium.url"
-    (error)="imageUrl = 'public/error.png'"
+    (error)="imageUrl = './error.png'"
     alt="Video Thumbnail" />
   <mat-card-content>
     <app-statistics [item]="searchItem"></app-statistics>
