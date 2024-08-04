@@ -71,6 +71,7 @@ export const cardsReducer = createReducer(
 
       return {
         ...state,
+        currentPage: 1,
         customIds: [...state.customIds, idToAdd],
         cards: {
           ...state.cards,

@@ -53,8 +53,9 @@ export class PaginationComponent implements OnInit {
       let nextPage = 0;
       if (direction === 'next') {
         this.youtubeCards$.pipe(take(1)).subscribe(youtubeVideos => {
+          const itemsPerPage = 20;
           const totalYouTubeVideos = youtubeVideos.length;
-          const startIndex = currentPage * 20;
+          const startIndex = currentPage * itemsPerPage;
 
           if (startIndex >= totalYouTubeVideos) {
             this.fetchNextPageItems();

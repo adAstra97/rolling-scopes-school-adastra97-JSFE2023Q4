@@ -33,7 +33,6 @@ export class DataService {
 
   public setSearchQuery(query: string): void {
     this.searchQuery.next(query);
-    console.log(this.searchQuery.value);
   }
 
   public getSearchQuery(): Observable<string> {
@@ -64,7 +63,6 @@ export class DataService {
       .pipe(
         retry(3),
         map(result => {
-          console.log(result);
           this.videosId = result.items.map(item => {
             return typeof item.id === 'string' ? item.id : item.id?.videoId;
           });

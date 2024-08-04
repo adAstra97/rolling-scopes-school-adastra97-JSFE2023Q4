@@ -1,4 +1,6 @@
-:host {
+@import "../../../../styles/variables.scss";
+
+.results {
   display: grid;
   justify-items: center;
   max-width: 1200px;
@@ -6,4 +8,23 @@
   gap: 1rem;
   grid-template-columns: repeat(auto-fill, minmax(263px, 1fr));
   padding: 0 16px 20px;
+
+  &__title {
+    color: $dark-grey;
+    text-align: center;
+  }
+}
+
+.no-results {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: calc(100% - 88px - 40px);
+
+  &__title {
+    color: $dark-grey;
+    font-weight: 300;
+    text-align: center;
+    margin: 0;
+  }
 }

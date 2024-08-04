@@ -1,6 +1,14 @@
-<!-- <ng-container *ngIf="filteredItems.length > 0"> -->
-<app-search-item
-  *ngFor="let searchItem of filteredItems"
-  [searchItem]="searchItem">
-</app-search-item>
-<!-- </ng-container> -->
+<ng-container *ngIf="filteredItems.length > 0; else noItems">
+  <div class="results">
+    <app-search-item
+      *ngFor="let searchItem of filteredItems"
+      [searchItem]="searchItem">
+    </app-search-item>
+  </div>
+</ng-container>
+
+<ng-template #noItems>
+  <div class="no-results">
+    <h2 class="no-results__title">Search, watch, enjoy</h2>
+  </div>
+</ng-template>
