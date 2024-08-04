@@ -21,7 +21,7 @@ export class YoutubeCardsEffects {
         // eslint-disable-next-line @ngrx/no-dispatch-in-effects
         this.store.dispatch(YoutubeCardActions.clearSearchResults());
 
-        return this.dataService.getSearchItems(query).pipe(
+        return this.dataService.getSearchItems$(query).pipe(
           map(response => {
             return YoutubeCardActions.fetchSearchResultsSuccess({
               searchItems: response.items,
@@ -38,7 +38,7 @@ export class YoutubeCardsEffects {
     return this.actions$.pipe(
       ofType(YoutubeCardActions.fetchSearchResults),
       switchMap(({ query, nextPageToken }) => {
-        return this.dataService.getSearchItems(query, nextPageToken).pipe(
+        return this.dataService.getSearchItems$(query, nextPageToken).pipe(
           map(response => {
             return YoutubeCardActions.fetchSearchResultsSuccess({
               searchItems: response.items,

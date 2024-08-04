@@ -28,7 +28,7 @@ export class PaginationComponent implements OnInit {
   ) {}
 
   public ngOnInit(): void {
-    this.dataService.getSearchQuery().subscribe(query => {
+    this.dataService.getSearchQuery$().subscribe(query => {
       this.searchQuery = query;
     });
 

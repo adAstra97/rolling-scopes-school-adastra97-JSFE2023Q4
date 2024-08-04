@@ -32,11 +32,11 @@ export class SearchResultsComponent implements OnInit, OnDestroy {
     });
 
     this.subscription.add(
-      this.filterService.getSortField().subscribe(() => this.filterItems())
+      this.filterService.getSortField$().subscribe(() => this.filterItems())
     );
 
     this.subscription.add(
-      this.filterService.getFilterValue().subscribe(() => this.filterItems())
+      this.filterService.getFilterValue$().subscribe(() => this.filterItems())
     );
   }
 

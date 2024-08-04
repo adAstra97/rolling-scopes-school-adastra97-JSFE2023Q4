@@ -14,24 +14,24 @@
     <app-custom-button
       [buttonClass]="'settings-button'"
       (click)="onToggleFiltering()"
-      [ngClass]="{ disabled: (isLoggedIn() | async) === false }">
+      [ngClass]="{ disabled: (isLoggedIn$() | async) === false }">
       <mat-icon>settings</mat-icon>
     </app-custom-button>
     <app-custom-button
-      *ngIf="isLoggedIn() | async"
+      *ngIf="isLoggedIn$() | async"
       [buttonClass]="'admin-button'"
       (click)="goToAdminPage()">
       <mat-icon>my_library_add</mat-icon>
     </app-custom-button>
     <app-custom-button
-      *ngIf="isLoggedIn() | async"
+      *ngIf="isLoggedIn$() | async"
       [buttonClass]="'favorite-button'"
       (click)="goToFavoritePage()">
       <mat-icon>favorite</mat-icon>
     </app-custom-button>
   </div>
   <button
-    *ngIf="(isLoggedIn() | async) === false; else logoutCard"
+    *ngIf="(isLoggedIn$() | async) === false; else logoutCard"
     class="auth-button">
     <span>Login</span>
     <mat-icon>person</mat-icon>

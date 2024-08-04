@@ -21,11 +21,11 @@ export class FilterService {
     return this.filterByValue(items).sort((a, b) => this.sortBy(a, b));
   }
 
-  public getFilterValue(): Observable<string> {
+  public getFilterValue$(): Observable<string> {
     return this.filterValue.asObservable();
   }
 
-  public getSortField(): Observable<string> {
+  public getSortField$(): Observable<string> {
     return this.sortField.asObservable();
   }
 

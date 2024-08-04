@@ -1,5 +1,6 @@
 import { createReducer, on } from '@ngrx/store';
 
+import * as CardsActions from '../actions/cards.actions';
 import * as CustomCardsActions from '../actions/custom-cards.actions';
 import * as YoutubeCardsActions from '../actions/youtube-cards.actions';
 import { ICardsState } from '../state.models';
@@ -99,5 +100,6 @@ export const cardsReducer = createReducer(
       ...state,
       currentPage: page,
     })
-  )
+  ),
+  on(CardsActions.clearAllState, (): ICardsState => initialState)
 );

@@ -1,6 +1,9 @@
 import { Injectable } from '@angular/core';
 import { Router } from '@angular/router';
+import { Store } from '@ngrx/store';
 import { BehaviorSubject, Observable } from 'rxjs';
+
+import * as CardsActions from '../../../redux/actions/cards.actions';
 
 @Injectable({
   providedIn: 'root',
@@ -10,7 +13,10 @@ export class LoginService {
     !!localStorage.getItem('loginToken')
   );
 
-  constructor(private router: Router) {}
+  constructor(
+    private router: Router,
+    private store: Store
+  ) {}
 
   public login(): void {
     localStorage.setItem('loginToken', JSON.stringify(Date.now()));
@@ -19,12 +25,13 @@ export class LoginService {
   }
 
   public logout(): void {
+    this.store.dispatch(CardsActions.clearAllState());
     localStorage.removeItem('loginToken');
     this.isLoggedIn.next(false);
     this.router.navigateByUrl('/login');
   }
 
-  public getLoggedIn(): Observable<boolean> {
+  public getLoggedIn$(): Observable<boolean> {
     return this.isLoggedIn.asObservable();
   }
 }

@@ -35,7 +35,7 @@ export class DetailedPageComponent implements OnInit {
     this.subscription = this.route.params.subscribe(params => {
       const chosenItemId = params['id'];
 
-      this.getItem(chosenItemId).subscribe(item => {
+      this.getItem$(chosenItemId).subscribe(item => {
         if (item) {
           this.chosenItem = item;
         } else {
@@ -90,11 +90,11 @@ export class DetailedPageComponent implements OnInit {
       : searchItem.id.videoId;
   }
 
-  private getItem(id: string): Observable<ICardItem | undefined> {
+  private getItem$(id: string): Observable<ICardItem | undefined> {
     if (this.isCustomCardId(id)) {
-      return this.dataService.getCustomCardById(id);
+      return this.dataService.getCustomCardById$(id);
     }
-    return this.dataService.getItemById(id).pipe(map(items => items[0]));
+    return this.dataService.getItemById$(id).pipe(map(items => items[0]));
   }
 
   private navigateTo404(): void {

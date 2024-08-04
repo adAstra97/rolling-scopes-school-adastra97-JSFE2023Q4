@@ -20,7 +20,7 @@ export class FilteringComponent implements OnInit {
   constructor(private loginService: LoginService) {}
 
   ngOnInit(): void {
-    this.isLoggedIn()
+    this.isLoggedIn$()
       .pipe(
         tap(isLoggedIn => {
           if (!isLoggedIn) {
@@ -47,8 +47,8 @@ export class FilteringComponent implements OnInit {
     this.sortFieldChange.emit('views');
   }
 
-  public isLoggedIn(): Observable<boolean> {
-    return this.loginService.getLoggedIn();
+  public isLoggedIn$(): Observable<boolean> {
+    return this.loginService.getLoggedIn$();
   }
 
   public clearInputValue(): void {

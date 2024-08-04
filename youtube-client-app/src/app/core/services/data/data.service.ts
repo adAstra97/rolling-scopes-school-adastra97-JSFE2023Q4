@@ -35,11 +35,11 @@ export class DataService {
     this.searchQuery.next(query);
   }
 
-  public getSearchQuery(): Observable<string> {
+  public getSearchQuery$(): Observable<string> {
     return this.searchQuery.asObservable();
   }
 
-  public getSearchItems(
+  public getSearchItems$(
     value: string,
     nextPageToken?: string
   ): Observable<{
@@ -102,7 +102,7 @@ export class DataService {
       );
   }
 
-  public getItemById(id: string): Observable<ICardItem[]> {
+  public getItemById$(id: string): Observable<ICardItem[]> {
     const idParam = new HttpParams().set('id', id);
     return this.http
       .get<ISearchResponse>(this.VIDEOS_URL, { params: idParam })
@@ -113,7 +113,7 @@ export class DataService {
       );
   }
 
-  public getCustomCardById(id: string): Observable<ICardItem | undefined> {
+  public getCustomCardById$(id: string): Observable<ICardItem | undefined> {
     return this.store.select(CardsSelectors.selectCustomCardById(id));
   }
 

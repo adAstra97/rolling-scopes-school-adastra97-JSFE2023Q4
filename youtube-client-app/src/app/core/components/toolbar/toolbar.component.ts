@@ -49,6 +49,7 @@ export class ToolbarComponent implements OnInit {
   }
 
   public goToHomePage(): void {
+    this.filterService.resetFilters();
     this.router.navigateByUrl('/');
   }
 
@@ -60,17 +61,16 @@ export class ToolbarComponent implements OnInit {
     this.router.navigateByUrl('favorite');
   }
 
-  public isLoggedIn(): Observable<boolean> {
-    return this.loginService.getLoggedIn();
+  public isLoggedIn$(): Observable<boolean> {
+    return this.loginService.getLoggedIn$();
   }
 
   public logout(): void {
     this.loginService.logout();
-    this.store.dispatch(YoutubeCardsActions.clearSearchResults());
   }
 
   private handleInputValue(): void {
-    this.isLoggedIn()
+    this.isLoggedIn$()
       .pipe(
         switchMap(isLoggedIn => {
           if (isLoggedIn) {
@@ -108,7 +108,7 @@ export class ToolbarComponent implements OnInit {
   }
 
   private changeInputState(): void {
-    this.isLoggedIn().subscribe(isLoggedIn => {
+    this.isLoggedIn$().subscribe(isLoggedIn => {
       if (isLoggedIn) {
         this.seachInput.enable();
       } else {
