@@ -24,6 +24,7 @@ import { LoginService } from '../../services/login/login.service';
   styleUrl: './toolbar.component.scss',
 })
 export class ToolbarComponent implements OnInit {
+  public currentUrl: string = '';
   public seachInput = new FormControl<string | null>({
     value: '',
     disabled: true,
@@ -42,6 +43,7 @@ export class ToolbarComponent implements OnInit {
   public ngOnInit(): void {
     this.changeInputState();
     this.handleInputValue();
+    this.trackCurrentRoute();
   }
 
   public onToggleFiltering(): void {
@@ -120,5 +122,11 @@ export class ToolbarComponent implements OnInit {
 
   private resetSearchInput(): void {
     this.seachInput.setValue('');
+  }
+
+  private trackCurrentRoute(): void {
+    this.router.events.subscribe(() => {
+      this.currentUrl = this.router.url;
+    });
   }
 }

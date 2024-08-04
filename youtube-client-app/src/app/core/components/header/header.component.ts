@@ -1,4 +1,5 @@
 import { Component } from '@angular/core';
+import { ActivatedRoute, Router } from '@angular/router';
 
 import { FilterService } from '../../services/filter/filter.service';
 
@@ -11,10 +12,23 @@ import { FilterService } from '../../services/filter/filter.service';
 export class HeaderComponent {
   public isFilteringVisible: boolean = false;
 
-  constructor(private filterService: FilterService) {}
+  constructor(
+    private filterService: FilterService,
+    private router: Router,
+    private route: ActivatedRoute
+  ) {}
 
   public toggleFiltering(): void {
     this.isFilteringVisible = !this.isFilteringVisible;
+
+    this.router.events.subscribe(() => {
+      const currentUrl = this.router.url;
+      if (currentUrl.endsWith('main')) {
+        this.isFilteringVisible = !this.isFilteringVisible;
+      } else {
+        this.isFilteringVisible = false;
+      }
+    });
   }
 
   public onFilterValueChange(value: string): void {

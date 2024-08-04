@@ -14,7 +14,9 @@
     <app-custom-button
       [buttonClass]="'settings-button'"
       (click)="onToggleFiltering()"
-      [ngClass]="{ disabled: (isLoggedIn$() | async) === false }">
+      [ngClass]="{
+        disabled: (isLoggedIn$() | async) === false || currentUrl !== '/main',
+      }">
       <mat-icon>settings</mat-icon>
     </app-custom-button>
     <app-custom-button
