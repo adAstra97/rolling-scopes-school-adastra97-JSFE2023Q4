@@ -4,12 +4,12 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { Store } from '@ngrx/store';
 import { map, Observable, Subscription } from 'rxjs';
 
-import { DataService } from '../../../core/services/data/data.service';
 import * as CustomCardsActions from '../../../redux/actions/custom-cards.actions';
 import * as YoutubeCardsActions from '../../../redux/actions/youtube-cards.actions';
 import * as CardSelectors from '../../../redux/selectors/cards.selectors';
 import { ICustomCard } from '../../../shared/models/custom-card.model';
 import { ISearchItem } from '../../../shared/models/search-item.model';
+import { DataService } from '../../services/data/data.service';
 
 @Component({
   selector: 'app-detailed-page',

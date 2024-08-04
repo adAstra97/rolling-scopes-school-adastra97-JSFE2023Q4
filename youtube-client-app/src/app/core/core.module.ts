@@ -15,6 +15,7 @@ import { FilteringComponent } from './components/filtering/filtering.component';
 import { HeaderComponent } from './components/header/header.component';
 import { ToolbarComponent } from './components/toolbar/toolbar.component';
 import { ApiInterceptor } from './interceptors/api.interceptor';
+import { DetailedPageComponent } from './pages/detailed-page/detailed-page.component';
 import { NotFoundPageComponent } from './pages/not-found-page/not-found-page.component';
 
 @NgModule({
@@ -23,6 +24,7 @@ import { NotFoundPageComponent } from './pages/not-found-page/not-found-page.com
     ToolbarComponent,
     HeaderComponent,
     NotFoundPageComponent,
+    DetailedPageComponent,
   ],
   imports: [CommonModule, SharedModule],
   exports: [HeaderComponent],
