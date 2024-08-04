@@ -1,0 +1,6 @@
+<!-- <ng-container *ngIf="filteredItems.length > 0"> -->
+<app-favorite-item
+  *ngFor="let favoriteCard of favoriteCards$ | async"
+  [favoriteItem]="favoriteCard">
+</app-favorite-item>
+<!-- </ng-container> -->

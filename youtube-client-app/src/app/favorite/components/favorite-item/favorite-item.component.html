@@ -1,0 +1,27 @@
+<mat-card
+  class="card"
+  appColoredBorderDirective
+  [publishedDateString]="favoriteItem.snippet.publishedAt"
+  [styleProp]="'border-bottom-color'">
+  <img
+    [src]="favoriteItem.snippet.thumbnails.medium.url"
+    alt="Video Thumbnail" />
+  <mat-card-content>
+    <app-statistics [item]="favoriteItem"></app-statistics>
+    <h3 mat-card-title>{{ favoriteItem.snippet.title }}</h3>
+  </mat-card-content>
+  <mat-card-actions>
+    <app-custom-button
+      [buttonClass]="'more-button'"
+      [routerLink]="[favoriteItem.id]"
+      >more...</app-custom-button
+    >
+    <app-custom-button
+      class="card__favorite"
+      [buttonClass]="'favorite-button active'"
+      mat-icon-button
+      (click)="toggleFavorite(favoriteItem)">
+      <mat-icon>favorite</mat-icon>
+    </app-custom-button>
+  </mat-card-actions>
+</mat-card>

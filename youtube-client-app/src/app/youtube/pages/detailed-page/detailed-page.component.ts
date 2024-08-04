@@ -62,8 +62,8 @@ export class DetailedPageComponent implements OnInit {
   }
 
   public deleteCard(searchItem: ISearchItem | ICustomCard): void {
-    const id =
-      typeof searchItem.id === 'string' ? searchItem.id : searchItem.id.videoId;
+    const id = this.getCardId(searchItem);
+
     this.store.dispatch(
       CustomCardsActions.deleteCustomCard({ customCardId: id })
     );
@@ -72,19 +72,23 @@ export class DetailedPageComponent implements OnInit {
   }
 
   public toggleFavorite(searchItem: ISearchItem | ICustomCard): void {
-    const id =
-      typeof searchItem.id === 'string' ? searchItem.id : searchItem.id.videoId;
+    const id = this.getCardId(searchItem);
     this.store.dispatch(YoutubeCardsActions.toggleFavorite({ cardId: id }));
   }
 
   public isFavorite(searchItem: ISearchItem | ICustomCard): boolean {
     let isFav = false;
-    const id =
-      typeof searchItem.id === 'string' ? searchItem.id : searchItem.id.videoId;
+    const id = this.getCardId(searchItem);
     this.favoriteIds$.subscribe(favoriteIds => {
       isFav = favoriteIds.includes(id);
     });
     return isFav;
+  }
+
+  private getCardId(searchItem: ISearchItem | ICustomCard): string {
+    return typeof searchItem.id === 'string'
+      ? searchItem.id
+      : searchItem.id.videoId;
   }
 
   private getItem(

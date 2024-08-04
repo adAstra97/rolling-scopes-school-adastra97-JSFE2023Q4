@@ -6,7 +6,6 @@ import { CreationCardFormComponent } from './components/creation-card-form/creat
 import { PaginationComponent } from './components/pagination/pagination.component';
 import { SearchItemComponent } from './components/search-item/search-item.component';
 import { SearchResultsComponent } from './components/search-results/search-results.component';
-import { StatisticsComponent } from './components/statistics/statistics/statistics.component';
 import { AdminPageComponent } from './pages/admin-page/admin-page.component';
 import { DetailedPageComponent } from './pages/detailed-page/detailed-page.component';
 import { MainPageComponent } from './pages/main-page/main-page.component';
@@ -16,7 +15,6 @@ import { YoutubeRoutingModule } from './youtube-routing.module';
   declarations: [
     SearchItemComponent,
     SearchResultsComponent,
-    StatisticsComponent,
     PaginationComponent,
     CreationCardFormComponent,
     MainPageComponent,

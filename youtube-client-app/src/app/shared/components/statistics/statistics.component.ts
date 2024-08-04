@@ -1,7 +1,7 @@
 import { Component, Input } from '@angular/core';
 
-import { ICustomCard } from '../../../../shared/models/custom-card.model';
-import { ISearchItem } from '../../../../shared/models/search-item.model';
+import { ICustomCard } from '../../models/custom-card.model';
+import { ISearchItem } from '../../models/search-item.model';
 
 @Component({
   selector: 'app-statistics',
