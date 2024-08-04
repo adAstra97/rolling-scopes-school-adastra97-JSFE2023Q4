@@ -20,7 +20,7 @@ interface ICreationCardForm {
   description: FormControl<string | null>;
   imageCover: FormControl<string | null>;
   video: FormControl<string | null>;
-  creationDate: FormControl<string | null>;
+  creationDate: FormControl<Date | null>;
   tags: FormArray<
     FormGroup<{
       tag: FormControl<string | null>;
@@ -56,7 +56,7 @@ export class CreationCardFormComponent implements OnInit {
       description: this.formBuilder.control('', Validators.maxLength(255)),
       imageCover: this.formBuilder.control('', Validators.required),
       video: this.formBuilder.control('', Validators.required),
-      creationDate: this.formBuilder.control('', [
+      creationDate: this.formBuilder.control(new Date(), [
         Validators.required,
         DateValidator,
       ]),
@@ -80,7 +80,7 @@ export class CreationCardFormComponent implements OnInit {
         kind: 'custom#card',
         id: `custom${Date.now()}`,
         snippet: {
-          publishedAt: this.cardCreationForm.value.creationDate!,
+          publishedAt: String(this.cardCreationForm.value.creationDate),
           thumbnails: {
             high: {
               url: this.cardCreationForm.value.imageCover!,

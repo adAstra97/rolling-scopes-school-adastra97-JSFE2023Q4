@@ -1,5 +1,5 @@
 import { Location } from '@angular/common';
-import { Component, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Store } from '@ngrx/store';
 import { map, Observable, Subscription } from 'rxjs';
@@ -16,11 +16,12 @@ import { DataService } from '../../services/data/data.service';
   templateUrl: './detailed-page.component.html',
   styleUrl: './detailed-page.component.scss',
 })
-export class DetailedPageComponent implements OnInit {
+export class DetailedPageComponent implements OnInit, OnDestroy {
   private favoriteIds$ = this.store.select(
     CardSelectors.selectFavoriteCardsIds
   );
   public chosenItem!: ICardItem;
+  public newFormatDate: string = '';
   private subscription: Subscription | undefined;
 
   constructor(
@@ -38,6 +39,9 @@ export class DetailedPageComponent implements OnInit {
       this.getItem$(chosenItemId).subscribe(item => {
         if (item) {
           this.chosenItem = item;
+          this.newFormatDate = this.changeDateFormat(
+            this.chosenItem.snippet.publishedAt
+          );
         } else {
           this.navigateTo404();
         }
@@ -57,6 +61,7 @@ export class DetailedPageComponent implements OnInit {
       month: 'long',
       day: 'numeric',
     });
+
     return formatter.format(dateObject);
   }
 
@@ -82,6 +87,10 @@ export class DetailedPageComponent implements OnInit {
       isFav = favoriteIds.includes(id);
     });
     return isFav;
+  }
+
+  public ngOnDestroy(): void {
+    this.subscription?.unsubscribe();
   }
 
   private getCardId(searchItem: ICardItem): string {
