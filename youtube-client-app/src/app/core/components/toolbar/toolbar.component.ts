@@ -14,6 +14,7 @@ import {
 
 import * as YoutubeCardsActions from '../../../redux/actions/youtube-cards.actions';
 import { DataService } from '../../services/data/data.service';
+import { FilterService } from '../../services/filter/filter.service';
 import { LoginService } from '../../services/login/login.service';
 
 @Component({
@@ -34,6 +35,7 @@ export class ToolbarComponent implements OnInit {
     private router: Router,
     private loginService: LoginService,
     private dataService: DataService,
+    private filterService: FilterService,
     private store: Store
   ) {}
 
@@ -93,6 +95,7 @@ export class ToolbarComponent implements OnInit {
                       query: value,
                     })
                   );
+                  this.filterService.resetFilters();
                 }
               }),
               switchMap(() => EMPTY)

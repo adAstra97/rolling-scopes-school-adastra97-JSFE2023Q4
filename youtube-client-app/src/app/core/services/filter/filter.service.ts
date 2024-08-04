@@ -38,6 +38,15 @@ export class FilterService {
     this.sortField.next(field);
   }
 
+  public resetFilters(): void {
+    this.setFilterValue('');
+    this.setSortField('');
+  }
+
+  private hasActiveFilters(): boolean {
+    return this.filterValue.value.length > 0 || this.sortField.value.length > 0;
+  }
+
   private toggleSortOrder(field: string): void {
     this.sortOrders[field] = this.sortOrders[field] === 'asc' ? 'desc' : 'asc';
     this.sortOrder.next(this.sortOrders[field]);
@@ -51,6 +60,8 @@ export class FilterService {
   }
 
   private sortBy(a: ICardItem, b: ICardItem): number {
+    if (!this.hasActiveFilters()) return 0;
+
     const sortField = this.sortField.value;
     const sortOrder = this.sortOrder.value;
 

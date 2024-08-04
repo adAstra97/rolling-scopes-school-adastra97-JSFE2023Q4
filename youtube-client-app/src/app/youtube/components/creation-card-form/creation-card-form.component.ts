@@ -7,9 +7,9 @@ import {
   FormGroupDirective,
   Validators,
 } from '@angular/forms';
-import { Router } from '@angular/router';
 import { Store } from '@ngrx/store';
 
+import { FilterService } from '../../../core/services/filter/filter.service';
 import { SnackBarService } from '../../../core/services/snack-bar/snack-bar.service';
 import * as CustomCardsActions from '../../../redux/actions/custom-cards.actions';
 import { ICardItem } from '../../../shared/models/card-item.model';
@@ -43,7 +43,7 @@ export class CreationCardFormComponent implements OnInit {
     private formBuilder: FormBuilder,
     private store: Store,
     private snackBarService: SnackBarService,
-    private router: Router
+    private filterService: FilterService
   ) {}
 
   public ngOnInit(): void {
@@ -107,6 +107,7 @@ export class CreationCardFormComponent implements OnInit {
       );
       this.snackBarService.openSnackBar();
       this.onResetForm();
+      this.filterService.resetFilters();
     }
   }
 

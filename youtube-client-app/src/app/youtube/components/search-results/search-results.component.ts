@@ -13,12 +13,12 @@ import { ICardItem } from '../../../shared/models/card-item.model';
   styleUrl: './search-results.component.scss',
 })
 export class SearchResultsComponent implements OnInit, OnDestroy {
+  public filteredItems: ICardItem[] = [];
   private searchItems: ICardItem[] = [];
   private totalCards$ = this.store.select(
     CardsSelectors.selectYoutubeAndCustomCardsPerPage
   );
   private subscription: Subscription = new Subscription();
-  public filteredItems: ICardItem[] = [];
 
   constructor(
     private filterService: FilterService,
@@ -28,7 +28,7 @@ export class SearchResultsComponent implements OnInit, OnDestroy {
   public ngOnInit(): void {
     this.subscription = this.totalCards$.subscribe(items => {
       this.searchItems = items;
-      this.resetFilter();
+      this.filterItems();
     });
 
     this.subscription.add(
@@ -38,12 +38,6 @@ export class SearchResultsComponent implements OnInit, OnDestroy {
     this.subscription.add(
       this.filterService.getFilterValue().subscribe(() => this.filterItems())
     );
-
-    this.subscription.add(
-      this.totalCards$.subscribe(() => {
-        this.resetFilter();
-      })
-    );
   }
 
   public ngOnDestroy(): void {
@@ -52,9 +46,5 @@ export class SearchResultsComponent implements OnInit, OnDestroy {
 
   private filterItems(): void {
     this.filteredItems = this.filterService.filterItems(this.searchItems);
-  }
-
-  private resetFilter(): void {
-    this.filteredItems = this.searchItems;
   }
 }
