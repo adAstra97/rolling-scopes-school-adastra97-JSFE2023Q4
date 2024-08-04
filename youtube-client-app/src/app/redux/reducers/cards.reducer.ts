@@ -15,7 +15,21 @@ export const initialState: ICardsState = {
 
 export const cardsReducer = createReducer(
   initialState,
-  on(YoutubeCardsActions.clearSearchResults, (): ICardsState => initialState),
+  on(YoutubeCardsActions.clearSearchResults, (state): ICardsState => {
+    const updatedCards = Object.fromEntries(
+      Object.entries(state.cards).filter(([id]) =>
+        [...state.favoriteIds, ...state.customIds].includes(id)
+      )
+    );
+
+    return {
+      ...state,
+      cards: updatedCards,
+      youtubeIds: [],
+      currentPage: 1,
+      nextPageToken: '',
+    };
+  }),
   on(
     YoutubeCardsActions.fetchSearchResultsSuccess,
     (state, { searchItems, nextPageToken }): ICardsState => {
