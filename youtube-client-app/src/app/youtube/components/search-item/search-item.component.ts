@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input } from '@angular/core';
 import { Store } from '@ngrx/store';
 
 import * as CustomCardsActions from '../../../redux/actions/custom-cards.actions';
@@ -12,8 +12,7 @@ import { ICardItem } from '../../../shared/models/card-item.model';
   templateUrl: './search-item.component.html',
   styleUrl: './search-item.component.scss',
 })
-export class SearchItemComponent implements OnInit {
-  public imageUrl: string = '';
+export class SearchItemComponent {
   private favoriteIds$ = this.store.select(
     CardSelectors.selectFavoriteCardsIds
   );
@@ -21,10 +20,6 @@ export class SearchItemComponent implements OnInit {
   @Input() public searchItem!: ICardItem;
 
   constructor(private store: Store) {}
-
-  public ngOnInit(): void {
-    this.imageUrl = this.searchItem.snippet.thumbnails.medium.url;
-  }
 
   public deleteCard(searchItem: ICardItem): void {
     const id = this.getCardId(searchItem);
