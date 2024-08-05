@@ -1,7 +1,7 @@
-<ng-container *ngIf="(favoriteCards$ | async)!.length > 0; else noItems">
+<ng-container *ngIf="favoriteCardsSignal()!.length > 0; else noItems">
   <div class="favorites">
     <app-favorite-item
-      *ngFor="let favoriteCard of favoriteCards$ | async"
+      *ngFor="let favoriteCard of favoriteCardsSignal()!"
       [favoriteItem]="favoriteCard">
     </app-favorite-item>
   </div>

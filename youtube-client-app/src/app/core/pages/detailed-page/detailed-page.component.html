@@ -1,44 +1,44 @@
-<mat-card class="details" *ngIf="chosenItem">
+<mat-card class="details" *ngIf="chosenItem()">
   <button
     mat-mini-fab
     appColoredBorderDirective
-    [publishedDateString]="chosenItem.snippet.publishedAt"
+    [publishedDateString]="chosenItem()!.snippet.publishedAt"
     [styleProp]="'background-color'"
     (click)="goBack()">
     <mat-icon>arrow_back</mat-icon>
   </button>
   <div class="details__left">
-    <img src="{{ chosenItem.snippet.thumbnails.high.url }}" alt="Video" />
+    <img src="{{ chosenItem()!.snippet.thumbnails.high.url }}" alt="Video" />
   </div>
   <div
     class="details__right"
     appColoredBorderDirective
-    [publishedDateString]="chosenItem.snippet.publishedAt"
+    [publishedDateString]="chosenItem()!.snippet.publishedAt"
     [styleProp]="'border-bottom-color'">
     <div class="details__title">
-      <h3>{{ chosenItem.snippet.title }}</h3>
-      <span>{{ newFormatDate }}</span>
+      <h3>{{ chosenItem()!.snippet.title }}</h3>
+      <span>{{ newFormatDate() }}</span>
     </div>
     <b>Description:</b>
-    <p>{{ chosenItem.snippet.description }}</p>
-    <app-statistics [item]="chosenItem"></app-statistics>
+    <p>{{ chosenItem()!.snippet.description }}</p>
+    <app-statistics [item]="chosenItem()!"></app-statistics>
     <app-custom-button
-      *ngIf="chosenItem.kind === 'custom#card'"
+      *ngIf="chosenItem()!.kind === 'custom#card'"
       class="details__remove"
       [buttonClass]="'remove-tag-button'"
       mat-icon-button
-      (click)="deleteCard(chosenItem)">
+      (click)="deleteCard(chosenItem()!)">
       <mat-icon>close</mat-icon>
     </app-custom-button>
     <app-custom-button
-      *ngIf="chosenItem.kind !== 'custom#card'"
+      *ngIf="chosenItem()!.kind !== 'custom#card'"
       class="details__favorite"
       [buttonClass]="
-        isFavorite(chosenItem) ? 'favorite-button active' : 'favorite-button'
+        isFavorite(chosenItem()!) ? 'favorite-button active' : 'favorite-button'
       "
       mat-icon-button
-      (click)="toggleFavorite(chosenItem)">
-      <mat-icon *ngIf="isFavorite(chosenItem); else notFavorite"
+      (click)="toggleFavorite(chosenItem()!)">
+      <mat-icon *ngIf="isFavorite(chosenItem()!); else notFavorite"
         >favorite</mat-icon
       >
       <ng-template #notFavorite>

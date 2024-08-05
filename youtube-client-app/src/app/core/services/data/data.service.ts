@@ -1,15 +1,7 @@
 import { HttpClient, HttpParams } from '@angular/common/http';
-import { Injectable } from '@angular/core';
+import { Injectable, signal } from '@angular/core';
 import { Store } from '@ngrx/store';
-import {
-  BehaviorSubject,
-  catchError,
-  concatMap,
-  map,
-  Observable,
-  of,
-  retry,
-} from 'rxjs';
+import { catchError, concatMap, map, Observable, of, retry, tap } from 'rxjs';
 
 import * as CardsSelectors from '../../../redux/selectors/cards.selectors';
 import { ICardItem } from '../../../shared/models/card-item.model';
@@ -19,12 +11,12 @@ import { ISearchResponse } from '../../../shared/models/search-response.model';
   providedIn: 'root',
 })
 export class DataService {
-  private searchQuery: BehaviorSubject<string> = new BehaviorSubject<string>(
-    ''
-  );
   private readonly SEARCH_URL = 'search';
   private readonly VIDEOS_URL = 'videos';
   private videosId: string[] = [];
+  private searchQuerySignal = signal<string>('');
+  public searchItemsSignal = signal<ICardItem[]>([]);
+  public nextPageTokenSignal = signal<string>('');
 
   constructor(
     private http: HttpClient,
@@ -32,25 +24,18 @@ export class DataService {
   ) {}
 
   public setSearchQuery(query: string): void {
-    this.searchQuery.next(query);
+    this.searchQuerySignal.set(query);
   }
 
-  public getSearchQuery$(): Observable<string> {
-    return this.searchQuery.asObservable();
+  public getSearchQuery(): string {
+    return this.searchQuerySignal();
   }
 
-  public getSearchItems$(
-    value: string,
-    nextPageToken?: string
-  ): Observable<{
-    items: ICardItem[];
-    nextPageToken?: string;
-  }> {
-    if (!value.trim())
-      return of({
-        items: [],
-        nextPageToken: '',
-      });
+  public getSearchItems$(value: string, nextPageToken?: string) {
+    if (!value.trim()) {
+      this.searchItemsSignal.set([]);
+      this.nextPageTokenSignal.set('');
+    }
 
     let searchParams = new HttpParams().set('q', value);
 
@@ -62,14 +47,13 @@ export class DataService {
       .get<ISearchResponse>(this.SEARCH_URL, { params: searchParams })
       .pipe(
         retry(3),
-        map(result => {
+        tap(result => {
           this.videosId = result.items.map(item => {
             return typeof item.id === 'string' ? item.id : item.id?.videoId;
           });
-          return {
-            items: result.items,
-            nextPageToken: result.nextPageToken,
-          };
+          this.nextPageTokenSignal.set(
+            result.nextPageToken ? result.nextPageToken : ''
+          );
         }),
         catchError(
           this.handleError<{
@@ -77,7 +61,7 @@ export class DataService {
             nextPageToken?: string;
           }>('Get videos', { items: [] })
         ),
-        concatMap(({ nextPageToken: nextToken }) => {
+        concatMap(() => {
           const videosParams = new HttpParams().set(
             'id',
             this.videosId.join(',')
@@ -87,10 +71,13 @@ export class DataService {
             .get<ISearchResponse>(this.VIDEOS_URL, { params: videosParams })
             .pipe(
               retry(3),
-              map(response => ({
-                items: response.items,
-                nextPageToken: nextToken,
-              })),
+              map(response => {
+                this.searchItemsSignal.set(response.items);
+                return {
+                  items: response.items,
+                  nextPageToken: this.nextPageTokenSignal(),
+                };
+              }),
               catchError(
                 this.handleError<{
                   items: ICardItem[];

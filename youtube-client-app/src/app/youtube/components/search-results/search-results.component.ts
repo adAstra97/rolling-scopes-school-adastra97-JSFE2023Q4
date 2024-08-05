@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, signal } from '@angular/core';
 import { Store } from '@ngrx/store';
 import { Subscription } from 'rxjs';
 
@@ -13,8 +13,8 @@ import { ICardItem } from '../../../shared/models/card-item.model';
   styleUrl: './search-results.component.scss',
 })
 export class SearchResultsComponent implements OnInit, OnDestroy {
-  public filteredItems: ICardItem[] = [];
-  private searchItems: ICardItem[] = [];
+  public filteredItems = signal<ICardItem[]>([]);
+  private searchItems = signal<ICardItem[]>([]);
   private totalCards$ = this.store.select(
     CardsSelectors.selectYoutubeAndCustomCardsPerPage
   );
@@ -27,7 +27,7 @@ export class SearchResultsComponent implements OnInit, OnDestroy {
 
   public ngOnInit(): void {
     this.subscription = this.totalCards$.subscribe(items => {
-      this.searchItems = items;
+      this.searchItems.set(items);
       this.filterItems();
     });
 
@@ -45,6 +45,7 @@ export class SearchResultsComponent implements OnInit, OnDestroy {
   }
 
   private filterItems(): void {
-    this.filteredItems = this.filterService.filterItems(this.searchItems);
+    const items = this.searchItems();
+    this.filteredItems.set(this.filterService.filterItems(items));
   }
 }

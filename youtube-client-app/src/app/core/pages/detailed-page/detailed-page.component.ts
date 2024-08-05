@@ -1,5 +1,5 @@
 import { Location } from '@angular/common';
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, signal } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Store } from '@ngrx/store';
 import { map, Observable, Subscription } from 'rxjs';
@@ -20,8 +20,8 @@ export class DetailedPageComponent implements OnInit, OnDestroy {
   private favoriteIds$ = this.store.select(
     CardSelectors.selectFavoriteCardsIds
   );
-  public chosenItem!: ICardItem;
-  public newFormatDate: string = '';
+  public chosenItem = signal<ICardItem | undefined>(undefined);
+  public newFormatDate = signal<string>('');
   private subscription: Subscription | undefined;
 
   constructor(
@@ -38,9 +38,9 @@ export class DetailedPageComponent implements OnInit, OnDestroy {
 
       this.getItem$(chosenItemId).subscribe(item => {
         if (item) {
-          this.chosenItem = item;
-          this.newFormatDate = this.changeDateFormat(
-            this.chosenItem.snippet.publishedAt
+          this.chosenItem.set(item);
+          this.newFormatDate.set(
+            this.changeDateFormat(item.snippet.publishedAt)
           );
         } else {
           this.navigateTo404();

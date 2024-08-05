@@ -1,4 +1,5 @@
 import { Component } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
 import { Store } from '@ngrx/store';
 
 import * as CardSelectors from '../../../redux/selectors/cards.selectors';
@@ -10,7 +11,9 @@ import * as CardSelectors from '../../../redux/selectors/cards.selectors';
   styleUrl: './favorite-results.component.scss',
 })
 export class FavoriteResultsComponent {
-  favoriteCards$ = this.store.select(CardSelectors.selectFavoriteCards);
+  favoriteCardsSignal = toSignal(
+    this.store.select(CardSelectors.selectFavoriteCards)
+  );
 
   constructor(private store: Store) {}
 }
