@@ -11,7 +11,7 @@ import * as CardSelectors from '../../../redux/selectors/cards.selectors';
   styleUrl: './favorite-results.component.scss',
 })
 export class FavoriteResultsComponent {
-  favoriteCardsSignal = toSignal(
+  public favoriteCardsSignal = toSignal(
     this.store.select(CardSelectors.selectFavoriteCards)
   );
 

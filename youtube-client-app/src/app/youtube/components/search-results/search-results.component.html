@@ -1,7 +1,7 @@
-<ng-container *ngIf="filteredItems()!.length > 0; else noItems">
+<ng-container *ngIf="filteredItemsSignal()!.length > 0; else noItems">
   <div class="results">
     <app-search-item
-      *ngFor="let searchItem of filteredItems()!"
+      *ngFor="let searchItem of filteredItemsSignal()!"
       [searchItem]="searchItem">
     </app-search-item>
   </div>

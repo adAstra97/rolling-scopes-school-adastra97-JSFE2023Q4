@@ -20,8 +20,8 @@ export class DetailedPageComponent implements OnInit, OnDestroy {
   private favoriteIds$ = this.store.select(
     CardSelectors.selectFavoriteCardsIds
   );
-  public chosenItem = signal<ICardItem | undefined>(undefined);
-  public newFormatDate = signal<string>('');
+  public chosenItemSignal = signal<ICardItem | undefined>(undefined);
+  public newFormatDateSignal = signal<string>('');
   private subscription: Subscription | undefined;
 
   constructor(
@@ -38,8 +38,8 @@ export class DetailedPageComponent implements OnInit, OnDestroy {
 
       this.getItem$(chosenItemId).subscribe(item => {
         if (item) {
-          this.chosenItem.set(item);
-          this.newFormatDate.set(
+          this.chosenItemSignal.set(item);
+          this.newFormatDateSignal.set(
             this.changeDateFormat(item.snippet.publishedAt)
           );
         } else {
