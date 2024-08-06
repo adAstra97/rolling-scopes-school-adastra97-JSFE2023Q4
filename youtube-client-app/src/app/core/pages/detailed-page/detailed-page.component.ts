@@ -2,7 +2,7 @@ import { Location } from '@angular/common';
 import { Component, OnDestroy, OnInit, signal } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Store } from '@ngrx/store';
-import { map, Observable, Subscription } from 'rxjs';
+import { from, map, Observable, Subscription } from 'rxjs';
 
 import * as CustomCardsActions from '../../../redux/actions/custom-cards.actions';
 import * as YoutubeCardsActions from '../../../redux/actions/youtube-cards.actions';
@@ -103,7 +103,10 @@ export class DetailedPageComponent implements OnInit, OnDestroy {
     if (this.isCustomCardId(id)) {
       return this.dataService.getCustomCardById$(id);
     }
-    return this.dataService.getItemById$(id).pipe(map(items => items[0]));
+
+    return from(this.dataService.getItemById(id)).pipe(
+      map(() => this.dataService.selectedItemSignal() || undefined)
+    );
   }
 
   private navigateTo404(): void {

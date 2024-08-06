@@ -1,7 +1,7 @@
 import { HttpClient, HttpParams } from '@angular/common/http';
-import { Injectable, signal } from '@angular/core';
+import { Injectable, signal, WritableSignal } from '@angular/core';
 import { Store } from '@ngrx/store';
-import { catchError, concatMap, map, Observable, of, retry, tap } from 'rxjs';
+import { firstValueFrom, Observable, of } from 'rxjs';
 
 import * as CardsSelectors from '../../../redux/selectors/cards.selectors';
 import { ICardItem } from '../../../shared/models/card-item.model';
@@ -17,6 +17,7 @@ export class DataService {
   private searchQuerySignal = signal<string>('');
   public searchItemsSignal = signal<ICardItem[]>([]);
   public nextPageTokenSignal = signal<string>('');
+  public selectedItemSignal = signal<ICardItem | null>(null);
 
   constructor(
     private http: HttpClient,
@@ -31,10 +32,22 @@ export class DataService {
     return this.searchQuerySignal();
   }
 
-  public getSearchItems$(value: string, nextPageToken?: string) {
+  public getNextToken(): string {
+    return this.nextPageTokenSignal();
+  }
+
+  public getNextTokenSignal(): WritableSignal<string> {
+    return this.nextPageTokenSignal;
+  }
+
+  public async getSearchItems(
+    value: string,
+    nextPageToken?: string
+  ): Promise<void> {
     if (!value.trim()) {
       this.searchItemsSignal.set([]);
       this.nextPageTokenSignal.set('');
+      return;
     }
 
     let searchParams = new HttpParams().set('q', value);
@@ -43,61 +56,41 @@ export class DataService {
       searchParams = searchParams.set('pageToken', nextPageToken);
     }
 
-    return this.http
-      .get<ISearchResponse>(this.SEARCH_URL, { params: searchParams })
-      .pipe(
-        retry(3),
-        tap(result => {
-          this.videosId = result.items.map(item => {
-            return typeof item.id === 'string' ? item.id : item.id?.videoId;
-          });
-          this.nextPageTokenSignal.set(
-            result.nextPageToken ? result.nextPageToken : ''
-          );
-        }),
-        catchError(
-          this.handleError<{
-            items: ICardItem[];
-            nextPageToken?: string;
-          }>('Get videos', { items: [] })
-        ),
-        concatMap(() => {
-          const videosParams = new HttpParams().set(
-            'id',
-            this.videosId.join(',')
-          );
-
-          return this.http
-            .get<ISearchResponse>(this.VIDEOS_URL, { params: videosParams })
-            .pipe(
-              retry(3),
-              map(response => {
-                this.searchItemsSignal.set(response.items);
-                return {
-                  items: response.items,
-                  nextPageToken: this.nextPageTokenSignal(),
-                };
-              }),
-              catchError(
-                this.handleError<{
-                  items: ICardItem[];
-                  nextPageToken?: string;
-                }>('Get videos', { items: [] })
-              )
-            );
+    try {
+      const searchResponse = await firstValueFrom(
+        this.http.get<ISearchResponse>(this.SEARCH_URL, {
+          params: searchParams,
         })
       );
+
+      this.videosId = searchResponse!.items.map(item => {
+        return typeof item.id === 'string' ? item.id : item.id?.videoId;
+      });
+      this.nextPageTokenSignal.set(searchResponse!.nextPageToken || '');
+
+      const videosParams = new HttpParams().set('id', this.videosId.join(','));
+      const videosResponse = await firstValueFrom(
+        this.http.get<ISearchResponse>(this.VIDEOS_URL, {
+          params: videosParams,
+        })
+      );
+
+      this.searchItemsSignal.set(videosResponse!.items);
+    } catch (error) {
+      this.handleError('Get videos', { items: [] });
+    }
   }
 
-  public getItemById$(id: string): Observable<ICardItem[]> {
+  public async getItemById(id: string): Promise<void> {
     const idParam = new HttpParams().set('id', id);
-    return this.http
-      .get<ISearchResponse>(this.VIDEOS_URL, { params: idParam })
-      .pipe(
-        retry(3),
-        map(response => response.items),
-        catchError(this.handleError<ICardItem[]>(`Get video by ID ${id}`, []))
+    try {
+      const response = await firstValueFrom(
+        this.http.get<ISearchResponse>(this.VIDEOS_URL, { params: idParam })
       );
+      this.selectedItemSignal.set(response.items[0] || null);
+    } catch (error) {
+      this.handleError(`Get video by ID ${id}`, null);
+    }
   }
 
   public getCustomCardById$(id: string): Observable<ICardItem | undefined> {

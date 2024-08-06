@@ -14,7 +14,7 @@ import { ICardItem } from '../../../shared/models/card-item.model';
 })
 export class SearchResultsComponent implements OnInit, OnDestroy {
   public filteredItemsSignal = signal<ICardItem[]>([]);
-  private searchItemsSignal = signal<ICardItem[]>([]);
+  private searchItemsSiganl = signal<ICardItem[]>([]);
   private totalCards$ = this.store.select(
     CardsSelectors.selectYoutubeAndCustomCardsPerPage
   );
@@ -27,7 +27,7 @@ export class SearchResultsComponent implements OnInit, OnDestroy {
 
   public ngOnInit(): void {
     this.subscription = this.totalCards$.subscribe(items => {
-      this.searchItemsSignal.set(items);
+      this.searchItemsSiganl.set(items);
       this.filterItems();
     });
 
@@ -45,7 +45,7 @@ export class SearchResultsComponent implements OnInit, OnDestroy {
   }
 
   private filterItems(): void {
-    const items = this.searchItemsSignal();
+    const items = this.searchItemsSiganl();
     this.filteredItemsSignal.set(this.filterService.filterItems(items));
   }
 }

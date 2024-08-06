@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, computed } from '@angular/core';
 import { Store } from '@ngrx/store';
 import { take } from 'rxjs/operators';
 
@@ -12,35 +12,26 @@ import * as CardsSelectors from '../../../redux/selectors/cards.selectors';
   templateUrl: './pagination.component.html',
   styleUrl: './pagination.component.scss',
 })
-export class PaginationComponent implements OnInit {
-  private searchQuery: string = '';
-  private nextPageToken$ = this.store.select(
-    CardsSelectors.selectNextPageToken
+export class PaginationComponent {
+  private currentQuerySignal = computed(() =>
+    this.dataService.getSearchQuery()
   );
+  public nextPageTokenSignal = computed(() => this.dataService.getNextToken());
   public currentPage$ = this.store.select(CardsSelectors.selectCurrentPage);
   public youtubeCards$ = this.store.select(CardsSelectors.selectYoutubeCards);
   public hasMoreVideos$ = this.store.select(CardsSelectors.selectHasMoreVideos);
-  public nextPageToken?: string;
 
   constructor(
     private dataService: DataService,
     private store: Store
   ) {}
 
-  public ngOnInit(): void {
-    this.searchQuery = this.dataService.getSearchQuery();
-
-    this.nextPageToken$.subscribe(nextToken => {
-      this.nextPageToken = nextToken;
-    });
-  }
-
   public fetchNextPageItems(): void {
-    if (this.nextPageToken) {
+    if (this.nextPageTokenSignal()) {
       this.store.dispatch(
         YoutubeCardsActions.fetchSearchResults({
-          query: this.searchQuery,
-          nextPageToken: this.nextPageToken,
+          query: this.currentQuerySignal(),
+          nextPageToken: this.nextPageTokenSignal(),
         })
       );
     }

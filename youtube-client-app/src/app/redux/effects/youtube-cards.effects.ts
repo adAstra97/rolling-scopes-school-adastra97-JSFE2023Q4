@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { Actions, createEffect, ofType } from '@ngrx/effects';
 import { Store } from '@ngrx/store';
-import { catchError, map, of, switchMap } from 'rxjs';
+import { catchError, from, map, of, switchMap } from 'rxjs';
 
 import { DataService } from '../../core/services/data/data.service';
 import * as YoutubeCardActions from '../actions/youtube-cards.actions';
@@ -21,11 +21,14 @@ export class CardsEffects {
         // eslint-disable-next-line @ngrx/no-dispatch-in-effects
         this.store.dispatch(YoutubeCardActions.clearSearchResults());
 
-        return this.dataService.getSearchItems$(query).pipe(
-          map(response => {
+        return from(this.dataService.getSearchItems(query)).pipe(
+          map(() => {
+            const searchItems = this.dataService.searchItemsSignal();
+            const nextPageToken = this.dataService.nextPageTokenSignal();
+
             return YoutubeCardActions.fetchSearchResultsSuccess({
-              searchItems: response.items,
-              nextPageToken: response.nextPageToken,
+              searchItems,
+              nextPageToken,
             });
           }),
           catchError(() => of(YoutubeCardActions.fetchSearchResultsFailed()))
@@ -38,11 +41,14 @@ export class CardsEffects {
     return this.actions$.pipe(
       ofType(YoutubeCardActions.fetchSearchResults),
       switchMap(({ query, nextPageToken }) => {
-        return this.dataService.getSearchItems$(query, nextPageToken).pipe(
-          map(response => {
+        return from(this.dataService.getSearchItems(query, nextPageToken)).pipe(
+          map(() => {
+            const searchItems = this.dataService.searchItemsSignal();
+            const newNextPageToken = this.dataService.nextPageTokenSignal();
+
             return YoutubeCardActions.fetchSearchResultsSuccess({
-              searchItems: response.items,
-              nextPageToken: response.nextPageToken,
+              searchItems,
+              nextPageToken: newNextPageToken,
             });
           }),
           catchError(() => of(YoutubeCardActions.fetchSearchResultsFailed()))

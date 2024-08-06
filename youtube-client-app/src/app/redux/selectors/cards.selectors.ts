@@ -30,11 +30,6 @@ export const selectCurrentPage = createSelector(
   (state: ICardsState) => state.currentPage
 );
 
-export const selectNextPageToken = createSelector(
-  selectCardsStore,
-  (state: ICardsState) => state.nextPageToken
-);
-
 export const selectYoutubeAndCustomCardsPerPage = createSelector(
   selectCustomCards,
   selectYoutubeCards,
@@ -55,8 +50,9 @@ export const selectHasMoreVideos = createSelector(
     const itemsPerPage = 20;
     const totalItems = [...customCards, ...youtubeVideos].length;
     const lastPageStartIndex =
-      Math.floor(totalItems / itemsPerPage) * itemsPerPage;
-    return (currentPage - 1) * itemsPerPage < lastPageStartIndex;
+      Math.ceil(totalItems / itemsPerPage) * itemsPerPage;
+
+    return currentPage * itemsPerPage < lastPageStartIndex;
   }
 );
 
