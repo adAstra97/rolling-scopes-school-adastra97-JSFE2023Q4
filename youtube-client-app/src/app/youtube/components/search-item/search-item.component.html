@@ -1,4 +1,5 @@
 <mat-card
+  *ngIf="searchItem"
   class="card"
   appColoredBorderDirective
   [publishedDateString]="searchItem.snippet.publishedAt"

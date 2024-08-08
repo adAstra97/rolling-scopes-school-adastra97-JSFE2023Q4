@@ -8,7 +8,7 @@ describe('AdminPageComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [AdminPageComponent],
+      declarations: [AdminPageComponent],
     }).compileComponents();
 
     fixture = TestBed.createComponent(AdminPageComponent);

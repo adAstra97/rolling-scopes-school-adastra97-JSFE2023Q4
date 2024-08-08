@@ -1,5 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { StoreModule } from '@ngrx/store';
 
+import { cardsReducer } from '../../../redux/reducers/cards.reducer';
 import { FavoriteResultsComponent } from './favorite-results.component';
 
 describe('FavoriteResultsComponent', () => {
@@ -8,7 +10,12 @@ describe('FavoriteResultsComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [FavoriteResultsComponent],
+      imports: [
+        StoreModule.forRoot({
+          cards: cardsReducer,
+        }),
+      ],
+      declarations: [FavoriteResultsComponent],
     }).compileComponents();
 
     fixture = TestBed.createComponent(FavoriteResultsComponent);
@@ -17,6 +24,6 @@ describe('FavoriteResultsComponent', () => {
   });
 
   it('should create', () => {
-    expect(component).toBeTruthy();
+    expect(component).toBeDefined();
   });
 });

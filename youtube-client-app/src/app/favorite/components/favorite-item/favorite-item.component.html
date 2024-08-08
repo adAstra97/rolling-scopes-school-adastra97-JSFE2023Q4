@@ -1,4 +1,5 @@
 <mat-card
+  *ngIf="favoriteItem"
   class="card"
   appColoredBorderDirective
   [publishedDateString]="favoriteItem.snippet.publishedAt"

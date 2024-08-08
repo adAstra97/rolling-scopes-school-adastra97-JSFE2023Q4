@@ -8,7 +8,7 @@ describe('CustomButtonComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [CustomButtonComponent],
+      declarations: [CustomButtonComponent],
     }).compileComponents();
 
     fixture = TestBed.createComponent(CustomButtonComponent);

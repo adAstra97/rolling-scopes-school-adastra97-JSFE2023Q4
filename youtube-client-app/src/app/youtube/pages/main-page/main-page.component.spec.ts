@@ -8,7 +8,7 @@ describe('MainPageComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [MainPageComponent],
+      declarations: [MainPageComponent],
     }).compileComponents();
 
     fixture = TestBed.createComponent(MainPageComponent);

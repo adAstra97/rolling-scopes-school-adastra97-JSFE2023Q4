@@ -1,5 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { StoreModule } from '@ngrx/store';
 
+import { cardsReducer } from '../../../redux/reducers/cards.reducer';
 import { SearchItemComponent } from './search-item.component';
 
 describe('SearchItemComponent', () => {
@@ -8,7 +10,12 @@ describe('SearchItemComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [SearchItemComponent],
+      imports: [
+        StoreModule.forRoot({
+          cards: cardsReducer,
+        }),
+      ],
+      declarations: [SearchItemComponent],
     }).compileComponents();
 
     fixture = TestBed.createComponent(SearchItemComponent);

@@ -8,7 +8,7 @@ describe('FavoritePageComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [FavoritePageComponent],
+      declarations: [FavoritePageComponent],
     }).compileComponents();
 
     fixture = TestBed.createComponent(FavoritePageComponent);

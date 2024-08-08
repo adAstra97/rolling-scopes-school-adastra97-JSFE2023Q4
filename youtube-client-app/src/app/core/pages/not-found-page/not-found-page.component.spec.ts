@@ -8,7 +8,7 @@ describe('NotFoundPageComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [NotFoundPageComponent],
+      declarations: [NotFoundPageComponent],
     }).compileComponents();
 
     fixture = TestBed.createComponent(NotFoundPageComponent);

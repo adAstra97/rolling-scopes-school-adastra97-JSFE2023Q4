@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { ActivatedRoute, Router } from '@angular/router';
+import { Router } from '@angular/router';
 
 import { FilterService } from '../../services/filter/filter.service';
 
@@ -14,8 +14,7 @@ export class HeaderComponent {
 
   constructor(
     private filterService: FilterService,
-    private router: Router,
-    private route: ActivatedRoute
+    private router: Router
   ) {}
 
   public toggleFiltering(): void {

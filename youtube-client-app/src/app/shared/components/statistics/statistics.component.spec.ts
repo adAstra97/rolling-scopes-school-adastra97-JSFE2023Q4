@@ -1,6 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { StatisticsComponent } from './statistics.component';
+import { ICardItem } from '../../models/card-item.model';
 
 describe('StatisticsComponent', () => {
   let component: StatisticsComponent;
@@ -8,7 +9,7 @@ describe('StatisticsComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [StatisticsComponent],
+      declarations: [StatisticsComponent],
     }).compileComponents();
 
     fixture = TestBed.createComponent(StatisticsComponent);
