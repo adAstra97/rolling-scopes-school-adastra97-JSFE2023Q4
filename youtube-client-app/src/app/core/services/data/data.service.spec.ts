@@ -65,7 +65,7 @@ describe('DataService', () => {
         DataService,
         { provide: Store, useValue: storeMock },
       ],
-    }).compileComponents();
+    });
 
     service = TestBed.inject(DataService);
     store = TestBed.inject(Store);
