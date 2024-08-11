@@ -30,7 +30,7 @@ export class ToolbarComponent implements OnInit {
     disabled: true,
   });
 
-  @Output() private toggleFilterEvent = new EventEmitter<void>();
+  @Output() public toggleFilterEvent = new EventEmitter<void>();
 
   constructor(
     private router: Router,
