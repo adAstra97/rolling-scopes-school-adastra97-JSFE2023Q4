@@ -21,4 +21,17 @@ describe('FilteringComponent', () => {
   it('should create', () => {
     expect(component).toBeTruthy();
   });
+
+  it('should initialize inputValue as an empty string', () => {
+    expect(component.inputValue).toBe('');
+  });
+
+  it('should add visible class when isFilteringVisible is true', () => {
+    component.isFilteringVisible = true;
+    fixture.detectChanges();
+
+    const filteringBlock =
+      fixture.debugElement.nativeElement.querySelector('.filtering');
+    expect(filteringBlock.classList).toContain('visible');
+  });
 });
