@@ -1,7 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { By } from '@angular/platform-browser';
 
 import { CustomButtonComponent } from './custom-button.component';
-import { By } from '@angular/platform-browser';
 
 describe('CustomButtonComponent', () => {
   let component: CustomButtonComponent;
