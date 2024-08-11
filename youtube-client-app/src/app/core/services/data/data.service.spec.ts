@@ -7,6 +7,7 @@ import { TestBed } from '@angular/core/testing';
 import { Store } from '@ngrx/store';
 import { of } from 'rxjs';
 
+import { mockCard } from '../../../shared/mocks/mock-card';
 import { ICardItem } from '../../../shared/models/card-item.model';
 import { ISearchResponse } from '../../../shared/models/search-response.model';
 import { DataService } from './data.service';
@@ -19,30 +20,7 @@ describe('DataService', () => {
   let mockItemResponse: ISearchResponse;
 
   beforeEach(() => {
-    mockCardItem = {
-      kind: 'youtube#video',
-      id: '123',
-      snippet: {
-        publishedAt: '2023-01-01T00:00:00Z',
-        title: 'Test Video',
-        description: 'Description of the test video',
-        thumbnails: {
-          medium: {
-            url: 'http://example.com/thumbnail.jpg',
-          },
-          high: {
-            url: 'http://example.com/thumbnail.jpg',
-          },
-        },
-        tags: [],
-      },
-      statistics: {
-        viewCount: '1000',
-        likeCount: '100',
-        favoriteCount: '10',
-        commentCount: '20',
-      },
-    };
+    mockCardItem = mockCard;
 
     mockItemResponse = {
       kind: 'youtube#searchListResponse',

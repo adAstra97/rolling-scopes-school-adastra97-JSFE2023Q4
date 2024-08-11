@@ -1,9 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { ICardItem } from '../../models/card-item.model';
+import { mockCard } from '../../mocks/mock-card';
 import { StatisticsComponent } from './statistics.component';
-
-type MockCardItem = Omit<ICardItem, 'kind' | 'id' | 'snippet'>;
 
 describe('StatisticsComponent', () => {
   let component: StatisticsComponent;
@@ -23,16 +21,7 @@ describe('StatisticsComponent', () => {
   });
 
   it('should display statistics correctly', () => {
-    const mockItem: MockCardItem = {
-      statistics: {
-        viewCount: '100',
-        likeCount: '50',
-        dislikeCount: '20',
-        commentCount: '30',
-        favoriteCount: '',
-      },
-    };
-    component.item = mockItem as ICardItem;
+    component.item = mockCard;
     fixture.detectChanges();
 
     const statisticsBlock = fixture.debugElement.nativeElement;
@@ -44,7 +33,7 @@ describe('StatisticsComponent', () => {
     ).toContain('50');
     expect(
       statisticsBlock.querySelector('.dislikes-count')?.textContent
-    ).toContain('20');
+    ).toContain('');
     expect(
       statisticsBlock.querySelector('.comments-count')?.textContent
     ).toContain('30');

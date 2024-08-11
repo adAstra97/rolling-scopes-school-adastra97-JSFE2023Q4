@@ -1,6 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { StoreModule } from '@ngrx/store';
 
+import { mockCard } from '../../../shared/mocks/mock-card';
 import { ICardItem } from '../../../shared/models/card-item.model';
 import { SearchResultsComponent } from './search-results.component';
 
@@ -10,30 +11,7 @@ describe('SearchResultsComponent', () => {
   let mockCardItem: ICardItem;
 
   beforeEach(async () => {
-    mockCardItem = {
-      kind: 'youtube#video',
-      id: '123',
-      snippet: {
-        publishedAt: '2023-01-01T00:00:00Z',
-        title: 'Test Video',
-        description: 'Description of the test video',
-        thumbnails: {
-          medium: {
-            url: 'http://example.com/thumbnail.jpg',
-          },
-          high: {
-            url: 'http://example.com/thumbnail.jpg',
-          },
-        },
-        tags: [],
-      },
-      statistics: {
-        viewCount: '1000',
-        likeCount: '100',
-        favoriteCount: '10',
-        commentCount: '20',
-      },
-    };
+    mockCardItem = mockCard;
 
     await TestBed.configureTestingModule({
       imports: [StoreModule.forRoot({})],
