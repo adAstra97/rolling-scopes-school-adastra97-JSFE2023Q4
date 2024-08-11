@@ -35,16 +35,18 @@ describe('StatisticsComponent', () => {
     component.item = mockItem as ICardItem;
     fixture.detectChanges();
 
-    const compiled = fixture.debugElement.nativeElement;
-    expect(compiled.querySelector('.views-count')?.textContent).toContain(
-      '100'
-    );
-    expect(compiled.querySelector('.likes-count')?.textContent).toContain('50');
-    expect(compiled.querySelector('.dislikes-count')?.textContent).toContain(
-      '20'
-    );
-    expect(compiled.querySelector('.comments-count')?.textContent).toContain(
-      '30'
-    );
+    const statisticsBlock = fixture.debugElement.nativeElement;
+    expect(
+      statisticsBlock.querySelector('.views-count')?.textContent
+    ).toContain('100');
+    expect(
+      statisticsBlock.querySelector('.likes-count')?.textContent
+    ).toContain('50');
+    expect(
+      statisticsBlock.querySelector('.dislikes-count')?.textContent
+    ).toContain('20');
+    expect(
+      statisticsBlock.querySelector('.comments-count')?.textContent
+    ).toContain('30');
   });
 });
