@@ -6,7 +6,6 @@ import { Router } from '@angular/router';
 import { StoreModule } from '@ngrx/store';
 import { BehaviorSubject, of } from 'rxjs';
 
-import { cardsReducer } from '../../../redux/reducers/cards.reducer';
 import { ToolbarComponent } from './toolbar.component';
 
 describe('HeaderComponent', () => {
@@ -21,11 +20,7 @@ describe('HeaderComponent', () => {
     };
 
     await TestBed.configureTestingModule({
-      imports: [
-        StoreModule.forRoot({
-          cards: cardsReducer,
-        }),
-      ],
+      imports: [StoreModule.forRoot({})],
       declarations: [ToolbarComponent],
       providers: [
         provideHttpClient(),

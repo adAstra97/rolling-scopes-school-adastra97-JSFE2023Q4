@@ -5,7 +5,6 @@ import { provideRouter } from '@angular/router';
 import { StoreModule } from '@ngrx/store';
 
 import { routes } from '../../../app-routing.module';
-import { cardsReducer } from '../../../redux/reducers/cards.reducer';
 import { PaginationComponent } from './pagination.component';
 
 describe('PaginationComponent', () => {
@@ -14,11 +13,7 @@ describe('PaginationComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [
-        StoreModule.forRoot({
-          cards: cardsReducer,
-        }),
-      ],
+      imports: [StoreModule.forRoot({})],
       declarations: [PaginationComponent],
       providers: [
         provideRouter(routes),

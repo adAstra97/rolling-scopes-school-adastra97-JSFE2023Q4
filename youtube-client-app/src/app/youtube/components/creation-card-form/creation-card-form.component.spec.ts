@@ -1,7 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { StoreModule } from '@ngrx/store';
 
-import { cardsReducer } from '../../../redux/reducers/cards.reducer';
 import { CreationCardFormComponent } from './creation-card-form.component';
 
 describe('CreationCardFormComponent', () => {
@@ -10,11 +9,7 @@ describe('CreationCardFormComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [
-        StoreModule.forRoot({
-          cards: cardsReducer,
-        }),
-      ],
+      imports: [StoreModule.forRoot({})],
       declarations: [CreationCardFormComponent],
     }).compileComponents();
 
