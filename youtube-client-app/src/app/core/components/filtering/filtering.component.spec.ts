@@ -1,3 +1,4 @@
+import { NO_ERRORS_SCHEMA } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { StoreModule } from '@ngrx/store';
 
@@ -11,6 +12,7 @@ describe('FilteringComponent', () => {
     await TestBed.configureTestingModule({
       imports: [StoreModule.forRoot({})],
       declarations: [FilteringComponent],
+      schemas: [NO_ERRORS_SCHEMA],
     }).compileComponents();
 
     fixture = TestBed.createComponent(FilteringComponent);

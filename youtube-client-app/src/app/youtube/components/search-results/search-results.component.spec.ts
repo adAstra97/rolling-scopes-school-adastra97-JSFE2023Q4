@@ -1,6 +1,8 @@
+import { CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { StoreModule } from '@ngrx/store';
 
+import { cardsReducer } from '../../../redux/reducers/cards.reducer';
 import { mockCard } from '../../../shared/mocks/mock-card';
 import { ICardItem } from '../../../shared/models/card-item.model';
 import { SearchResultsComponent } from './search-results.component';
@@ -14,8 +16,9 @@ describe('SearchResultsComponent', () => {
     mockCardItem = mockCard;
 
     await TestBed.configureTestingModule({
-      imports: [StoreModule.forRoot({})],
+      imports: [StoreModule.forRoot({ cards: cardsReducer })],
       declarations: [SearchResultsComponent],
+      schemas: [CUSTOM_ELEMENTS_SCHEMA],
     }).compileComponents();
 
     fixture = TestBed.createComponent(SearchResultsComponent);
